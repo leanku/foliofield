@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPosts, entrySlug } from '../../../lib/content';
+import { formatDate } from '../../../lib/dates';
+const posts = await getPosts('en');
+---
+<BaseLayout title="Writing — Leanku" locale="en"><section class="archive shell"><p>WRITING</p><h1>Notes from the work.</h1><div>{posts.map(post => <a href={`/en/blog/${entrySlug(post.id)}/`}><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'en')}</time><span>{post.data.title}</span><small>{post.data.tags.join(', ')}</small></a>)}</div></section></BaseLayout>
+<style>.archive { padding: clamp(5rem, 12vw, 10rem) 0; }.archive > p, small, time { color: var(--muted); font-size: .8rem; }.archive h1 { font: 400 clamp(3.5rem, 9vw, 9rem)/.86 var(--display); letter-spacing: -.09em; margin: 2rem 0 6rem; max-width: 9ch; }.archive > div { border-top: 1px solid var(--line); }.archive a { align-items: baseline; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; grid-template-columns: 10rem 1fr auto; padding: 1.5rem 0; }.archive a:hover span { color: var(--signal); }.archive a span { font-size: clamp(1.1rem, 2vw, 1.6rem); } @media (max-width: 640px) { .archive a { grid-template-columns: 1fr auto; }.archive time { grid-column: 1 / -1; } }</style>

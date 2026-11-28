@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Projects from '../components/sections/Projects.astro';
+import Writing from '../components/sections/Writing.astro';
+import Contact from '../components/sections/Contact.astro';
+import { getPosts, getProjects } from '../lib/content';
+
+const [posts, projects] = await Promise.all([getPosts('zh'), getProjects('zh')]);
+---
+
+<BaseLayout>
+	<Hero />
+	<About />
+	<Projects {projects} locale="zh" />
+	<Writing {posts} locale="zh" />
+	<Contact />
+</BaseLayout>

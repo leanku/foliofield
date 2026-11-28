@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entrySlug } from '../../lib/content';
+const { projects, locale } = Astro.props as { projects: CollectionEntry<'projects'>[]; locale: 'zh' | 'en' };
+const path = locale === 'zh' ? '/projects/' : '/en/projects/';
+---
+
+<section class="section shell" id="projects" aria-labelledby="projects-title">
+	<p class="section__label">02 / PROJECTS</p>
+	<div class="section-head"><h2 class="section__heading" id="projects-title">Useful things, made in public.</h2><a class="link" href={path}>All projects</a></div>
+	<div class="project-list">
+		{projects.slice(0, 4).map((project, index) => <a class="project" href={`${path}${entrySlug(project.id)}/`}>
+			<span class="project__index">0{index + 1}</span>
+			<h3>{project.data.title}</h3>
+			<p>{project.data.description}</p>
+			<span class={`status status--${project.data.status}`}>{project.data.status}</span>
+		</a>)}
+	</div>
+</section>
+
+<style>
+	.section-head { align-items: end; display: flex; justify-content: space-between; margin-bottom: clamp(3rem, 8vw, 7rem); }
+	.project-list { border-top: 1px solid var(--line); }
+	.project { align-items: baseline; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; grid-template-columns: 3rem minmax(9rem, 1fr) 2fr auto; padding: 1.35rem 0; transition: color .2s ease; }
+	.project:hover { color: var(--signal); }
+	.project__index, .status { color: var(--muted); font-size: .77rem; }
+	.project h3, .project p { margin: 0; }
+	.project h3 { font-size: 1.15rem; font-weight: 500; }
+	.project p { color: var(--muted); max-width: 42ch; }
+	.status--live { color: var(--signal); }
+	@media (max-width: 720px) { .section-head { align-items: start; flex-direction: column; gap: 1.5rem; } .project { grid-template-columns: 2rem 1fr auto; } .project p { display: none; } }
+</style>

@@ -1,0 +1,9 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { entrySlug } from '../../lib/content';
+export async function getStaticPaths() { const projects = await getCollection('projects', ({ data }) => data.locale === 'zh'); return projects.map(entry => ({ params: { slug: entrySlug(entry.id) }, props: { entry } })); }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<ContentLayout title={entry.data.title} description={entry.data.description} locale="zh"><Content /></ContentLayout>

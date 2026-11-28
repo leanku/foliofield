@@ -1,0 +1,17 @@
+<section class="section shell" id="about" aria-labelledby="about-title">
+	<p class="section__label">01 / ABOUT</p>
+	<div class="about">
+		<h2 class="section__heading" id="about-title">Systems, tools, and the people who use them.</h2>
+		<div class="about__copy">
+			<p>I work across PHP, Hyperf and backend engineering. The work I care about turns complex infrastructure into reliable, humane tools.</p>
+			<p>Right now I am exploring AI agents, RAG and MCP — practical ways for software to become more capable without becoming more opaque.</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about { display: grid; gap: 3rem; grid-template-columns: 1.3fr .7fr; }
+	.about__copy { color: var(--muted); font-size: 1.08rem; max-width: 33rem; }
+	.about__copy p { margin: 0 0 1.2em; }
+	@media (max-width: 720px) { .about { grid-template-columns: 1fr; } }
+</style>
