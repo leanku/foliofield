@@ -5,7 +5,7 @@ import { site } from '../../config/site';
 <footer class="contact shell" id="contact">
 	<p>04 / CONTACT</p>
 	<h2>Let’s make<br />something useful.</h2>
-	<a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+	{site.email && <a class="email" href={`mailto:${site.email}`}>{site.email}</a>}
 	<div class="contact__bottom"><span>© {new Date().getFullYear()} {site.name}</span><div>{site.socials.map(social => <a href={social.href} rel="noreferrer" target="_blank">{social.label}</a>)}</div><span>Built with foliofield</span></div>
 </footer>
 

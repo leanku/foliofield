@@ -4,10 +4,9 @@ export const site = {
 	role: 'Independent Developer',
 	description: 'Building useful software, writing about the work, and staying curious.',
 	location: 'Shenzhen, China',
-	email: 'hello@example.com',
-	url: 'https://foliofield.dev',
+	email: undefined,
+	url: 'https://leanku.com',
 	socials: [
-		{ label: 'GitHub', href: 'https://github.com' },
 		{ label: 'Blog', href: 'https://wenyanlu.cn' },
 	],
 	hero: {
