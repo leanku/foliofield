@@ -1,29 +1,93 @@
 # Foliofield
 
-An open-source personal site starter for developers. Built with Astro, TypeScript, native CSS and an optional Three.js particle field.
+[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-D4F36A?logo=opensourceinitiative&logoColor=111)](LICENSE)
 
-## Start
+An open-source personal-site starter for developers who write, build, and share work in public. Foliofield is static by default, content-driven, bilingual, and designed to stay fast without a framework runtime.
+
+[简体中文](README.zh-CN.md)
+
+## Why Foliofield
+
+- Astro static generation with TypeScript and native CSS
+- Markdown collections for posts and projects, validated at build time
+- Chinese and English routes: `/` and `/en/`
+- Dark, light, and system-aware theme behavior
+- Optional Three.js particle field that pauses off-screen and respects reduced motion
+- RSS feed, sitemap, responsive layout, custom 404 page, and GitHub Actions CI
+- No backend, database, SPA runtime, or CSS framework
+
+## Quick start
+
+Requires Node.js 22.23.4 or newer.
 
 ```sh
+git clone https://github.com/<your-account>/foliofield.git
+cd foliofield
 npm install
 npm run dev
 ```
 
-Edit `src/config/site.ts`, then add Markdown content in `src/content/blog/` and `src/content/projects/`.
+Open `http://localhost:4321`. Replace `<your-account>` with the repository owner before publishing these commands in your fork.
+
+## Make it yours
+
+| What to change | Location |
+| --- | --- |
+| Name, role, social links, introduction | `src/config/site.ts` |
+| Colors, typography, layout tokens | `src/styles/global.css` |
+| Content validation rules | `src/content.config.ts` |
+| Chinese posts and projects | `src/content/{blog,projects}/zh/` |
+| English posts and projects | `src/content/{blog,projects}/en/` |
+| Homepage sections | `src/components/sections/` |
+
+Projects support `live`, `building`, `planned`, and `archived` states, so unfinished work is never presented as a launched product.
+
+### Add a post
+
+```md
+---
+title: "Optimizing deep MySQL pagination"
+description: "Understanding deep LIMIT pagination and practical alternatives."
+date: 2026-09-09
+tags: ["MySQL", "Database"]
+locale: en
+translationKey: mysql-pagination
+draft: false
+---
+
+Write here.
+```
+
+Use the same `translationKey` for translations of the same entry. See the existing content for project frontmatter examples.
 
 ## Commands
 
-```sh
-npm run check
-npm test
-npm run build
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run check` | Run Astro and TypeScript checks |
+| `npm test` | Run unit tests |
+| `npm run build` | Generate the production site in `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-## Customize
+## Deploy
 
-- Site identity and links: `src/config/site.ts`
-- Content validation: `src/content.config.ts`
-- Theme tokens: `src/styles/global.css`
-- Chinese pages: `/`; English pages: `/en/`
+Foliofield builds to static files and can be deployed to GitHub Pages, Cloudflare Pages, or any static host.
 
-MIT © Foliofield contributors.
+For GitHub Pages, configure the repository workflow to run `npm ci && npm run build` and publish `dist/`. For Cloudflare Pages, use `npm run build` as the build command and `dist` as the output directory. Set the final site URL in `astro.config.mjs` before deployment so canonical URLs, RSS, and the sitemap are correct.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep contributions focused, include tests when behavior changes, and use concise [Conventional Commits](https://www.conventionalcommits.org/) messages such as `feat: add project filters` or `fix: preserve theme on navigation`.
+
+If Foliofield helps you publish your work, consider starring the repository. It makes the template easier for other developers to find.
+
+## Reference
+
+The design direction is informed by [overtrue/blog](https://github.com/overtrue/blog) and [overtrue.me](https://overtrue.me/). Foliofield is an independent implementation: it does not copy their source code, branding, content, or assets.
+
+## License
+
+Foliofield is released under the [MIT License](LICENSE).
