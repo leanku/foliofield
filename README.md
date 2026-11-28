@@ -44,6 +44,8 @@ Open `http://localhost:4321`. Replace `<your-account>` with the repository owner
 
 Projects support `live`, `building`, `planned`, and `archived` states, so unfinished work is never presented as a launched product.
 
+More detail: [customization](docs/customization.md), [content](docs/content.md), [theming](docs/theming.md), and [deployment](docs/deployment.md).
+
 ### Add a post
 
 ```md

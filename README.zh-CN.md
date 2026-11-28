@@ -44,6 +44,8 @@ npm run dev
 
 项目支持 `live`、`building`、`planned`、`archived` 四种状态，未完成项目不会被伪装成已上线产品。
 
+更多说明：[自定义](docs/customization.md)、[内容](docs/content.md)、[主题](docs/theming.md) 与 [部署](docs/deployment.md)。
+
 ### 添加文章
 
 ```md
