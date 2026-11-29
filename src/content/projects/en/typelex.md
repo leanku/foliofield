@@ -1,12 +1,12 @@
 ---
 title: "TypeLex"
-description: "A developer tool for clearer type and vocabulary workflows."
-tags: ["Developer tools", "TypeScript"]
+description: "Hammer the words into your memory."
+tags: ["PHP", "TypeScript"]
 locale: en
 translationKey: typelex
 featured: true
-order: 2
+order: 3
 status: building
 ---
 
-Currently in development.
+Hammer the words into your memory

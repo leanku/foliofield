@@ -3,6 +3,7 @@
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-D4F36A?logo=opensourceinitiative&logoColor=111)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/leanku/foliofield?style=flat&logo=github)](https://github.com/leanku/foliofield/stargazers)
 
 An open-source personal-site starter for developers who write, build, and share work in public. Foliofield is static by default, content-driven, bilingual, and designed to stay fast without a framework runtime.
 
@@ -23,13 +24,13 @@ An open-source personal-site starter for developers who write, build, and share 
 Requires Node.js 22.23.4 or newer.
 
 ```sh
-git clone https://github.com/<your-account>/foliofield.git
+git clone git@github.com:leanku/foliofield.git
 cd foliofield
 npm install
 npm run dev
 ```
 
-Open `http://localhost:4321`. Replace `<your-account>` with the repository owner before publishing these commands in your fork.
+Open `http://localhost:4321`. Fork the repository before using Foliofield for your own site.
 
 ## Make it yours
 
@@ -84,7 +85,7 @@ For GitHub Pages, configure the repository workflow to run `npm ci && npm run bu
 
 Issues and pull requests are welcome. Keep contributions focused, include tests when behavior changes, and use concise [Conventional Commits](https://www.conventionalcommits.org/) messages such as `feat: add project filters` or `fix: preserve theme on navigation`.
 
-If Foliofield helps you publish your work, consider starring the repository. It makes the template easier for other developers to find.
+If Foliofield helps you publish your work, [star the repository](https://github.com/leanku/foliofield). It makes the template easier for other developers to find.
 
 ## Reference
 

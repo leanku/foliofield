@@ -3,6 +3,10 @@ dist/
 # generated types
 .astro/
 
+prototype/
+.work*
+.vscode
+
 # dependencies
 node_modules/
 

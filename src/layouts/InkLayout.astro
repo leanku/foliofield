@@ -1,0 +1,34 @@
+---
+import { site } from '../config/site';
+
+interface Props { title?: string; description?: string; locale?: 'zh' | 'en'; }
+const { title = `${site.name} · ${site.brand}`, description = site.description, locale = 'zh' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="theme-color" content="#f7f6f2" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<title>{title}</title>
+		<script is:inline>
+			// 首帧主题预置（防闪白/闪黑）；v3 脚本随后会用同一存储键校正
+			try {
+				const saved = localStorage.getItem('foliofield-theme');
+				if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+				else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+			} catch {}
+		</script>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

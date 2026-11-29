@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/sections/Hero.astro';
-import About from '../../components/sections/About.astro';
-import Projects from '../../components/sections/Projects.astro';
-import Writing from '../../components/sections/Writing.astro';
-import Contact from '../../components/sections/Contact.astro';
+import InkLayout from '../../layouts/InkLayout.astro';
+import InkHome from '../../components/ink/InkHome.astro';
 import { getPosts, getProjects } from '../../lib/content';
+
 const [posts, projects] = await Promise.all([getPosts('en'), getProjects('en')]);
 ---
-<BaseLayout locale="en"><Hero /><About /><Projects {projects} locale="en" /><Writing {posts} locale="en" /><Contact /></BaseLayout>
+
+<InkLayout locale="en">
+	<InkHome locale="en" {projects} {posts} />
+</InkLayout>

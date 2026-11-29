@@ -1,6 +1,6 @@
 ---
 title: "Wenyanlu"
-description: "A quiet place for thinking, notes, and long-form writing."
+description: "Seeing this letter is like seeing me."
 tags: ["Writing", "PHP"]
 locale: en
 translationKey: wenyanlu
@@ -10,4 +10,4 @@ status: live
 website: "https://wenyanlu.cn"
 ---
 
-A continuing home for ideas and writing.
+A place where words and poems are shared continuously.

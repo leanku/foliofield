@@ -1,11 +1,11 @@
 ---
 title: "TypeLex"
-description: "让类型与词汇工作流更清晰的开发者工具。"
-tags: ["Developer tools", "TypeScript"]
+description: "把单词敲进记忆里."
+tags: ["PHP", "TypeScript"]
 locale: zh
 translationKey: typelex
 featured: true
-order: 2
+order: 3
 status: building
 ---
 

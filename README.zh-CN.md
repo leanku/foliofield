@@ -3,6 +3,7 @@
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![许可证：MIT](https://img.shields.io/badge/License-MIT-D4F36A?logo=opensourceinitiative&logoColor=111)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/leanku/foliofield?style=flat&logo=github)](https://github.com/leanku/foliofield/stargazers)
 
 面向开发者的开源个人主页模板，适合展示项目、沉淀写作并持续公开构建。Foliofield 默认静态生成、内容驱动、支持中英文，并且不依赖前端运行时框架。
 
@@ -23,13 +24,13 @@
 需要 Node.js 22.23.4 或更新版本。
 
 ```sh
-git clone https://github.com/<你的账号>/foliofield.git
+git clone git@github.com:leanku/foliofield.git
 cd foliofield
 npm install
 npm run dev
 ```
 
-打开 `http://localhost:4321`。发布自己的 fork 前，请将命令中的 `<你的账号>` 替换为实际仓库所有者。
+打开 `http://localhost:4321`。将 Foliofield 用于自己的站点前，请先 Fork 本仓库。
 
 ## 自定义
 
@@ -84,7 +85,7 @@ GitHub Pages 的工作流应执行 `npm ci && npm run build`，并发布 `dist/`
 
 欢迎提交 Issue 与 Pull Request。请保持改动聚焦，行为变化时补充测试，并使用简短的 [Conventional Commits](https://www.conventionalcommits.org/) 提交信息，例如 `feat: add project filters` 或 `fix: preserve theme on navigation`。
 
-如果 Foliofield 帮助你发布了作品，欢迎给仓库 Star，让更多开发者发现它。
+如果 Foliofield 帮助你发布了作品，欢迎给[仓库 Star](https://github.com/leanku/foliofield)，让更多开发者发现它。
 
 ## 设计参考
 

@@ -3,11 +3,11 @@ export const site = {
 	brand: 'foliofield',
 	role: 'Independent Developer',
 	description: 'Building useful software, writing about the work, and staying curious.',
-	location: 'Shenzhen, China',
+	location: "Xi'an, China",
 	email: undefined,
 	url: 'https://leanku.com',
 	socials: [
-		{ label: 'Blog', href: 'https://wenyanlu.cn' },
+		{ label: 'Blog', href: 'https://blog.leanku.com' },
 	],
 	hero: {
 		title: 'Make work\nthat travels.',
