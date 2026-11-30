@@ -10,6 +10,7 @@ const home = locale === 'zh' ? '/' : '/en/';
 const altHome = locale === 'zh' ? '/en/' : '/';
 const projectsPath = locale === 'zh' ? '/projects/' : '/en/projects/';
 const blogPath = locale === 'zh' ? '/blog/' : '/en/blog/';
+const aboutPath = locale === 'zh' ? '/about/' : '/en/about/';
 const statusLabel = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 
 const featured = projects.slice(0, 3).map((p) => {
@@ -663,7 +664,7 @@ const inkData = { locale, altHome, projects: featured };
     <div class="chapter-inner">
       <div class="writing-grid reveal">
         <div>
-          <h2 class="notes" id="writing-title">文字<span>.</span></h2>
+          <h2 class="notes" id="writing-title">文字<span></span></h2>
           <p class="writing-aside">{t('想通的和没想通的。', 'Notes, in progress.')}</p>
           <a class="archive" href={blogPath}>
             <span>{t('更多', 'All notes')}</span><span aria-hidden="true">→</span>
@@ -692,7 +693,7 @@ const inkData = { locale, altHome, projects: featured };
         <div>
           <p class="about-role">{t('开发者', 'Independent developer')}</p>
           <h2 class="about-name" id="about-title">Leanku<em>foliofield</em></h2>
-          <p class="about-bio">{t('后端，也略懂前端。现在在尝试 AI agents 与 MCP。', 'Backend systems and also know a bit of frontend. Now exploring AI agents and MCP.')}</p>
+          <p class="about-bio">{t('后端，也略懂前端以及DevOps。现在在尝试 AI agents ...', 'Backend systems and also know a bit of frontend. Now exploring AI agents and MCP.')}</p>
           <dl class="about-facts">
             <div><dt>{t('所在地', 'Based')}</dt><dd>Xi'an</dd></div>
             <div><dt>{t('现在在做', 'Now')}</dt><dd>TypeLex</dd></div>
@@ -708,6 +709,7 @@ const inkData = { locale, altHome, projects: featured };
         <div class="socials">
           {site.socials.map((s) => <a href={s.href} rel="noreferrer" target="_blank">{s.label}</a>)}
           <a href="/rss.xml">RSS</a>
+          <a href={aboutPath}>{t('联系页', 'About')}</a>
         </div>
       </div>
       <div class="end-mark" aria-hidden="true">FOLIOFIELD</div>

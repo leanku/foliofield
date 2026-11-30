@@ -1,0 +1,123 @@
+---
+/* SEO 统一出口：canonical / hreflang / Open Graph / Twitter Card / JSON-LD
+   用法：<SEOHead title description locale langHref /> 放在各布局 <head> 内；
+   文章页追加 type="article" publishedTime modifiedTime tags。
+   langHref 缺省时按「zh 无前缀、en 带 /en/」规则从当前路径推导。 */
+import { site } from '../config/site';
+
+interface Props {
+	title: string;
+	description: string;
+	locale?: 'zh' | 'en';
+	/** 对应语言版本路径；显式传 null 可禁用 hreflang（如 404） */
+	langHref?: string | null;
+	type?: 'website' | 'article';
+	publishedTime?: Date;
+	modifiedTime?: Date;
+	tags?: string[];
+	image?: string;
+	noindex?: boolean;
+}
+
+const {
+	title,
+	description,
+	locale = 'zh',
+	langHref,
+	type = 'website',
+	publishedTime,
+	modifiedTime,
+	tags = [],
+	image,
+	noindex = false,
+} = Astro.props;
+
+const origin = Astro.site ?? new URL(site.url);
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, origin).href;
+const imageAbs = new URL(image ?? site.ogImage, origin).href;
+
+// 双语 alternate：未显式给出时按路径规则推导（/en/ 前缀互换）
+const derived = pathname.startsWith('/en/') ? pathname.slice(3) : '/en' + pathname;
+const altHref = langHref === undefined ? derived : langHref;
+const alternate = !noindex && altHref ? new URL(altHref, origin).href : null;
+
+// hreflang 三连：zh-CN 指中文版，en 指英文版，x-default 指默认（中文）；无 alternate 时整组不输出
+const zhHref = alternate ? (locale === 'zh' ? canonical : alternate) : null;
+const enHref = alternate ? (locale === 'en' ? canonical : alternate) : null;
+
+const ogLocale = locale === 'zh' ? 'zh_CN' : 'en_US';
+const ogAltLocale = locale === 'zh' ? 'en_US' : 'zh_CN';
+
+// BlogPosting headline 去掉页名后缀
+const headline = title.replace(/\s*[·—]\s*Leanku\s*$/, '');
+
+const person: Record<string, unknown> = {
+	'@type': 'Person',
+	name: site.name,
+	url: origin.href,
+};
+if (site.socials.length) person['sameAs'] = site.socials.map((s) => s.href);
+
+const websiteLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			name: `${site.name} · ${site.brand}`,
+			url: origin.href,
+			inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+			description,
+			publisher: person,
+		},
+		person,
+	],
+};
+
+const articleLd = type === 'article' ? {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline,
+	description,
+	image: imageAbs,
+	url: canonical,
+	datePublished: publishedTime?.toISOString(),
+	dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
+	inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+	keywords: tags.join(', '),
+	author: person,
+	publisher: person,
+	mainEntityOfPage: canonical,
+} : null;
+---
+
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonical} />
+{zhHref && <link rel="alternate" hreflang="zh-CN" href={zhHref} />}
+{enHref && <link rel="alternate" hreflang="en" href={enHref} />}
+{zhHref && <link rel="alternate" hreflang="x-default" href={zhHref} />}
+
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={`${site.name} · ${site.brand}`} />
+<meta property="og:image" content={imageAbs} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name} · ${site.brand}`} />
+<meta property="og:locale" content={ogLocale} />
+{alternate && <meta property="og:locale:alternate" content={ogAltLocale} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageAbs} />
+
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+{tags.length > 0 && <meta property="article:tag" content={tags.join(', ')} />}
+
+<script type="application/ld+json" set:html={JSON.stringify(websiteLd).replace(/</g, '\u003c')} />
+{articleLd && <script type="application/ld+json" set:html={JSON.stringify(articleLd).replace(/</g, '\u003c')} />}

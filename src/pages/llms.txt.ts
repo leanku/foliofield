@@ -12,9 +12,10 @@ export const GET: APIRoute = async ({ site: base }) => {
 	const gh = site.socials.find((s) => s.label === 'GitHub');
 
 	// 已在「起点」小节推荐的文章在导览中置底，避免重复占位
+	const featured = new Set(['introducing-foliofield', 'using-foliofield']);
 	const demoteMeta = (posts: Post[]) => {
-		const meta = posts.filter((p) => entrySlug(p.id) === 'llmstxt');
-		const rest = posts.filter((p) => entrySlug(p.id) !== 'llmstxt');
+		const meta = posts.filter((p) => featured.has(entrySlug(p.id)));
+		const rest = posts.filter((p) => !featured.has(entrySlug(p.id)));
 		return [...rest, ...meta];
 	};
 
@@ -33,7 +34,8 @@ export const GET: APIRoute = async ({ site: base }) => {
 			? `- [GitHub ↗](${gh.href})：本站源码开源，欢迎 Star 与 Issue`
 			: `- [GitHub ↗](https://github.com/leanku/foliofield)：本站源码开源，欢迎 Star 与 Issue`,
 		`- [RSS 订阅](${origin}/rss.xml)：文章更新，第一时间送达`,
-		`- [本文件是如何生成的？](${origin}/blog/llmstxt/)：llms.txt 方案与 Astro 实现`,
+		`- [foliofield 是什么](${origin}/blog/introducing-foliofield/)：项目介绍与设计取舍`,
+		`- [使用指南](${origin}/blog/using-foliofield/)：从克隆到部署，写文章与改配置`,
 		'',
 	];
 

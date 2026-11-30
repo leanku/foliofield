@@ -2,11 +2,18 @@ export const site = {
 	name: 'Leanku',
 	brand: 'foliofield',
 	role: 'Independent Developer',
+	// 项目详情页档案栏「创建者」默认值；项目 frontmatter 可用 creator 覆盖（如合作作品）
+	creator: {
+		zh: '独立开发',
+		en: 'Independent development',
+	},
 	description: 'Building useful software, writing about the work, and staying curious.',
-	location: "Xi'an, China",
+	location: "Xi'an",
 	email: 'support@leanku.com',
 	url: 'https://leanku.com',
 	avatar: '/images/gravatar.jpg',
+	// 全站默认分享图（scripts/og.svg → scripts/gen-og.mjs 生成）
+	ogImage: '/images/og-default.png',
 	socials: [
 		{ label: 'Blog', href: 'https://blog.leanku.com' },
 		// 暂用首页同款占位地址，真实仓库确定后替换
@@ -14,8 +21,8 @@ export const site = {
 	],
 	// 联系页 .who 下方的项目介绍；支持内联 <strong>/<a>，置空字符串时整块不渲染
 	bio: {
-		zh: 'foliofield 是我的个人站点——<strong>folio</strong> 是纸页，<strong>field</strong> 是田野：收纳做过的<a href="/projects/">作品</a>、写下的<a href="/blog/">文字</a>，以及还在进行中的实验。全站以 Astro 静态构建，以墨与宣纸为底、朱砂点睛；中文与 English 双语并行，并提供 <a href="/rss.xml">RSS</a>、sitemap 与 <a href="/llms.txt">llms.txt</a>，让人和机器都容易读到它。',
-		en: 'foliofield is my personal field — <strong>folio</strong> for the page, <strong>field</strong> for the ground it grows on. It gathers <a href="/en/projects/">projects</a>, <a href="/en/blog/">writing</a>, and experiments still in progress. Built statically with Astro, ink on paper with a touch of cinnabar, bilingual in Chinese and English, and served with <a href="/rss.xml">RSS</a>, sitemap, and <a href="/llms.txt">llms.txt</a> so both people and machines can read it easily.',
+		zh: 'foliofield 是我开发的一个静态站点：章节如卷，<a href="/projects/">作品</a>、<a href="/blog/">文字</a>、<a href="/about/">联系 </a>各归其位。设计即所见——宣纸打底，墨字行文，朱砂一点；动效收敛，留白放宽。求简不求繁：中英双语，深浅两档，<a href="/rss.xml">RSS</a>、<a href="/sitemap-index.xml">sitemap</a>、<a href="/llms.txt">llms.txt</a> 一应俱全，代码高亮与移动端支持。觉得还不错？欢迎到 <a href="https://github.com/leanku/foliofield" rel="noreferrer" target="_blank">GitHub</a> 点个 Star，参照<a href="/blog/using-foliofield/">使用指南</a>，几分钟即完成搭建。',
+		en: 'foliofield is an open-source static site I built: chapters like a scroll, where <a href="/en/projects/">projects</a>, <a href="/en/blog/">writing</a>, <a href="/en/about/">about</a> and experiments each find their place. The design is this very page — rice paper beneath, ink for the words, one touch of cinnabar; restrained motion, generous whitespace. Features stay lean: bilingual by design, light and dark themes, <a href="/rss.xml">RSS</a>, sitemap, and <a href="/llms.txt">llms.txt</a> all included, with dual-theme code highlighting and a tidy mobile layout. If you would like to bind a volume like this, a star on <a href="https://github.com/leanku/foliofield" rel="noreferrer" target="_blank">GitHub</a> is welcome — then follow the <a href="/blog/using-foliofield/">guide</a> on this site and spin up your own in minutes.',
 	},
 	hero: {
 		title: 'Make work\nthat travels.',

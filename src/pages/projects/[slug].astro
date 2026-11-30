@@ -1,9 +1,164 @@
 ---
 import { getCollection, render } from 'astro:content';
-import ContentLayout from '../../layouts/ContentLayout.astro';
-import { entrySlug } from '../../lib/content';
-export async function getStaticPaths() { const projects = await getCollection('projects', ({ data }) => data.locale === 'zh'); return projects.map(entry => ({ params: { slug: entrySlug(entry.id) }, props: { entry } })); }
-const { entry } = Astro.props;
+import InkShell from '../../layouts/InkShell.astro';
+import { site } from '../../config/site';
+import { getProjects, entrySlug } from '../../lib/content';
+
+export async function getStaticPaths() {
+	const projects = await getProjects('zh');
+	return projects.map((entry, i) => ({
+		params: { slug: entrySlug(entry.id) },
+		props: { entry, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
+	}));
+}
+const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
+const slug = entrySlug(entry.id);
+const statusText: Record<string, string> = { live: '运行中', building: '构建中', planned: '规划中', archived: '已归档' };
+const website = entry.data.website;
+const github = entry.data.github;
+const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
 ---
-<ContentLayout title={entry.data.title} description={entry.data.description} locale="zh"><Content /></ContentLayout>
+<InkShell title={`${entry.data.title} · Leanku`} description={entry.data.description} locale="zh" active="projects" langHref={`/en/projects/${slug}/`} tags={entry.data.tags}>
+	<main>
+		<section class="proj-head">
+			<p class="page-label mono"><a href="/projects/">02 / Projects</a></p>
+			<h1 class="page-title">{entry.data.title}</h1>
+			<p class="page-aside">{entry.data.description}</p>
+			<div class="meta-row">
+				<span class="meta"><span class="k">状态</span><span class:list={['dot', entry.data.status]}></span><span>{statusText[entry.data.status]}</span></span>
+				{entry.data.tags.length > 0 && <span class="meta"><span class="k">技术</span><span class="v">{entry.data.tags.join(' · ')}</span></span>}
+				{website && (
+					<span class="meta"><span class="k">网址</span>
+						<a class="v" href={website} rel="noreferrer" target="_blank">{website.replace(/^https?:\/\/(www\.)?/, '')}
+							<svg width="13" height="13" viewBox="0 0 24 24" fill="none" set:html={arrow} />
+						</a>
+					</span>
+				)}
+			</div>
+			<div class="head-divider"></div>
+		</section>
+
+		<figure class="cover" aria-hidden="true">
+			<svg class="glyph" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19 12 5l8 14M8 15h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg>
+		</figure>
+
+		<div class="reading">
+			<article class="prose">
+				<Content />
+			</article>
+			<aside class="colophon">
+				<p class="c-k mono">项目档案 / COLOPHON</p>
+				<dl>
+					<div><dt>创建者</dt><dd>{entry.data.creator ?? site.creator.zh}</dd></div>
+					{entry.data.tags.length > 0 && <div><dt>技术栈</dt><dd class="mono">{entry.data.tags.join(' · ')}</dd></div>}
+					{entry.data.year && <div><dt>上线</dt><dd class="mono">{entry.data.year} · {statusText[entry.data.status]}</dd></div>}
+					{github && (
+						<div><dt>源码</dt><dd class="mono">
+							<a href={github} rel="noreferrer" target="_blank">GitHub
+								<svg width="12" height="12" viewBox="0 0 24 24" fill="none" set:html={arrow} />
+							</a>
+						</dd></div>
+					)}
+				</dl>
+			</aside>
+		</div>
+
+		<nav class="prevnext" aria-label="项目导航">
+			{prev ? (
+				<a class="pn-cell" href={`/projects/${entrySlug(prev.id)}/`}>
+					<span class="pn-key mono">← 上一篇</span>
+					<span class="pn-name">{prev.data.title} — {prev.data.description}</span>
+				</a>
+			) : (
+				<span class="pn-cell"><span class="pn-key mono">← 上一篇</span><span class="pn-name is-end">已是第一个项目</span></span>
+			)}
+			{next ? (
+				<a class="pn-cell next" href={`/projects/${entrySlug(next.id)}/`}>
+					<span class="pn-key mono">下一篇 →</span>
+					<span class="pn-name">{next.data.title} — {next.data.description}</span>
+				</a>
+			) : (
+				<span class="pn-cell next"><span class="pn-key mono">下一篇 →</span><span class="pn-name is-end">已是最新一个项目</span></span>
+			)}
+		</nav>
+	</main>
+</InkShell>
+
+<style>
+	/* ---------- 页首题签（册页） ---------- */
+	.proj-head { padding: 150px var(--gutter) 0; }
+	.meta-row { margin-top: 22px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+	.meta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft-ink); }
+	.meta .k { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+	.meta .v { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; }
+	.meta a.v { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); transition: color .2s, border-color .2s; display: inline-flex; align-items: center; gap: 5px; }
+	.meta a.v:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+	.head-divider { margin-top: 30px; height: 1px; background: var(--line); }
+
+	/* 状态圆点：与项目列表页同体系（四档），令牌随主题自动翻转 */
+	.dot { width: 7px; height: 7px; border-radius: 99px; flex: none; }
+	.dot.live { background: var(--cinnabar); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cinnabar) 18%, transparent); }
+	.dot.building { background: transparent; border: 1.5px solid var(--ink); animation: pulse 2.2s ease-in-out infinite; }
+	.dot.planned { background: color-mix(in srgb, var(--ink) 28%, var(--paper)); }
+	.dot.archived, .dot.none { background: var(--line); }
+	@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+
+	/* ---------- 封面 ---------- */
+	.cover {
+		margin: 44px auto 0;
+		width: min(calc(100% - var(--gutter) * 2), 1076px);
+		height: clamp(260px, 42vw, 500px); border-radius: 4px; overflow: hidden;
+		border: 1px solid var(--line);
+		background:
+			radial-gradient(120% 90% at 82% 0%, color-mix(in srgb, var(--ink) 5%, transparent), transparent 55%),
+			radial-gradient(90% 70% at 12% 100%, color-mix(in srgb, var(--ink) 7%, transparent), transparent 60%),
+			color-mix(in srgb, var(--soft) 94%, var(--ink));
+		display: grid; place-items: center;
+	}
+	.cover .glyph { opacity: .14; transform: scale(4.2); transform-origin: center; color: var(--ink); }
+
+	/* ---------- 正文 + 档案栏 ---------- */
+	.reading { padding: 60px var(--gutter) 0; display: grid; grid-template-columns: minmax(0, 720px) 260px; justify-content: center; gap: clamp(40px, 6vw, 96px); align-items: start; }
+	.prose { max-width: 46em; }
+	.prose :global(h2) { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 34px 0 14px; }
+	.prose :global(h2:first-child) { margin-top: 0; }
+	.prose :global(p) { font-size: 15px; line-height: 1.9; color: var(--soft-ink); }
+	.prose :global(p + p) { margin-top: 12px; }
+	.prose :global(a) { color: var(--soft-ink); border-bottom: 1px solid color-mix(in srgb, var(--cinnabar) 55%, transparent); transition: color .2s, border-color .2s; }
+	.prose :global(a:hover) { color: var(--cinnabar); }
+	.prose :global(ul) { margin: 14px 0 0; padding-left: 1.2em; font-size: 15px; line-height: 1.9; color: var(--soft-ink); }
+	.prose :global(li + li) { margin-top: 6px; }
+	.prose :global(strong) { color: var(--ink); font-weight: 600; }
+	.prose :global(code) { font-family: var(--mono); font-size: .88em; background: var(--soft); border-radius: 3px; padding: .1em .4em; }
+
+	.colophon { border-left: 1px solid var(--line); padding-left: 28px; }
+	.colophon .c-k { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+	.colophon dl { margin: 18px 0 0; display: grid; gap: 16px; }
+	.colophon dt { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+	.colophon dd { margin-top: 4px; font-size: 13px; color: var(--soft-ink); }
+	.colophon dd.mono { font-family: var(--mono); letter-spacing: .02em; }
+	.colophon a { border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); display: inline-flex; align-items: center; gap: 5px; transition: color .2s, border-color .2s; }
+	.colophon a:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+
+	/* ---------- 前后篇 ---------- */
+	.prevnext { margin-top: 76px; padding: 0 var(--gutter); display: flex; justify-content: space-between; gap: 24px; }
+	.pn-cell { display: grid; gap: 8px; max-width: 44%; }
+	.pn-cell.next { text-align: right; justify-items: end; }
+	.pn-key { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); }
+	.pn-name { font-size: 14px; font-weight: 500; color: var(--ink); transition: opacity .2s; }
+	.pn-name.is-end { color: var(--muted); font-weight: 400; }
+	a.pn-cell:hover .pn-name { opacity: .65; }
+
+	/* ---------- 响应式 ---------- */
+	@media (max-width: 1080px) {
+		.reading { grid-template-columns: 1fr; gap: 40px; }
+		.colophon { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; max-width: 34em; }
+		.colophon dl { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+	}
+	@media (max-width: 760px) {
+		.proj-head { padding-top: 120px; }
+		.meta-row { gap: 16px; }
+		.pn-name { font-size: 13px; }
+	}
+</style>

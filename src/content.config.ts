@@ -10,6 +10,7 @@ const blog = defineCollection({
 		title: z.string(),
 		description: z.string(),
 		date: z.coerce.date(),
+		updated: z.coerce.date().optional(),
 		tags: z.array(z.string()).default([]),
 		locale,
 		translationKey: z.string(),
@@ -28,6 +29,10 @@ const projects = defineCollection({
 		featured: z.boolean().default(false),
 		order: z.number().default(0),
 		status: z.enum(['live', 'building', 'planned', 'archived']),
+		/** 上线年份（可选）：详情页档案栏「上线」行 */
+		year: z.number().optional(),
+		/** 创建者（可选）：覆盖 site.creator 的站点默认值 */
+		creator: z.string().optional(),
 		github: z.string().url().optional(),
 		website: z.string().url().optional(),
 	}),

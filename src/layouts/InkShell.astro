@@ -1,14 +1,21 @@
 ---
 /* 子页共享壳层：与首页「山水墨韵」同一墨色体系（原型 v4/ink.css + ink.js 的项目化）
    用法：<InkShell title description locale active langHref> <main>…</main> </InkShell> */
+import SEOHead from '../components/SEOHead.astro';
 interface Props {
 	title: string;
 	description: string;
 	locale: 'zh' | 'en';
 	active?: 'projects' | 'blog' | 'about';
-	langHref: string;
+	/** 对应语言版本路径；传 null 禁用 hreflang（如 404） */
+	langHref?: string | null;
+	type?: 'website' | 'article';
+	publishedTime?: Date;
+	modifiedTime?: Date;
+	tags?: string[];
+	noindex?: boolean;
 }
-const { title, description, locale, active, langHref } = Astro.props;
+const { title, description, locale, active, langHref, type = 'website', publishedTime, modifiedTime, tags, noindex } = Astro.props;
 const home = locale === 'zh' ? '/' : '/en/';
 const nav = locale === 'zh'
 	? [{ id: 'home', label: '卷首', href: '/' }, { id: 'projects', label: '作品', href: '/projects/' }, { id: 'blog', label: '文字', href: '/blog/' }, { id: 'about', label: '联系', href: '/about/' }]
@@ -26,9 +33,7 @@ const t = {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="light dark" />
-		<meta name="description" content={description} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
+		<SEOHead {title} {description} {locale} {langHref} {type} {publishedTime} {modifiedTime} {tags} {noindex} />
 		<meta name="theme-color" content="#ffffff" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -152,10 +157,14 @@ const t = {
 			.ctrl:hover { color: var(--ink); }
 			.ctrl.is-here { color: var(--ink); font-weight: 600; }
 			.header-right .ctrl:hover { background: var(--soft); }
+			/* 右侧主题/语言按钮：与首页同规格（38px 宽、14px 字号），主题符号再放大一号 */
+			.header-right .ctrl { min-width: 38px; padding: 0 12px; font-size: 14px; }
+			.header-right [data-theme-btn] { font-size: 15px; }
 			@media (max-width: 760px) {
 				.header-nav { gap: 2px; }
 				.brand { display: none; }
 				.ctrl { padding: 0 7px; min-width: 30px; }
+				.header-right .ctrl { min-width: 30px; padding: 0 8px; }
 			}
 
 			/* 页首章节标签 + 大标题（册页题签） */

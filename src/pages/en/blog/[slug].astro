@@ -14,7 +14,7 @@ const words = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 220));
 const dateISO = entry.data.date.toISOString().slice(0, 10);
 ---
-<InkShell title={`${entry.data.title} · Leanku`} description={entry.data.description} locale="en" active="blog" langHref={`/blog/${entrySlug(entry.id)}/`}>
+<InkShell title={`${entry.data.title} · Leanku`} description={entry.data.description} locale="en" active="blog" langHref={`/blog/${entrySlug(entry.id)}/`} type="article" publishedTime={entry.data.date} modifiedTime={entry.data.updated} tags={entry.data.tags}>
 	<main class="reading">
 		<article class="article">
 			<p class="page-label mono"><a href="/en/blog/">03 / Writing</a></p>
@@ -73,6 +73,9 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	.prose :global(li) { margin: 7px 0; }
 	.prose :global(li::marker) { color: var(--muted); }
 	.prose :global(table) { width: 100%; border-collapse: collapse; margin: 26px 0; font-size: 14px; line-height: 1.7; }
+	/* 长串代码/URL 防撑破；溢出断词可继承到内联 code */
+	.prose :global(p), .prose :global(li), .prose :global(td), .prose :global(th) { overflow-wrap: break-word; }
+	.prose :global(img) { max-width: 100%; height: auto; }
 	.prose :global(th) { text-align: left; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); }
 	.prose :global(td) { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 	.prose :global(td:first-child), .prose :global(th:first-child) { padding-left: 2px; }
@@ -101,6 +104,13 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	.toc nav a { font-size: 12.5px; color: var(--muted); transition: color .2s; }
 	.toc nav a:hover, .toc nav a.on { color: var(--ink); }
 	@media (max-width: 1080px) { .reading { grid-template-columns: 1fr; } .toc { display: none; } }
+	/* 移动端：表格降级为横向滚动容器；前后篇并排改纵排 */
+	@media (max-width: 760px) {
+		.prose :global(table) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+		.neighbors { grid-template-columns: 1fr; gap: 0; }
+		.neighbors > :nth-child(2) { text-align: left; }
+		.neighbors .edge:nth-child(2) { justify-content: flex-start; }
+	}
 </style>
 <script>
 	const fill = document.getElementById('toc-fill');

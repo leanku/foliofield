@@ -7,6 +7,7 @@ translationKey: typelex
 featured: true
 order: 3
 status: building
+year: 2026
 ---
 
 正在构建中。

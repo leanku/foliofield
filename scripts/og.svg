@@ -1,0 +1,13 @@
+<!-- OG 分享图源文件 1200×630：纯 logo——宣纸底 + 居中双峰字标，无文字
+     重新生成：node scripts/gen-og.mjs（sharp SVG→PNG） -->
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <!-- 宣纸底 -->
+  <rect width="1200" height="630" fill="#f7f6f2"/>
+
+  <!-- 居中双峰 logo（与站内 logo 同形：square linecap 双峰 + 横线） -->
+  <g transform="translate(468 187) scale(11)" stroke="#0a0a0a" stroke-width="1.6"
+     stroke-linecap="square" fill="none">
+    <path d="M4 19 L12 5 L20 19"/>
+    <path d="M8 15 L16 15"/>
+  </g>
+</svg>

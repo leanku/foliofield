@@ -2,7 +2,7 @@
 import InkShell from '../../layouts/InkShell.astro';
 import { getProjects, entrySlug } from '../../lib/content';
 const projects = await getProjects('zh');
-const statusLabel: Record<string, string> = { live: 'Live', building: 'Building', planned: 'Planned' };
+const statusLabel: Record<string, string> = { live: '运行中', building: '构建中', planned: '规划中', archived: '已归档' };
 ---
 <InkShell title="作品 · Leanku" description="作品名录：闻言录、TypeLex、LeanStudio 等，每一块都摆在田埂上看得见收成。" locale="zh" active="projects" langHref="/en/projects/">
 	<main class="page">
