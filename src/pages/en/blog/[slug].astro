@@ -1,8 +1,120 @@
 ---
-import { getCollection, render } from 'astro:content';
-import ContentLayout from '../../../layouts/ContentLayout.astro';
-import { entrySlug } from '../../../lib/content';
-export async function getStaticPaths() { const items = await getCollection('blog', ({ data }) => data.locale === 'en' && !data.draft); return items.map(entry => ({ params: { slug: entrySlug(entry.id) }, props: { entry } })); }
-const { entry } = Astro.props; const { Content } = await render(entry);
+import { render } from 'astro:content';
+import { getPosts, entrySlug } from '../../../lib/content';
+import { site } from '../../../config/site';
+import InkShell from '../../../layouts/InkShell.astro';
+export async function getStaticPaths() {
+	const posts = await getPosts('en');
+	return posts.map((entry, i) => ({ params: { slug: entrySlug(entry.id) }, props: { entry, prev: posts[i + 1] ?? null, next: posts[i - 1] ?? null } }));
+}
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const words = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 220));
+const dateISO = entry.data.date.toISOString().slice(0, 10);
 ---
-<ContentLayout title={entry.data.title} description={entry.data.description} locale="en"><Content /></ContentLayout>
+<InkShell title={`${entry.data.title} · Leanku`} description={entry.data.description} locale="en" active="blog" langHref={`/blog/${entrySlug(entry.id)}/`}>
+	<main class="reading">
+		<article class="article">
+			<p class="page-label mono"><a href="/en/blog/">03 / Writing</a></p>
+			<h1 class="title">{entry.data.title}</h1>
+			<div class="byline">
+				<span class="avatar avatar-sm" aria-hidden="true"><img src={site.avatar} alt="" loading="lazy" /></span>
+				<span class="by">Leanku</span>
+				<span class="dot" aria-hidden="true">·</span>
+				<time datetime={dateISO}>{dateISO}</time>
+				<span class="dot" aria-hidden="true">·</span>
+				<span>{minutes} min read</span>
+				<span class="dot" aria-hidden="true">·</span>
+				<span>{entry.data.tags.join(' / ')}</span>
+			</div>
+			<div class="prose">
+				<Content />
+			</div>
+			<nav class="neighbors">
+				{prev ? (
+					<a href={`/en/blog/${entrySlug(prev.id)}/`}><span class="dir">← Previous</span><span class="t">{prev.data.title}</span></a>
+				) : <span class="edge">Earliest post</span>}
+				{next ? (
+					<a href={`/en/blog/${entrySlug(next.id)}/`}><span class="dir">Next →</span><span class="t">{next.data.title}</span></a>
+				) : <span class="edge">Latest post</span>}
+			</nav>
+		</article>
+
+		{toc.length > 0 && (
+			<aside class="toc" aria-label="Table of contents">
+				<span class="toc-line" aria-hidden="true"><span class="toc-fill" id="toc-fill"></span></span>
+				<div>
+					<h2 class="mono">Contents</h2>
+					<nav>
+						{toc.map((h) => <a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a>)}
+					</nav>
+				</div>
+			</aside>
+		)}
+	</main>
+</InkShell>
+<style>
+	.reading { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 236px); justify-content: center; gap: clamp(40px, 6vw, 96px); padding: 150px var(--gutter) 80px; }
+	.article { max-width: 760px; }
+	.byline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+	.byline .by { color: var(--soft-ink); font-weight: 500; letter-spacing: .06em; }
+	.byline .dot { color: var(--line); }
+	.title { font-size: clamp(30px, 4.4vw, 50px); font-weight: 600; letter-spacing: -.05em; line-height: 1.1; margin-top: 14px; }
+	.prose { margin-top: 34px; font-size: 16.5px; line-height: 1.9; color: var(--ink); }
+	.prose :global(p) { margin: 0 0 22px; }
+	.prose :global(p:first-of-type) { font-size: 18.5px; color: var(--soft-ink); }
+	.prose :global(h2) { font-size: 21px; font-weight: 600; letter-spacing: -.03em; margin: 48px 0 14px; scroll-margin-top: 96px; }
+	.prose :global(h3) { font-size: 16px; font-weight: 600; letter-spacing: -.02em; margin: 38px 0 12px; scroll-margin-top: 96px; }
+	.prose :global(a) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 38%, transparent); transition: color .2s, text-decoration-color .2s; }
+	.prose :global(a:hover) { color: var(--link); text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); }
+	.prose :global(ul), .prose :global(ol) { margin: 0 0 22px; padding-left: 24px; }
+	.prose :global(li) { margin: 7px 0; }
+	.prose :global(li::marker) { color: var(--muted); }
+	.prose :global(table) { width: 100%; border-collapse: collapse; margin: 26px 0; font-size: 14px; line-height: 1.7; }
+	.prose :global(th) { text-align: left; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); }
+	.prose :global(td) { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+	.prose :global(td:first-child), .prose :global(th:first-child) { padding-left: 2px; }
+	.prose :global(td:last-child), .prose :global(th:last-child) { padding-right: 2px; }
+	.prose :global(blockquote) { margin: 26px 0; padding: 2px 0 2px 20px; border-left: 2px solid var(--ink); color: var(--soft-ink); }
+	.prose :global(pre) {
+		font-family: var(--mono); font-size: 12.5px; line-height: 1.7;
+		background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
+		padding: 16px 18px; overflow-x: auto; margin: 26px 0;
+	}
+	.prose :global(code) { font-family: var(--mono); font-size: .88em; background: var(--soft); padding: 1px 5px; border-radius: 3px; }
+	.prose :global(pre code) { background: none; padding: 0; }
+	.neighbors { margin-top: 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+	.neighbors a { padding: 16px 0; display: grid; gap: 6px; align-content: start; }
+	.neighbors .dir { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+	.neighbors .t { font-size: 15.5px; font-weight: 500; letter-spacing: -.02em; }
+	.neighbors a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+	.neighbors .edge { padding: 16px 0; display: flex; align-items: center; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); }
+	.neighbors > :nth-child(2) { text-align: right; }
+	.neighbors .edge:nth-child(2) { justify-content: flex-end; }
+	.toc { position: sticky; top: 120px; align-self: start; display: grid; grid-template-columns: 2px 1fr; gap: 0 16px; height: fit-content; }
+	.toc-line { position: relative; width: 2px; background: var(--line); border-radius: 1px; }
+	.toc-fill { position: absolute; top: 0; left: 0; width: 100%; background: var(--ink); height: calc(var(--track, 0%)); transition: height .2s linear; }
+	.toc h2 { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; margin-bottom: 14px; }
+	.toc nav { display: grid; gap: 10px; }
+	.toc nav a { font-size: 12.5px; color: var(--muted); transition: color .2s; }
+	.toc nav a:hover, .toc nav a.on { color: var(--ink); }
+	@media (max-width: 1080px) { .reading { grid-template-columns: 1fr; } .toc { display: none; } }
+</style>
+<script>
+	const fill = document.getElementById('toc-fill');
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+	const sections = links.map((a) => document.getElementById(a.dataset.toc ?? ''));
+	function paint() {
+		if (!fill) return;
+		const doc = document.documentElement;
+		const total = doc.scrollHeight - innerHeight;
+		fill.style.setProperty('--track', `${total > 0 ? Math.min(100, (scrollY / total) * 100) : 0}%`);
+		let current = -1;
+		sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.42) current = i; });
+		links.forEach((a, i) => a.classList.toggle('on', i === current));
+	}
+	addEventListener('scroll', paint, { passive: true });
+	paint();
+</script>

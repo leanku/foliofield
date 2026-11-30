@@ -1,5 +1,137 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+/* 404 · 星尘散尽：与首页「聚拢成印」同源反向——此处是散场 */
+import InkShell from '../layouts/InkShell.astro';
 ---
-<BaseLayout title="Page not found — Foliofield"><section class="shell lost"><p>404</p><h1>This page went elsewhere.</h1><a href="/">Return home</a></section></BaseLayout>
-<style>.lost { min-height: 75svh; padding-top: 20vh; }.lost p { color: var(--signal); }.lost h1 { font: 400 clamp(3rem, 8vw, 8rem)/.9 var(--display); letter-spacing: -.08em; max-width: 9ch; }.lost a { border-bottom: 1px solid var(--paper); }</style>
+<InkShell
+	title="404 · 卷中无此页 — Leanku"
+	description="此页未归于任何一卷。"
+	locale="zh"
+	langHref="/"
+>
+	<main class="page">
+		<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+		<section class="lost">
+			<p class="label">Not found</p>
+			<p class="num">404</p>
+			<h1>字迹散作星尘</h1>
+			<p class="aside">此页未归于任何一卷</p>
+			<p class="path mono" id="lostPath">/</p>
+			<a class="home" href="/" aria-label="返回卷首">→</a>
+		</section>
+	</main>
+</InkShell>
+
+<style>
+	.page {
+		min-height: calc(100svh - 120px);
+		display: grid; place-items: center;
+		position: relative; overflow: hidden;
+	}
+	.dust { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+	.lost {
+		position: relative; z-index: 1;
+		display: flex; flex-direction: column; align-items: center;
+		text-align: center; padding: 0 24px;
+	}
+	.lost .label { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; margin: 0 0 10px; }
+	.lost .num {
+		font-family: var(--mono); font-weight: 400;
+		font-size: clamp(64px, 12vw, 112px); letter-spacing: .06em;
+		line-height: 1; margin: 0 0 8px; color: var(--ink);
+	}
+	.lost h1 {
+		font-family: var(--song); font-weight: 400;
+		font-size: clamp(28px, 4.8vw, 44px); letter-spacing: .12em;
+		margin: 4px 0 14px; color: var(--ink);
+	}
+	.lost .aside { font-size: 14px; color: var(--soft-ink); margin: 0 0 10px; }
+	.lost .path {
+		font-family: var(--mono); font-size: 11px; color: var(--muted);
+		margin: 0 0 34px; max-width: 80vw; overflow: hidden;
+		text-overflow: ellipsis; white-space: nowrap;
+	}
+	.lost .home {
+		font-family: var(--mono); font-size: 16px; color: var(--ink);
+		text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+		padding: 2px 6px 4px; transition: color .2s, border-color .2s;
+	}
+	.lost .home:hover { color: var(--link); border-color: color-mix(in srgb, var(--link) 45%, transparent); }
+	@media (prefers-reduced-motion: reduce) { .dust { display: none; } }
+</style>
+
+<script is:inline>
+	/* 星尘散尽：微尘自中心字迹处化开、缓缓漂散、循环重聚——聚拢的反面 */
+	(function () {
+		const cv = document.getElementById('dust');
+		if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const cx = cv.getContext('2d');
+		let W = 0, H = 0, dpr = 1, dark = false, parts = [];
+
+		const readTheme = () => { dark = document.documentElement.dataset.theme === 'dark'; };
+		readTheme();
+		new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+		function resize() {
+			dpr = Math.min(devicePixelRatio || 1, 2);
+			W = cv.clientWidth || 0; H = cv.clientHeight || 0;
+			if (!W || !H) return;
+			cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+			cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		}
+		resize();
+		new ResizeObserver(resize).observe(cv); // 尺寸就绪/变化时重设，兜底零尺寸初帧
+
+		const N = Math.min(190, Math.max(90, Math.round((W * H) / 9000)));
+		function spawn(p, fresh) {
+			// 初始聚在中心一小团（残余字迹），随寿命向外散开
+			const a = Math.random() * Math.PI * 2;
+			const r0 = fresh ? Math.random() * 30 : 8 + Math.random() * 56;
+			p.x = W / 2 + Math.cos(a) * r0;
+			p.y = H / 2 + Math.sin(a) * r0 * .6;
+			p.vx = Math.cos(a) * (.22 + Math.random() * .62);
+			p.vy = Math.sin(a) * (.16 + Math.random() * .5) - .08;
+			p.r = fresh ? .9 + Math.random() * 1.3 : 2.2;
+			p.life = fresh ? Math.random() * 9 : 0;
+			p.dur = 10 + Math.random() * 9;
+			p.cinnabar = Math.random() < .05;
+			p.seed = Math.random() * 100;
+			p.amp = .4 + Math.random() * .8;
+		}
+		for (let i = 0; i < N; i++) { const p = {}; spawn(p, true); parts.push(p); }
+
+		let last = 0;
+		function tick(t) {
+			const dt = Math.min(50, t - last); last = t;
+			cx.clearRect(0, 0, W, H);
+			for (const p of parts) {
+				p.life += dt / 1000;
+				if (p.life > p.dur) spawn(p, false);
+				const k = p.life / p.dur;               // 0 聚 → 1 散尽
+				const fade = k < .1 ? k / .1 : 1 - (k - .1) / .9;
+				const twinkle = .72 + .28 * Math.sin(t / 320 + p.seed * 7); // 星芒明灭
+				p.x += p.vx * dt / 16; p.y += p.vy * dt / 16;
+				p.x += Math.sin(t / 1300 + p.seed) * p.amp;
+				// 中心净空区：文字范围内粒子隐去，飘出才显形（椭圆平滑过渡）
+				const nx = (p.x - W / 2) / (W * .30), ny = (p.y - H / 2) / (H * .34);
+				const d = Math.min(1, Math.max(0, Math.sqrt(nx * nx + ny * ny)));
+				const clear = d * d * (3 - 2 * d);
+				const alpha = (dark ? .95 : .9) * Math.max(0, fade) * twinkle * clear;
+				cx.beginPath();
+				cx.fillStyle = p.cinnabar
+					? (dark ? 'rgba(204,77,61,' : 'rgba(133,36,28,') + (alpha * .92).toFixed(3) + ')'
+					: (dark ? 'rgba(244,244,244,' : 'rgba(10,10,10,') + alpha.toFixed(3) + ')';
+				cx.arc(p.x, p.y, p.r * (1 - k * .3), 0, Math.PI * 2);
+				cx.fill();
+			}
+			requestAnimationFrame(tick);
+		}
+		requestAnimationFrame(tick); // 启动循环
+
+		/* 展示访客实际抵达的路径 */
+		const lostPath = document.getElementById('lostPath');
+		try {
+			const real = decodeURIComponent(location.pathname);
+			if (real && real !== '/' && !/404\.html?$/.test(real)) lostPath.textContent = real;
+		} catch {}
+	})();
+</script>

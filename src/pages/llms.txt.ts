@@ -1,0 +1,60 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { getPosts, getProjects, entrySlug } from '../lib/content';
+import { site } from '../config/site';
+
+// 站点导览 + 引流文案：按 llms.txt 提案格式生成，静态输出时预渲染为 dist/llms.txt
+// 链接 slug 与站内路由的清洗规则一致（entrySlug），避免 Agent 按导览访问时拿到 404
+type Post = Awaited<ReturnType<typeof getPosts>>[number];
+
+export const GET: APIRoute = async ({ site: base }) => {
+	const origin = (base ?? new URL('https://leanku.com')).origin;
+	const gh = site.socials.find((s) => s.label === 'GitHub');
+
+	// 已在「起点」小节推荐的文章在导览中置底，避免重复占位
+	const demoteMeta = (posts: Post[]) => {
+		const meta = posts.filter((p) => entrySlug(p.id) === 'llmstxt');
+		const rest = posts.filter((p) => entrySlug(p.id) !== 'llmstxt');
+		return [...rest, ...meta];
+	};
+
+	const lines: string[] = [
+		'# Leanku · foliofield',
+		'',
+		'> foliofield 是开发者 Leanku 的个人站点：「folio」是纸页，「field」是田野——收纳做过的作品、写下的文字，以及还在进行中的实验。全站以 Astro 静态构建，以墨与宣纸为底的中文排版美学，中英双语并行，并为人类读者与 AI Agent 提供同等的阅读入口。',
+		'>',
+		'> foliofield is the personal site of Leanku, an independent developer — projects, writing, and experiments in progress. Built statically with Astro, ink-on-paper typography, bilingual, and equally readable by humans and agents.',
+		'',
+		'## 起点 · Start here',
+		'',
+		`- [卷首 · Home](${origin}/)：从「字标聚拢」动效开始的整站故事`,
+		`- [联系 · About](${origin}/about/)：项目自述、卷末刊记与联系方式`,
+		gh
+			? `- [GitHub ↗](${gh.href})：本站源码开源，欢迎 Star 与 Issue`
+			: `- [GitHub ↗](https://github.com/leanku/foliofield)：本站源码开源，欢迎 Star 与 Issue`,
+		`- [RSS 订阅](${origin}/rss.xml)：文章更新，第一时间送达`,
+		`- [本文件是如何生成的？](${origin}/blog/llmstxt/)：llms.txt 方案与 Astro 实现`,
+		'',
+	];
+
+	for (const locale of ['zh', 'en'] as const) {
+		const projects = await getProjects(locale);
+		const posts = demoteMeta(await getPosts(locale));
+		lines.push(
+			locale === 'zh' ? '## 作品 · Projects（中文）' : '## Projects (English)',
+			'',
+			...projects.map((p) => `- [${p.data.title}](${origin}/projects/${entrySlug(p.id)}/)：${p.data.description}`),
+			'',
+		);
+		lines.push(
+			locale === 'zh' ? '## 文字 · Writing（中文）' : '## Writing (English)',
+			'',
+			...posts.map((post) => `- [${post.data.title}](${origin}/blog/${entrySlug(post.id)}/)：${post.data.description}`),
+			'',
+		);
+	}
+
+	return new Response(lines.join('\n'), {
+		headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+	});
+};

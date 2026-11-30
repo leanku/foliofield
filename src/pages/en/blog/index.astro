@@ -1,8 +1,65 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InkShell from '../../../layouts/InkShell.astro';
 import { getPosts, entrySlug } from '../../../lib/content';
-import { formatDate } from '../../../lib/dates';
 const posts = await getPosts('en');
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+const monthDay = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 ---
-<BaseLayout title="Writing — Leanku" locale="en"><section class="archive shell"><p>WRITING</p><h1>Notes from the work.</h1><div>{posts.map(post => <a href={`/en/blog/${entrySlug(post.id)}/`}><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'en')}</time><span>{post.data.title}</span><small>{post.data.tags.join(', ')}</small></a>)}</div></section></BaseLayout>
-<style>.archive { padding: clamp(5rem, 12vw, 10rem) 0; }.archive > p, small, time { color: var(--muted); font-size: .8rem; }.archive h1 { font: 400 clamp(3.5rem, 9vw, 9rem)/.86 var(--display); letter-spacing: -.09em; margin: 2rem 0 6rem; max-width: 9ch; }.archive > div { border-top: 1px solid var(--line); }.archive a { align-items: baseline; border-bottom: 1px solid var(--line); display: grid; gap: 1rem; grid-template-columns: 10rem 1fr auto; padding: 1.5rem 0; }.archive a:hover span { color: var(--signal); }.archive a span { font-size: clamp(1.1rem, 2vw, 1.6rem); } @media (max-width: 640px) { .archive a { grid-template-columns: 1fr auto; }.archive time { grid-column: 1 / -1; } }</style>
+<InkShell title="Writing — Leanku" description="Writing: worked-out and not-yet-worked-out thoughts, all laid on paper." locale="en" active="blog" langHref="/blog/">
+	<main class="page">
+		<p class="page-label mono">03 / Writing</p>
+		<h1 class="page-title">notes<em>.</em></h1>
+		<p class="page-aside">Worked-out and not-yet-worked-out, all laid on paper.</p>
+
+		{years.map((year) => (
+			<section class="volume" aria-label={`${year} posts`}>
+				<div class="year mono" aria-hidden="true">20<span class="year-ink">{String(year).slice(2)}</span></div>
+				<div class="posts">
+					{posts.filter((p) => p.data.date.getFullYear() === year).map((post) => (
+						<a class="post" href={`/en/blog/${entrySlug(post.id)}/`}>
+							<time datetime={post.data.date.toISOString().slice(0, 10)} class="mono">{monthDay(post.data.date)}</time>
+							<h2>{post.data.title}</h2>
+							<span class="tag">{post.data.tags[0]}</span>
+							<p>{post.data.description}</p>
+						</a>
+					))}
+				</div>
+			</section>
+		))}
+	</main>
+</InkShell>
+<style>
+	.volume { margin-top: clamp(40px, 7vh, 72px); position: relative; }
+	.year {
+		font-size: clamp(90px, 17vw, 210px); font-weight: 600; letter-spacing: -.06em;
+		line-height: .82; color: transparent;
+		-webkit-text-stroke: 1px var(--line);
+		user-select: none; pointer-events: none;
+	}
+	.year .year-ink { color: var(--soft); -webkit-text-stroke: 0; }
+	.posts { margin-top: -8px; border-top: 1px solid var(--line); }
+	.post {
+		display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+		gap: 4px 24px; align-items: baseline;
+		border-bottom: 1px solid var(--line); padding: 24px 0;
+	}
+	.post time { font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+	.post h2 {
+		font-size: clamp(19px, 2.4vw, 27px); font-weight: 500; letter-spacing: -.03em;
+		width: fit-content; position: relative; transition: color .2s;
+	}
+	.post h2::after {
+		content: ""; position: absolute; left: 0; bottom: -5px; height: 2px; width: 100%;
+		background: var(--ink); transform: scaleX(0); transform-origin: left;
+		transition: transform .42s var(--ease);
+	}
+	.post:hover h2::after { transform: scaleX(1); }
+	.post:hover h2 { color: var(--ink); }
+	.post .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+	.post p { grid-column: 2; color: var(--muted); font-size: 14px; max-width: 46em; }
+	@media (max-width: 720px) {
+		.post { grid-template-columns: 1fr auto; }
+		.post time { grid-column: 1 / -1; }
+		.post p { grid-column: 1 / -1; }
+	}
+</style>

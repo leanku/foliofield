@@ -1,4 +1,105 @@
 ---
-import ContentLayout from '../../../layouts/ContentLayout.astro';
+import InkShell from '../../../layouts/InkShell.astro';
+import { site } from '../../../config/site';
+import { getProjects } from '../../../lib/content';
+const building = (await getProjects('en')).find((p) => p.data.status === 'building');
+const github = site.socials.find((s) => s.label === 'GitHub');
+const year = new Date().getFullYear();
 ---
-<ContentLayout title="About Leanku" description="Independent developer working on dependable software." locale="en"><p>I am an independent developer working across PHP, Hyperf and backend engineering.</p><p>I like making complex systems clearer, and I am exploring practical applications for AI agents, RAG and MCP.</p></ContentLayout>
+<InkShell title="About — Leanku" description="Independent developer building dependable software. Now exploring AI agents and MCP." locale="en" active="about" langHref="/about/">
+	<main class="page">
+		<p class="page-label mono">04 / About</p>
+		<h1 class="page-title">Leanku<em>foliofield</em></h1>
+		<p class="page-aside">Backend systems and open-source tools. Now exploring AI agents and MCP.</p>
+
+		<div class="stage">
+			<div class="lead">
+				<div class="who">
+					<span class="avatar avatar-lg" role="img" aria-label="Leanku avatar">
+						<img src={site.avatar} alt="" loading="lazy" />
+					</span>
+					<dl class="facts">
+						<div><dt>Based in</dt><dd>{site.location}</dd></div>
+						<div><dt>Now building</dt><dd>{building?.data.title ?? '—'}</dd></div>
+						<div><dt>Open to</dt><dd>Remote collab</dd></div>
+					</dl>
+				</div>
+
+				{site.bio.en && <p class="bio" set:html={site.bio.en} />}
+			</div>
+
+			<div class="colophon" aria-label="Colophon">
+				<span class="colophon-line" aria-hidden="true"></span>
+				<div class="colophon-rows">
+					<div class="c-row"><span class="c-k">Built</span><span class="c-v">Static build with Astro</span></div>
+					<div class="c-row"><span class="c-k">Type</span><span class="c-v">Geist · Songti</span></div>
+					<div class="c-row"><span class="c-k">Feed</span><span class="c-v"><a href="/rss.xml">RSS</a> · <a href="/sitemap-index.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span></div>
+					<div class="c-row"><span class="c-k">Est</span><span class="c-v"><span class="js-year">{year}</span> · {site.location}</span></div>
+					<div class="c-row"><span class="c-k">Src</span><span class="c-v">{github
+						? <a href={github.href} target="_blank" rel="noreferrer">GitHub ↗</a>
+						: <a href="#github" data-demo="GitHub">GitHub ↗</a>}</span></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="stroke" aria-hidden="true"></div>
+
+		<div class="contact">
+			{site.email ? (
+				<a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+			) : (
+				<a class="mail" href="#mail" data-demo="Email TBC">Email <span class="placeholder">TBC</span></a>
+			)}
+			<div class="socials">
+				{site.socials.map((s) => <a href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
+				<a href="/rss.xml">RSS</a>
+			</div>
+		</div>
+	</main>
+</InkShell>
+<style>
+	.page { min-height: calc(100svh - 120px); display: flex; flex-direction: column; }
+	.page-title em { font-size: .55em; letter-spacing: -.02em; margin-left: 10px; }
+
+	.who { margin-top: clamp(36px, 7vh, 64px); display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+	.facts { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 44px; }
+	.facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+	.facts dd { margin-top: 6px; font-size: 14px; color: var(--ink); }
+
+	/* Reserved note below .who: plain paragraph with inline styling */
+	.bio { margin-top: clamp(22px, 3.4vh, 32px); max-width: 34em; font-size: 15px; line-height: 1.9; color: var(--soft-ink); }
+	.bio :global(strong) { font-weight: 600; color: var(--ink); }
+	.bio :global(a) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 38%, transparent); transition: color .2s, text-decoration-color .2s; }
+	.bio :global(a:hover) { color: var(--link); text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); }
+
+	/* Middle stage: content left, colophon right */
+	.stage { display: flex; align-items: center; gap: clamp(40px, 6vw, 110px); }
+	.stage > .lead { flex: 1; min-width: 0; }
+
+	/* Colophon: like the imprint page at the end of a book */
+	.colophon { flex: none; display: flex; gap: 14px; }
+	.colophon-line { width: 1px; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+	.colophon-rows { display: grid; gap: 13px; padding: 3px 0; }
+	.c-row { display: grid; gap: 3px; }
+	.c-k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+	.c-v { font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em; color: var(--soft-ink); }
+	.c-v :global(a) { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); transition: color .2s, border-color .2s; }
+	.c-v :global(a:hover) { color: var(--link); border-color: var(--link); }
+
+	.stroke {
+		margin-top: auto; height: 2px; border-radius: 1px;
+		background: linear-gradient(90deg,
+			var(--ink),
+			color-mix(in srgb, var(--ink) 46%, transparent) 42%,
+			color-mix(in srgb, var(--ink) 12%, transparent) 72%,
+			transparent);
+	}
+	.contact { padding-top: clamp(24px, 4vh, 40px); display: flex; align-items: baseline; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+	.mail { font-size: clamp(19px, 2.6vw, 28px); font-weight: 500; letter-spacing: -.03em; border-bottom: 1px solid var(--ink); padding-bottom: 4px; transition: color .2s, border-color .2s; }
+	.mail:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+	.mail .placeholder { font-size: 11px; color: var(--muted); margin-left: 8px; vertical-align: 2px; }
+	.socials { display: flex; gap: 22px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+	.socials a:hover { color: var(--ink); }
+	@media (max-width: 720px) { .facts { grid-template-columns: 1fr; gap: 14px; } }
+	@media (max-width: 1080px) { .colophon { display: none; } }
+</style>

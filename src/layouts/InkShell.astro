@@ -1,0 +1,291 @@
+---
+/* 子页共享壳层：与首页「山水墨韵」同一墨色体系（原型 v4/ink.css + ink.js 的项目化）
+   用法：<InkShell title description locale active langHref> <main>…</main> </InkShell> */
+interface Props {
+	title: string;
+	description: string;
+	locale: 'zh' | 'en';
+	active?: 'projects' | 'blog' | 'about';
+	langHref: string;
+}
+const { title, description, locale, active, langHref } = Astro.props;
+const home = locale === 'zh' ? '/' : '/en/';
+const nav = locale === 'zh'
+	? [{ id: 'home', label: '卷首', href: '/' }, { id: 'projects', label: '作品', href: '/projects/' }, { id: 'blog', label: '文字', href: '/blog/' }, { id: 'about', label: '联系', href: '/about/' }]
+	: [{ id: 'home', label: 'Home', href: '/en/' }, { id: 'projects', label: 'Projects', href: '/en/projects/' }, { id: 'blog', label: 'Writing', href: '/en/blog/' }, { id: 'about', label: 'About', href: '/en/about/' }];
+const t = {
+	top: locale === 'zh' ? '回到顶部' : 'Top',
+	theme: locale === 'zh' ? '切换主题' : 'Toggle theme',
+	lang: locale === 'zh' ? 'English' : '中文',
+	demo: locale === 'zh' ? '占位待补：' : 'Placeholder: ',
+} as const;
+---
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="theme-color" content="#ffffff" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<title>{title}</title>
+		<script is:inline>
+			// 首帧主题预置（防闪色）；与首页共用 foliofield-theme 存储键
+			try {
+				const saved = localStorage.getItem('foliofield-theme');
+				if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+				else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+			} catch {}
+		</script>
+	</head>
+	<body id="top" data-demo-label={t.demo}>
+		<header class="site-header">
+			<a class="brand-link" href={home} aria-label="foliofield home">
+				<span class="mark" aria-hidden="true">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19 12 5l8 14M8 15h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg>
+				</span>
+				<span class="brand">foliofield</span>
+			</a>
+			<nav class="header-nav" aria-label="站内导航">
+				{nav.map((item) => (
+					<a class:list={['ctrl', { 'is-here': item.id === active }]} href={item.href} aria-current={item.id === active ? 'page' : undefined}>{item.label}</a>
+				))}
+			</nav>
+			<div class="header-right">
+				<button class="ctrl" data-theme-btn type="button" aria-label={t.theme} title={t.theme}>◐</button>
+				<a class="ctrl" href={langHref} lang={locale === 'zh' ? 'en' : 'zh'} title={t.lang} aria-label={t.lang}>{locale === 'zh' ? 'EN' : '中'}</a>
+			</div>
+		</header>
+
+		<slot />
+
+		<footer class="site-footer">
+			<span>© <span class="js-year">{new Date().getFullYear()}</span> Leanku</span>
+		</footer>
+		<a class="top-btn" href="#top" aria-label={t.top}>{t.top} <span class="arr" aria-hidden="true">↗</span></a>
+		<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+		<style is:global>
+			:root {
+				color-scheme: light;
+				--paper: #ffffff;
+				--surface: #ffffff;
+				--ink: #0a0a0a;
+				--soft-ink: #3d3d3d;
+				--muted: #767676;
+				--line: #e4e4e4;
+				--soft: #f4f4f4;
+				--night: #070707;
+				--night-ink: #f4f4f4;
+				--night-muted: #8b8b8b;
+				--night-line: #232323;
+				--cinnabar: #85241c;
+				--link: #345a8c;
+				--gutter: clamp(20px, 4.6vw, 88px);
+				--ease: cubic-bezier(.22, 1, .36, 1);
+				--font: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
+				--song: 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+				--mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			}
+			:root[data-theme="dark"] {
+				color-scheme: dark;
+				--paper: #070707;
+				--surface: #0d0d0d;
+				--ink: #f4f4f4;
+				--soft-ink: #c4c4c4;
+				--muted: #8b8b8b;
+				--line: #232323;
+				--soft: #131313;
+				--cinnabar: #cc4d3d;
+				--link: #7ea3cc;
+			}
+			/* 代码块：Shiki 双主题变量（defaultColor:false，按 data-theme 应用） */
+			.astro-code { background: var(--soft) !important; color: var(--shiki-light) !important; }
+			.astro-code span { color: var(--shiki-light) !important; }
+			:root[data-theme="dark"] .astro-code { color: var(--shiki-dark) !important; }
+			:root[data-theme="dark"] .astro-code span { color: var(--shiki-dark) !important; }
+			* { box-sizing: border-box; }
+			html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+			body {
+				margin: 0; background: var(--paper); color: var(--ink);
+				font-family: var(--font); font-size: 16px; line-height: 1.5;
+				-webkit-font-smoothing: antialiased;
+				transition: background .45s var(--ease), color .45s var(--ease);
+				min-height: 100svh; display: flex; flex-direction: column;
+			}
+			main { flex: 1 0 auto; }
+			h1, h2, h3, p, dl, dd { margin: 0; }
+			a { color: inherit; text-decoration: none; }
+			button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+			img, svg { display: block; }
+			::selection { background: var(--ink); color: var(--paper); }
+			.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+			/* 页首：与首页同款 */
+			.site-header {
+				position: fixed; top: 0; left: 0; width: 100%; height: 76px; z-index: 30;
+				display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+				padding: 0 var(--gutter);
+				background: color-mix(in srgb, var(--paper) 76%, transparent);
+				backdrop-filter: blur(16px) saturate(1.3);
+				border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+				transition: background .45s var(--ease), border-color .45s var(--ease), color .45s var(--ease);
+			}
+			.brand-link { justify-self: start; display: inline-flex; align-items: center; gap: 10px; }
+			.mark { width: 22px; height: 22px; display: grid; place-items: center; color: var(--ink); }
+			.brand { font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
+			.header-nav { justify-self: center; display: flex; align-items: center; gap: 6px; }
+			.header-right { justify-self: end; display: flex; align-items: center; gap: 6px; }
+			.ctrl {
+				height: 30px; min-width: 34px; padding: 0 10px; display: inline-flex;
+				align-items: center; justify-content: center; gap: 6px;
+				border-radius: 3px;
+				font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted);
+				font-weight: 500;
+				transition: color .2s;
+			}
+			.ctrl:hover { color: var(--ink); }
+			.ctrl.is-here { color: var(--ink); font-weight: 600; }
+			.header-right .ctrl:hover { background: var(--soft); }
+			@media (max-width: 760px) {
+				.header-nav { gap: 2px; }
+				.brand { display: none; }
+				.ctrl { padding: 0 7px; min-width: 30px; }
+			}
+
+			/* 页首章节标签 + 大标题（册页题签） */
+			.page { padding: 150px var(--gutter) 90px; min-height: 60vh; }
+			.page-label {
+				font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
+				color: var(--muted); text-transform: uppercase;
+			}
+			.page-label a { color: inherit; transition: color .2s; }
+			.page-label a:hover { color: var(--ink); }
+			.page-title { font-size: clamp(34px, 5.4vw, 62px); font-weight: 600; letter-spacing: -.05em; line-height: 1.04; margin-top: 14px; }
+			.page-title em { font-style: normal; color: var(--muted); }
+			.page-aside { margin-top: 16px; color: var(--muted); font-size: 14px; max-width: 34em; }
+
+			/* 页尾落款 */
+			.site-footer {
+				margin: 0 var(--gutter); padding: 18px 0 26px;
+				border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+				display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+				font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--muted);
+			}
+			.site-footer a:hover { color: var(--ink); }
+
+			/* 固定右侧：回到顶部 */
+			.top-btn {
+				position: fixed; right: clamp(14px, 2.4vw, 36px); bottom: 26px; z-index: 40;
+				height: 34px; padding: 0 13px; display: inline-flex; align-items: center; gap: 7px;
+				border-radius: 999px;
+				font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted);
+				background: color-mix(in srgb, var(--paper) 82%, transparent);
+				backdrop-filter: blur(10px) saturate(1.2);
+				box-shadow: 0 6px 24px rgba(0,0,0,.08);
+				opacity: 0; pointer-events: none; transform: translateY(10px);
+				transition: color .2s, opacity .28s, transform .28s var(--ease), background .45s var(--ease);
+			}
+			.top-btn.is-on { opacity: 1; pointer-events: auto; transform: none; }
+			.top-btn:hover { color: var(--ink); }
+			.top-btn .arr { font-size: 12px; line-height: 1; transform: translateY(-1px); }
+
+			/* toast（占位提示） */
+			.toast {
+				position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 12px);
+				z-index: 60; padding: 10px 16px; border: 1px solid var(--line); border-radius: 3px;
+				background: var(--surface); font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+				color: var(--soft-ink); box-shadow: 0 14px 40px rgba(0,0,0,.10);
+				opacity: 0; pointer-events: none; transition: opacity .28s, transform .28s var(--ease);
+			}
+			.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+			/* 主题墨晕扩散（与首页一致）：羽化边缘，墨真正「晕」开 */
+			@property --ink-r {
+				syntax: '<percentage>';
+				inherits: false;
+				initial-value: 160%; /* 不支持 @property 的浏览器保持全显，由 clip-path 关键帧兜底 */
+			}
+			::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+			::view-transition-new(root) {
+				animation: vt-ink-clip .6s cubic-bezier(.4, 0, .2, 1) forwards,
+				           vt-ink-mask .6s cubic-bezier(.4, 0, .2, 1) forwards;
+				-webkit-mask-image: radial-gradient(circle at var(--ink-x, 92%) var(--ink-y, 40px), #000 calc(var(--ink-r) - 10%), transparent var(--ink-r));
+				mask-image: radial-gradient(circle at var(--ink-x, 92%) var(--ink-y, 40px), #000 calc(var(--ink-r) - 10%), transparent var(--ink-r));
+			}
+			@keyframes vt-ink-clip {
+				from { clip-path: circle(8% at var(--ink-x, 92%) var(--ink-y, 40px)); }
+				to   { clip-path: circle(150% at var(--ink-x, 92%) var(--ink-y, 40px)); }
+			}
+			@keyframes vt-ink-mask {
+				from { --ink-r: 0%; }
+				to   { --ink-r: 160%; }
+			}
+
+			/* 头像（圆形，无边框） */
+			.avatar {
+				display: inline-grid; place-items: center; border-radius: 50%;
+				background: var(--soft);
+				font-family: var(--song); font-weight: 700; color: var(--ink);
+				overflow: hidden; flex: none;
+			}
+			.avatar-lg { width: 110px; height: 110px; font-size: 44px; }
+			.avatar-sm { width: 40px; height: 40px; font-size: 16px; }
+			.avatar img { width: 100%; height: 100%; object-fit: cover; }
+		</style>
+
+		<script>
+			// 主题墨晕切换：与首页同一存储键（light/dark 显式二态，system 预置回落系统偏好）
+			const root = document.documentElement;
+			function applyTheme(next: string, animate: boolean) {
+				const commit = () => { root.dataset.theme = next; };
+				if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.startViewTransition) {
+					const vt = document.startViewTransition(commit);
+					[vt.updateCallbackDone, vt.ready, vt.finished].forEach((p) => p.catch(() => {}));
+				} else commit();
+			}
+			document.querySelectorAll<HTMLButtonElement>('[data-theme-btn]').forEach((btn) => {
+				btn.addEventListener('click', (event) => {
+					root.style.setProperty('--ink-x', `${Math.round(event.clientX)}px`);
+					root.style.setProperty('--ink-y', `${Math.round(event.clientY)}px`);
+					const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+					applyTheme(next, true);
+					try { localStorage.setItem('foliofield-theme', next); } catch {}
+				});
+			});
+
+			// 回到顶部：滚过约 1/4 屏才出现
+			const topBtn = document.querySelector('.top-btn');
+			if (topBtn) {
+				const toggleTop = () => topBtn.classList.toggle('is-on', scrollY > innerHeight * 0.25);
+				addEventListener('scroll', toggleTop, { passive: true });
+				toggleTop();
+			}
+
+			// 占位 toast（data-demo 元素：邮箱/GitHub 等待补项）
+			let toastTimer = 0;
+			const demoLabel = document.body.dataset.demoLabel ?? 'Placeholder: ';
+			document.querySelectorAll<HTMLElement>('[data-demo]').forEach((el) => {
+				el.addEventListener('click', (event) => {
+					event.preventDefault();
+					const toast = document.getElementById('toast');
+					if (!toast) return;
+					toast.textContent = demoLabel + el.dataset.demo;
+					toast.classList.add('is-on');
+					clearTimeout(toastTimer);
+					toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 1800);
+				});
+			});
+
+			// 年份实时化：构建时年份是无 JS 的兜底，客户端统一刷新为访客当前年
+			document.querySelectorAll('.js-year').forEach((el) => {
+				el.textContent = String(new Date().getFullYear());
+			});
+		</script>
+	</body>
+</html>

@@ -1,7 +1,82 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InkShell from '../../../layouts/InkShell.astro';
 import { getProjects, entrySlug } from '../../../lib/content';
 const projects = await getProjects('en');
+const statusLabel: Record<string, string> = { live: 'Live', building: 'Building', planned: 'Planned' };
 ---
-<BaseLayout title="Projects — Leanku" locale="en"><section class="archive shell"><p>PROJECTS</p><h1>Work with a reason to exist.</h1><div>{projects.map(project => <a href={`/en/projects/${entrySlug(project.id)}/`}><span>{project.data.title}</span><span>{project.data.description}</span><small>{project.data.status}</small></a>)}</div></section></BaseLayout>
-<style>.archive { padding: clamp(5rem, 12vw, 10rem) 0; }.archive > p, small { color: var(--muted); font-size: .8rem; }.archive h1 { font: 400 clamp(3.5rem, 9vw, 9rem)/.86 var(--display); letter-spacing: -.09em; margin: 2rem 0 6rem; max-width: 9ch; }.archive > div { border-top: 1px solid var(--line); }.archive a { border-bottom: 1px solid var(--line); display: grid; gap: 1rem; grid-template-columns: 1fr 2fr auto; padding: 1.5rem 0; }.archive a:hover span:first-child { color: var(--signal); }.archive a span:first-child { font-size: 1.3rem; }.archive a span:nth-child(2) { color: var(--muted); } @media (max-width: 640px) { .archive a { grid-template-columns: 1fr auto; }.archive a span:nth-child(2) { display: none; } }</style>
+<InkShell title="Projects — Leanku" description="Open-source work: WenYanLu, TypeLex, LeanStudio and more — each one built to be used." locale="en" active="projects" langHref="/projects/">
+	<main class="page">
+		<p class="page-label mono">02 / Projects</p>
+		<h1 class="page-title">Open source<em>.</em></h1>
+		<p class="page-aside">Things I've built, laid out on the field — each one visible, each one harvestable.</p>
+
+		<div class="terraces" aria-hidden="true">
+			<svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+				<path d="M0 190 C 180 176 320 186 470 164 S 760 150 900 128 S 1100 120 1200 104"></path>
+				<path d="M0 166 C 200 156 360 160 520 138 S 800 124 950 106 S 1120 96 1200 82"></path>
+				<path d="M0 140 C 210 134 390 136 560 116 S 840 100 990 86 S 1130 74 1200 62"></path>
+				<path class="warm" d="M0 112 C 220 108 420 106 600 90 S 880 74 1020 62 S 1140 52 1200 44"></path>
+				<path d="M0 86 C 230 84 440 80 620 66 S 900 50 1040 40 S 1150 32 1200 26"></path>
+			</svg>
+		</div>
+
+		<div class="ledger">
+			{projects.map((project, i) => {
+				const slug = entrySlug(project.id);
+				const site = project.data.website;
+				const href = site ?? `/en/projects/${slug}/`;
+				return (
+					<a class="row" href={href} target={site ? '_blank' : undefined} rel={site ? 'noreferrer' : undefined}>
+						<span class="row-num mono">{String(i + 1).padStart(2, '0')}</span>
+						<h2 class="row-name">{project.data.title}</h2>
+						<span class="row-status"><span class:list={['dot', project.data.status]}></span>{statusLabel[project.data.status] ?? project.data.status}</span>
+						<span class="row-stack mono">{project.data.tags.join(' · ')}</span>
+						<span class="row-desc"><div>
+							<p>{project.data.description}</p>
+							<span class="row-link">{site ? site.replace(/^https?:\/\/(www\.)?/, '') : 'View details'} ↗</span>
+						</div></span>
+					</a>
+				);
+			})}
+		</div>
+	</main>
+</InkShell>
+<style>
+	.terraces { position: relative; margin: 34px calc(var(--gutter) * -1) 0; pointer-events: none; }
+	.terraces svg { width: 100%; height: clamp(120px, 22vh, 210px); display: block; }
+	.terraces path { fill: none; stroke: var(--line); stroke-width: 1; }
+	.terraces path.warm { stroke: color-mix(in srgb, var(--cinnabar) 16%, transparent); }
+
+	.ledger { margin-top: clamp(36px, 6vh, 64px); border-top: 1px solid var(--line); }
+	.row {
+		display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto auto;
+		gap: 4px 22px; align-items: baseline;
+		border-bottom: 1px solid var(--line); padding: 26px 0 24px;
+		cursor: pointer;
+	}
+	.row-num { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+	.row-name { font-size: clamp(24px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; transition: transform .3s var(--ease), color .2s; }
+	.row:hover .row-name { transform: translateX(10px); }
+	.row-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+	.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+	.dot.live { background: var(--cinnabar); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cinnabar) 18%, transparent); }
+	.dot.building { background: var(--ink); }
+	.row-stack { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+	.row-desc {
+		grid-column: 2 / -1; display: grid; grid-template-rows: 0fr;
+		transition: grid-template-rows .38s var(--ease);
+	}
+	.row-desc > div { overflow: hidden; }
+	.row-desc p { padding-top: 12px; max-width: 44em; color: var(--soft-ink); font-size: 14.5px; line-height: 1.7; }
+	.row-desc .row-link {
+		display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+		font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--ink);
+		border-bottom: 1px solid var(--ink); padding-bottom: 2px; width: fit-content;
+	}
+	.row:hover .row-desc, .row:focus-within .row-desc { grid-template-rows: 1fr; }
+	@media (max-width: 720px) {
+		.row { grid-template-columns: 2.4rem 1fr auto; }
+		.row-stack { display: none; }
+		.row-desc { grid-column: 1 / -1; }
+	}
+</style>

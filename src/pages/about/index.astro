@@ -1,4 +1,108 @@
 ---
-import ContentLayout from '../../layouts/ContentLayout.astro';
+import InkShell from '../../layouts/InkShell.astro';
+import { site } from '../../config/site';
+import { getProjects } from '../../lib/content';
+const building = (await getProjects('zh')).find((p) => p.data.status === 'building');
+const github = site.socials.find((s) => s.label === 'GitHub');
+const year = new Date().getFullYear();
 ---
-<ContentLayout title="About Leanku" description="Independent developer working on dependable software." locale="zh"><p>我是一名独立开发者，关注 PHP、Hyperf 与后端工程实践。</p><p>我喜欢把复杂系统做得更清晰，也在持续探索 AI Agent、RAG 与 MCP 的实际应用。</p></ContentLayout>
+<InkShell title="联系 · Leanku" description="后端，也略懂前端。现在在尝试 AI agents 与 MCP。" locale="zh" active="about" langHref="/en/about/">
+	<main class="page">
+		<p class="page-label mono">04 / About</p>
+		<h1 class="page-title">Leanku<em>foliofield</em></h1>
+		<p class="page-aside">后端，也略懂前端。现在在尝试 AI agents 与 MCP。</p>
+
+		<div class="stage">
+			<div class="lead">
+				<div class="who">
+					<span class="avatar avatar-lg" role="img" aria-label="Leanku 头像">
+						<img src={site.avatar} alt="" loading="lazy" />
+					</span>
+					<dl class="facts">
+						<div><dt>所在地</dt><dd>{site.location}</dd></div>
+						<div><dt>现在在做</dt><dd>{building?.data.title ?? '—'}</dd></div>
+						<div><dt>开放</dt><dd>协作</dd></div>
+					</dl>
+				</div>
+
+				{site.bio.zh && <p class="bio" set:html={site.bio.zh} />}
+			</div>
+
+			<div class="colophon" aria-label="站点刊记">
+				<span class="colophon-line" aria-hidden="true"></span>
+				<div class="colophon-rows">
+					<div class="c-row"><span class="c-k">Built</span><span class="c-v">Astro 静态构建</span></div>
+					<div class="c-row"><span class="c-k">Type</span><span class="c-v">Geist · Songti</span></div>
+					<div class="c-row"><span class="c-k">Feed</span><span class="c-v"><a href="/rss.xml">RSS</a> · <a href="/sitemap-index.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span></div>
+					<div class="c-row"><span class="c-k">Est</span><span class="c-v"><span class="js-year">{year}</span> · 西安</span></div>
+					<div class="c-row"><span class="c-k">Src</span><span class="c-v">{github
+						? <a href={github.href} target="_blank" rel="noreferrer">GitHub ↗</a>
+						: <a href="#github" data-demo="GitHub">GitHub ↗</a>}</span></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="stroke" aria-hidden="true"></div>
+
+		<div class="contact">
+			{site.email ? (
+				<a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+			) : (
+				<a class="mail" href="#mail" data-demo="邮箱待补">Email <span class="placeholder">待补</span></a>
+			)}
+			<div class="socials">
+				{site.socials.map((s) => <a href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
+				<a href="/rss.xml">RSS</a>
+			</div>
+		</div>
+	</main>
+</InkShell>
+<style>
+	/* 卷末落款：纸面底色与其他子页统一，仪式感交给排版 */
+	.page { min-height: calc(100svh - 120px); display: flex; flex-direction: column; }
+	.page-title em { font-size: .55em; letter-spacing: -.02em; margin-left: 10px; }
+
+	/* 头像框 + 事实 */
+	.who { margin-top: clamp(36px, 7vh, 64px); display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+	.facts { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 44px; }
+	.facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+	.facts dd { margin-top: 6px; font-size: 14px; color: var(--ink); }
+
+	/* 卷末题记：素段，宋体，与文章正文同气；内嵌链接样式与全站一致 */
+	.bio { margin-top: clamp(22px, 3.4vh, 32px); max-width: 34em; font-family: var(--song); font-size: 15px; line-height: 1.9; color: var(--soft-ink); }
+	.bio :global(strong) { font-weight: 600; color: var(--ink); }
+	.bio :global(a) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 38%, transparent); transition: color .2s, text-decoration-color .2s; }
+	.bio :global(a:hover) { color: var(--link); text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); }
+
+	/* 中段舞台：左侧内容 × 右侧卷末刊记 */
+	.stage { display: flex; align-items: center; gap: clamp(40px, 6vw, 110px); }
+	.stage > .lead { flex: 1; min-width: 0; }
+
+	/* 卷末刊记（colophon）：像书末的版本页 */
+	.colophon { flex: none; display: flex; gap: 14px; }
+	.colophon-line { width: 1px; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+	.colophon-rows { display: grid; gap: 13px; padding: 3px 0; }
+	.c-row { display: grid; gap: 3px; }
+	.c-k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+	.c-v { font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em; color: var(--soft-ink); }
+	.c-v :global(a) { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); transition: color .2s, border-color .2s; }
+	.c-v :global(a:hover) { color: var(--link); border-color: var(--link); }
+
+	/* 卷末收笔线：从浓到淡渐隐，像书法最后一笔 */
+	.stroke {
+		margin-top: auto; height: 2px; border-radius: 1px;
+		background: linear-gradient(90deg,
+			var(--ink),
+			color-mix(in srgb, var(--ink) 46%, transparent) 42%,
+			color-mix(in srgb, var(--ink) 12%, transparent) 72%,
+			transparent);
+	}
+	.contact { padding-top: clamp(24px, 4vh, 40px); display: flex; align-items: baseline; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+	.mail { font-size: clamp(19px, 2.6vw, 28px); font-weight: 500; letter-spacing: -.03em; border-bottom: 1px solid var(--ink); padding-bottom: 4px; transition: color .2s, border-color .2s; }
+	.mail:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
+	.mail .placeholder { font-size: 11px; color: var(--muted); margin-left: 8px; vertical-align: 2px; }
+	.socials { display: flex; gap: 22px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+	.socials a:hover { color: var(--ink); }
+	@media (max-width: 720px) { .facts { grid-template-columns: 1fr; gap: 14px; } }
+	@media (max-width: 1080px) { .colophon { display: none; } }
+</style>

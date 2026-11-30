@@ -1,7 +1,7 @@
 ---
 title: "闻言录"
 description: "字句成录，回响为闻。"
-tags: ["Writing", "PHP"]
+tags: ["Hyperf", "Vue"]
 locale: zh
 translationKey: wenyanlu
 featured: true

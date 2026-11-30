@@ -12,5 +12,7 @@ export async function getProjects(locale: Locale) {
 }
 
 export function entrySlug(id: string) {
-	return id.split('/').at(-1) ?? id;
+	// 与 Astro 路由参数的 slug 清洗保持一致（如 llms.txt → llmstxt），否则列表链接会断
+	const raw = id.split('/').at(-1) ?? id;
+	return raw.replace(/[^\w-]/g, '') || raw;
 }

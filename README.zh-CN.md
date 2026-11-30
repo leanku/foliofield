@@ -1,7 +1,7 @@
 # Foliofield
 
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![许可证：MIT](https://img.shields.io/badge/License-MIT-D4F36A?logo=opensourceinitiative&logoColor=111)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/leanku/foliofield?style=flat&logo=github)](https://github.com/leanku/foliofield/stargazers)
 
@@ -15,8 +15,9 @@
 - 项目和文章使用 Markdown Content Collections，在构建时校验格式
 - 中英文路由：中文为 `/`，英文为 `/en/`
 - 支持深色、浅色和跟随系统主题
-- 可选 Three.js 粒子场景；离开视区会暂停，并遵循“减少动态效果”偏好
-- 内置 RSS、sitemap、响应式布局、404 页面和 GitHub Actions CI
+- 「山水墨韵」视觉语言：水墨山水场景、星尘聚拢入场，全部子页共用同一墨系壳层
+- Three.js 粒子场景；离开视区会暂停，并遵循“减少动态效果”偏好
+- 内置 RSS、sitemap、robots.txt、面向 AI Agent 的 llms.txt、响应式布局、墨系 404 页和 GitHub Actions CI
 - 不需要后端、数据库、SPA 运行时或 CSS 框架
 
 ## 快速开始
@@ -36,12 +37,14 @@ npm run dev
 
 | 要修改的内容 | 文件位置 |
 | --- | --- |
-| 名称、身份、社交链接、介绍 | `src/config/site.ts` |
-| 颜色、字体与布局 token | `src/styles/global.css` |
+| 名称、身份、头像、社交链接、自述 | `src/config/site.ts` |
+| 生产域名（订阅、sitemap、robots、llms.txt） | `astro.config.mjs` 的 `site` |
+| 墨系页面颜色与字体 | `src/layouts/InkShell.astro`（子页）· `src/components/ink/InkHome.astro`（首页） |
+| 旧版页面令牌 | `src/styles/global.css` |
 | 内容校验规则 | `src/content.config.ts` |
 | 中文文章和项目 | `src/content/{blog,projects}/zh/` |
 | 英文文章和项目 | `src/content/{blog,projects}/en/` |
-| 首页模块 | `src/components/sections/` |
+| 首页与子页壳层 | `src/components/ink/` · `src/layouts/` |
 
 项目支持 `live`、`building`、`planned`、`archived` 四种状态，未完成项目不会被伪装成已上线产品。
 
@@ -79,7 +82,7 @@ draft: false
 
 Foliofield 构建为静态文件，可部署至 GitHub Pages、Cloudflare Pages 或任意静态托管服务。
 
-GitHub Pages 的工作流应执行 `npm ci && npm run build`，并发布 `dist/`；Cloudflare Pages 使用 `npm run build` 作为构建命令、`dist` 作为输出目录。部署前请在 `astro.config.mjs` 更新最终站点 URL，以保证 canonical URL、RSS 和 sitemap 正确。
+GitHub Pages 的工作流应执行 `npm ci && npm run build`，并发布 `dist/`；Cloudflare Pages 使用 `npm run build` 作为构建命令、`dist` 作为输出目录。部署前请在 `astro.config.mjs` 更新最终站点 URL——canonical URL、RSS、sitemap、llms.txt 和 robots.txt 均由此值派生。
 
 ## 参与贡献
 

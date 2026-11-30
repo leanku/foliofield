@@ -1,7 +1,7 @@
 # Foliofield
 
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-D4F36A?logo=opensourceinitiative&logoColor=111)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/leanku/foliofield?style=flat&logo=github)](https://github.com/leanku/foliofield/stargazers)
 
@@ -15,8 +15,9 @@ An open-source personal-site starter for developers who write, build, and share 
 - Markdown collections for posts and projects, validated at build time
 - Chinese and English routes: `/` and `/en/`
 - Dark, light, and system-aware theme behavior
-- Optional Three.js particle field that pauses off-screen and respects reduced motion
-- RSS feed, sitemap, responsive layout, custom 404 page, and GitHub Actions CI
+- "Ink on paper" visual language: ink-wash landscape scenes with a stardust-gathering intro, and a matching shell for all subpages
+- Three.js particle field that pauses off-screen and respects reduced motion
+- RSS feed, sitemap, robots.txt, llms.txt for AI agents, responsive layout, ink-styled 404 page, and GitHub Actions CI
 - No backend, database, SPA runtime, or CSS framework
 
 ## Quick start
@@ -36,12 +37,14 @@ Open `http://localhost:4321`. Fork the repository before using Foliofield for yo
 
 | What to change | Location |
 | --- | --- |
-| Name, role, social links, introduction | `src/config/site.ts` |
-| Colors, typography, layout tokens | `src/styles/global.css` |
+| Name, role, avatar, social links, bio | `src/config/site.ts` |
+| Production domain (feeds, sitemap, robots, llms.txt) | `site` in `astro.config.mjs` |
+| Ink-page colors & typography | `src/layouts/InkShell.astro` (subpages) · `src/components/ink/InkHome.astro` (homepage) |
+| Legacy page tokens | `src/styles/global.css` |
 | Content validation rules | `src/content.config.ts` |
 | Chinese posts and projects | `src/content/{blog,projects}/zh/` |
 | English posts and projects | `src/content/{blog,projects}/en/` |
-| Homepage sections | `src/components/sections/` |
+| Homepage & subpage shell | `src/components/ink/` · `src/layouts/` |
 
 Projects support `live`, `building`, `planned`, and `archived` states, so unfinished work is never presented as a launched product.
 
@@ -79,7 +82,7 @@ Use the same `translationKey` for translations of the same entry. See the existi
 
 Foliofield builds to static files and can be deployed to GitHub Pages, Cloudflare Pages, or any static host.
 
-For GitHub Pages, configure the repository workflow to run `npm ci && npm run build` and publish `dist/`. For Cloudflare Pages, use `npm run build` as the build command and `dist` as the output directory. Set the final site URL in `astro.config.mjs` before deployment so canonical URLs, RSS, and the sitemap are correct.
+For GitHub Pages, configure the repository workflow to run `npm ci && npm run build` and publish `dist/`. For Cloudflare Pages, use `npm run build` as the build command and `dist` as the output directory. Set the final site URL in `astro.config.mjs` before deployment — canonical URLs, RSS, sitemap, llms.txt, and robots.txt are all derived from it.
 
 ## Contributing
 

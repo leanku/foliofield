@@ -1,7 +1,7 @@
 ---
 title: "LeanStudio"
 description: "该做的事，今天都在眼前。"
-tags: ["PHP", "Vue"]
+tags: ["Laravel", "Vue"]
 locale: zh
 translationKey: LeanStudio
 featured: true

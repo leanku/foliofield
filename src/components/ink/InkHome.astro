@@ -96,7 +96,9 @@ const inkData = { locale, altHome, projects: featured };
   #field-canvas {
     width: 100%; height: 100%; display: block; pointer-events: auto;
     touch-action: pan-y; cursor: grab;
+    opacity: 0; transition: opacity .8s var(--ease);
   }
+  :root[data-field="webgl"] #field-canvas, :root[data-field="canvas"] #field-canvas { opacity: 1; }
   #field-canvas:active { cursor: grabbing; }
 
   /* ---------------------------- header ---------------------------- */
@@ -114,7 +116,7 @@ const inkData = { locale, altHome, projects: featured };
   .brand { font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
   .header-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .ctrl {
-    height: 30px; min-width: 34px; padding: 0 10px; display: inline-flex;
+    height: 30px; min-width: 38px; padding: 0 12px; display: inline-flex;
     align-items: center; justify-content: center; gap: 6px;
     border-radius: 3px;
     font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted);
@@ -124,8 +126,13 @@ const inkData = { locale, altHome, projects: featured };
   .ctrl:hover { color: var(--ink); }
   /* 主题 / 语言按钮：鼠标移入带背景 */
   #theme-btn:hover, #lang-btn:hover { background: var(--soft); }
-  .ctrl svg { width: 12px; height: 12px; }
+  .ctrl svg { width: 14px; height: 14px; }
   .ctrl .label { line-height: 1; }
+  /* 图标即状态：◐ 跟随系统 / ☀ 浅色 / ☾ 深色，按 data-theme-mode 显隐 */
+  #theme-btn .theme-ico { display: none; }
+  :root[data-theme-mode="system"] #theme-btn .ico-system,
+  :root[data-theme-mode="light"] #theme-btn .ico-light,
+  :root[data-theme-mode="dark"] #theme-btn .ico-dark { display: block; }
 
   /* ---------------------------- rail：沿用原版设计 ---------------------------- */
   .rail {
@@ -355,9 +362,9 @@ const inkData = { locale, altHome, projects: featured };
       rgba(7,7,7,.52) 62%,
       rgba(7,7,7,.26) 100%);
   }
-  .hello { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--night-muted); }
+  .hello { font-family: var(--mono); font-size: 14px; letter-spacing: .12em; color: var(--night-muted); }
   .about-grid {
-    flex: 1; display: grid; grid-template-columns: 1fr 220px;
+    flex: 1; display: grid; grid-template-columns: 1fr 168px;
     gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(18px, 4vh, 40px) 0;
   }
   .about-role {
@@ -386,14 +393,15 @@ const inkData = { locale, altHome, projects: featured };
   }
   .about-facts dd { margin: 7px 0 0; font-size: 13px; line-height: 1.55; color: #c9c9c9; }
   .portrait {
-    width: 220px; height: 220px; border: 1px solid var(--night-line);
-    border-radius: 4px; display: grid; place-items: center;
-    background: radial-gradient(72% 72% at 32% 26%, #1c1c1c, #0c0c0c 76%); overflow: hidden;
+    width: 168px; height: 168px; border-radius: 50%;
+    background: var(--soft); overflow: hidden;
   }
-  .portrait span { font-family: var(--mono); font-size: 9px; letter-spacing: .16em; color: #6f6f6f; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
   .about-contact {
     display: flex; align-items: flex-end; justify-content: space-between;
     gap: 22px; flex-wrap: wrap;
+    /* 落款群组：邮箱/socials/卷末水印/页脚底边对齐成一组，与正文留白由 grid 居中承担 */
+    margin-bottom: clamp(0px, 1.5vh, 14px);
   }
   .mail {
     font-size: clamp(20px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.03em;
@@ -410,9 +418,9 @@ const inkData = { locale, altHome, projects: featured };
   }
   .socials a:hover { color: var(--night-ink); }
   .end-mark {
-    margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(62px, 12.4vw, 184px);
+    margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(62px, 13.2vw, 210px);
     line-height: .76; font-weight: 600; letter-spacing: -.075em; white-space: nowrap;
-    color: rgba(244, 244, 244, .075); user-select: none;
+    color: rgba(244, 244, 244, .10); user-select: none;
   }
   .site-footer {
     margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--night-line);
@@ -426,6 +434,9 @@ const inkData = { locale, altHome, projects: featured };
   }
   :root[data-scene="about"] .ctrl { color: var(--night-muted); }
   :root[data-scene="about"] .ctrl:hover { color: var(--night-ink); }
+  /* 夜色场景下 hover 背景不能用 --soft（亮色主题下是浅灰，会与 --night-ink 同色） */
+  :root[data-scene="about"] #theme-btn:hover,
+  :root[data-scene="about"] #lang-btn:hover { background: rgba(255,255,255,.09); }
   :root[data-scene="about"] .rail a { color: #6f6f6f; }
   :root[data-scene="about"] .rail a[aria-current="location"],
   :root[data-scene="about"] .rail a:hover { color: var(--night-ink); }
@@ -449,12 +460,25 @@ const inkData = { locale, altHome, projects: featured };
     animation: none; mix-blend-mode: normal;
   }
   /* 墨晕扩散：新界面像一滴墨从主题按钮的位置晕开 */
-  ::view-transition-new(root) {
-    animation: vt-ink .68s cubic-bezier(.4, 0, .2, 1) forwards;
+  /* 墨晕扩散：羽化边缘——墨真的「晕」开而非硬边扫过 */
+  @property --ink-r {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 160%; /* 不支持 @property 的浏览器保持全显，由 clip-path 关键帧兜底 */
   }
-  @keyframes vt-ink {
-    from { clip-path: circle(0% at var(--ink-x, 92%) var(--ink-y, 40px)); }
+  ::view-transition-new(root) {
+    animation: vt-ink-clip .6s cubic-bezier(.4, 0, .2, 1) forwards,
+               vt-ink-mask .6s cubic-bezier(.4, 0, .2, 1) forwards;
+    -webkit-mask-image: radial-gradient(circle at var(--ink-x, 92%) var(--ink-y, 40px), #000 calc(var(--ink-r) - 10%), transparent var(--ink-r));
+    mask-image: radial-gradient(circle at var(--ink-x, 92%) var(--ink-y, 40px), #000 calc(var(--ink-r) - 10%), transparent var(--ink-r));
+  }
+  @keyframes vt-ink-clip {
+    from { clip-path: circle(8% at var(--ink-x, 92%) var(--ink-y, 40px)); }
     to   { clip-path: circle(150% at var(--ink-x, 92%) var(--ink-y, 40px)); }
+  }
+  @keyframes vt-ink-mask {
+    from { --ink-r: 0%; }
+    to   { --ink-r: 160%; }
   }
 
   /* ---------------------------- responsive ---------------------------- */
@@ -536,11 +560,17 @@ const inkData = { locale, altHome, projects: featured };
       </svg>
     </a>
     <button class="ctrl" id="theme-btn" type="button" title="主题：跟随系统 / 浅色 / 深色" aria-label="切换主题">
-      <svg viewBox="0 0 14 14" aria-hidden="true">
+      <svg class="theme-ico ico-system" viewBox="0 0 14 14" aria-hidden="true">
         <circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
         <path d="M7 1.8a5.2 5.2 0 0 1 0 10.4Z" fill="currentColor"/>
       </svg>
-      <span class="label" id="theme-label" hidden>AUTO</span>
+      <svg class="theme-ico ico-light" viewBox="0 0 14 14" aria-hidden="true">
+        <circle cx="7" cy="7" r="2.9" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M7 .9v1.9M7 11.2v1.9M.9 7h1.9M11.2 7h1.9M2.75 2.75l1.35 1.35M9.9 9.9l1.35 1.35M11.25 2.75L9.9 4.1M4.1 9.9l-1.35 1.35" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+      <svg class="theme-ico ico-dark" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M11.6 8.3A5.1 5.1 0 1 1 5.7 2.4a4.2 4.2 0 0 0 5.9 5.9Z" fill="currentColor"/>
+      </svg>
     </button>
     <a class="ctrl" id="lang-btn" href={altHome} lang={locale === 'zh' ? 'en' : 'zh'} title="切换语言 / Language" aria-label="切换语言">{locale === 'zh' ? 'EN' : '中'}</a>
   </div>
@@ -553,7 +583,7 @@ const inkData = { locale, altHome, projects: featured };
     <span class="rail-num">01</span><span class="rail-name">{t('我', 'Intro')}</span>
   </a>
   <a href="#work" data-scene="work">
-    <span class="rail-num">02</span><span class="rail-name">{t('开源', 'Work')}</span>
+    <span class="rail-num">02</span><span class="rail-name">{t('作品', 'Work')}</span>
   </a>
   <a href="#writing" data-scene="writing">
     <span class="rail-num">03</span><span class="rail-name">{t('文字', 'Notes')}</span>
@@ -574,7 +604,7 @@ const inkData = { locale, altHome, projects: featured };
         </h1>
         <div class="hero-foot reveal">
           <div class="hero-say">
-            <p class="lead">{t('做工具，写过程。', 'Build tools. Write it down.')}</p>
+            <p class="lead">{t('保持热爱,山高路远。', 'Keep passion and journey on.')}</p>
             <p class="meta mono">
               <span>Xi'an · GMT+8</span>
               <span>{t('开发者', 'Independent developer')}</span>
@@ -613,7 +643,7 @@ const inkData = { locale, altHome, projects: featured };
         <article class="story" aria-live="polite">
           <div class="story-meta">
             <span><b>{t('创建者', 'By')}</b><span id="story-role">独立开发</span></span>
-            <span><b>{t('技术', 'Stack')}</b><span id="story-stack">PHP · Vue</span></span>
+            <span><!--<b>{t('技术', 'Stack')}</b>--><span id="story-stack">PHP · Vue</span></span>
           </div>
           <h3 class="story-title" id="story-title">闻言录</h3>
           <p class="story-sub" id="story-desc">字句成录，回响为闻。</p>
@@ -636,7 +666,7 @@ const inkData = { locale, altHome, projects: featured };
           <h2 class="notes" id="writing-title">文字<span>.</span></h2>
           <p class="writing-aside">{t('想通的和没想通的。', 'Notes, in progress.')}</p>
           <a class="archive" href={blogPath}>
-            <span>{t('全部文章', 'All notes')}</span><span aria-hidden="true">→</span>
+            <span>{t('更多', 'All notes')}</span><span aria-hidden="true">→</span>
           </a>
         </div>
         <div class="notes-list">
@@ -669,7 +699,7 @@ const inkData = { locale, altHome, projects: featured };
             <div><dt>{t('开放', 'Open to')}</dt><dd>{t('协作', 'Remote work')}</dd></div>
           </dl>
         </div>
-        <div class="portrait" aria-hidden="true"><span>Portrait</span></div>
+        <div class="portrait" aria-hidden="true"><img src={site.avatar} alt="" loading="lazy" /></div>
       </div>
       <div class="about-contact reveal">
         {site.email
@@ -677,7 +707,6 @@ const inkData = { locale, altHome, projects: featured };
             : <a class="mail" href="#about" data-demo={t('邮箱占位', 'Email TBD')}>{t('support@leanku.com ', 'support@leanku.com ')}<span class="placeholder">{t('占位', 'TBD')}</span></a>}
         <div class="socials">
           {site.socials.map((s) => <a href={s.href} rel="noreferrer" target="_blank">{s.label}</a>)}
-          <a href="https://github.com/leanku" data-demo="GitHub">GitHub</a>
           <a href="/rss.xml">RSS</a>
         </div>
       </div>
@@ -735,10 +764,12 @@ document.querySelectorAll('[data-demo]').forEach((link) => {
 });
 
 /* ---------- theme ---------- */
+// 三档循环：跟随系统 → 浅色 → 深色；图标即状态（◐/☀/☾ 随 data-theme-mode 切换）
 const THEMES = ['system', 'light', 'dark'];
 function commitTheme(resolved, next) {
   root.dataset.theme = resolved;
-  // 只保留图标：当前模式写进 tooltip
+  root.dataset.themeMode = next;
+  // 当前档位写进 tooltip，图标已即时反映状态
   themeBtn.title = '主题：' + (next === 'system' ? '跟随系统' : next === 'light' ? '浅色' : '深色');
   dispatchEvent(new CustomEvent('themechange'));
 }
