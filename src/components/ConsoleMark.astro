@@ -1,0 +1,38 @@
+---
+// 控制台签名：全站输出。版本号构建时从 package.json 注入，发版自动跟随；
+// 配色与站点「宣纸 / 墨 / 朱砂」同源，按当前主题（data-theme）切换色值。
+import pkg from '../../package.json';
+import { site } from '../config/site';
+const version = pkg.version;
+const brand = site.brand;
+const github =
+	site.socials.find((s) => s.label === 'GitHub')?.href ?? 'https://github.com/leanku/foliofield';
+---
+
+<script is:inline define:vars={{ version, github, brand }}>
+	(() => {
+		const dark = document.documentElement.dataset.theme === 'dark';
+		const paper = dark ? '#101010' : '#f7f4ec';
+		const ink = dark ? '#f4f4f4' : '#211d17';
+		const muted = dark ? '#8f8f8f' : '#a09a8e';
+		const cinnabar = dark ? '#cc4b3d' : '#b5432f';
+
+		// ASCII 双峰：与站点 logo（两座山形）同构
+		const peaks = [
+			'        /\\',
+			'       /  \\        /\\',
+			'      /    \\      /  \\',
+			'     /      \\    /    \\',
+			'    /        \\  /      \\',
+			'   /          \\/        \\',
+		].join('\n');
+
+		console.log('%c' + peaks, 'color:' + muted + ';line-height:1.25');
+		console.log(
+			'%c ⛰ ' + brand + ' %c v' + version + ' %c ' + github + ' ',
+			'background:' + ink + ';color:' + paper + ';padding:2px 7px;border-radius:2px 0 0 2px;font-weight:600',
+			'background:' + cinnabar + ';color:' + paper + ';padding:2px 7px;border-radius:0 2px 2px 0',
+			'color:' + muted + ';padding:2px 0',
+		);
+	})();
+	</script>

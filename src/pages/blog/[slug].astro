@@ -56,7 +56,7 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	</main>
 </InkShell>
 <style>
-	.reading { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 236px); justify-content: center; gap: clamp(40px, 6vw, 96px); padding: 150px var(--gutter) 80px; }
+	.reading { display: grid; grid-template-columns: minmax(0, min(760px, calc(100% - 236px - clamp(40px, 6vw, 96px)))) minmax(0, min(236px, 100%)); justify-content: center; gap: clamp(40px, 6vw, 96px); padding: 150px var(--gutter) 80px; }
 	.article { max-width: 760px; }
 	/* 作者行：头像 + 作者 + 日期，位于标题下方 */
 	.byline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
@@ -107,7 +107,7 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	.toc nav { display: grid; gap: 10px; }
 	.toc nav a { font-size: 12.5px; color: var(--muted); transition: color .2s; }
 	.toc nav a:hover, .toc nav a.on { color: var(--ink); }
-	@media (max-width: 1080px) { .reading { grid-template-columns: 1fr; } .toc { display: none; } }
+	@media (max-width: 1080px) { .reading { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
 	/* 移动端：表格降级为横向滚动容器；前后篇并排改纵排 */
 	@media (max-width: 760px) {
 		.prose :global(table) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }

@@ -1,5 +1,6 @@
 ---
 import { site } from '../../config/site';
+import ConsoleMark from '../ConsoleMark.astro';
 import { entrySlug } from '../../lib/content';
 import type { CollectionEntry } from 'astro:content';
 
@@ -93,7 +94,8 @@ const inkData = { locale, altHome, projects: featured };
   .skip:focus { top: 16px; }
 
   /* ---------------------------- field ---------------------------- */
-  .field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  /* field 锚定小视口高（100svh）：移动端地址栏收展时高度恒定，画布不随滚动重建（避免跳动） */
+  .field { position: fixed; top: 0; left: 0; width: 100%; height: 100svh; z-index: 0; pointer-events: none; }
   #field-canvas {
     width: 100%; height: 100%; display: block; pointer-events: auto;
     touch-action: pan-y; cursor: grab;
@@ -419,7 +421,9 @@ const inkData = { locale, altHome, projects: featured };
   }
   .socials a:hover { color: var(--night-ink); }
   .end-mark {
-    margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(62px, 13.2vw, 210px);
+    /* 末章内容不足一屏时把水印+页脚一起钉到底部；内容溢出时 auto 退化为 0，间距由 padding 兜底 */
+    margin-top: auto; padding-top: clamp(14px, 2.4vh, 26px);
+    font-size: clamp(62px, 13.2vw, 210px);
     line-height: .76; font-weight: 600; letter-spacing: -.075em; white-space: nowrap;
     color: rgba(244, 244, 244, .10); user-select: none;
   }
@@ -500,7 +504,9 @@ const inkData = { locale, altHome, projects: featured };
   @media (max-width: 760px) {
     :root { --rail: 0px; }
     .site-header { height: 62px; padding: 0 var(--gutter); }
-    .ctrl { min-width: 30px; padding: 0 8px; }
+    /* 右上主题/语言按钮：40×40 触控标准，图标随之放大 */
+    .ctrl { height: 40px; min-width: 40px; padding: 0 10px; }
+    .ctrl svg { width: 16px; height: 16px; }
     .ctrl .label { display: none; }
     .chapter-inner { padding: 78px var(--gutter) 96px; }
     .rail {
@@ -512,7 +518,8 @@ const inkData = { locale, altHome, projects: featured };
       backdrop-filter: blur(12px);
     }
     .rail a {
-      height: auto; padding-right: 0; flex-direction: row; gap: 6px;
+      height: auto; min-width: 44px; min-height: 44px; padding: 0 14px;
+      flex-direction: row; gap: 6px;
       align-items: center; justify-content: center; font-size: 11px;
     }
     .rail a::before, .rail-name, .rail-ind { display: none; }
@@ -532,6 +539,10 @@ const inkData = { locale, altHome, projects: featured };
     .portrait { width: 84px; height: 84px; }
     .end-mark { font-size: 16.5vw; letter-spacing: -.08em; }
     .chapter { min-height: 100svh; }
+    /* 联系区是末章：放开固定高，让页脚与落款水印完整可见（内容天然超一屏）。
+       min-height 仍会在大屏机型上撑高章节，故用 flex 让 inner 撑满、页脚贴底 */
+    #about.chapter { height: auto; display: flex; flex-direction: column; }
+    .chapter-about .chapter-inner { padding-bottom: 84px; flex: 1; height: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -693,7 +704,7 @@ const inkData = { locale, altHome, projects: featured };
         <div>
           <p class="about-role">{t('开发者', 'Independent developer')}</p>
           <h2 class="about-name" id="about-title">Leanku<em>foliofield</em></h2>
-          <p class="about-bio">{t('后端，也略懂前端以及DevOps。现在在尝试 AI agents ...', 'Backend systems and also know a bit of frontend. Now exploring AI agents and MCP.')}</p>
+          <p class="about-bio">{t('后端，也略懂前端以及DevOps。现在在尝试 AI agents ...', 'Backend systems and also know a bit of frontend and DevOps. Now exploring AI agents ...')}</p>
           <dl class="about-facts">
             <div><dt>{t('所在地', 'Based')}</dt><dd>Xi'an</dd></div>
             <div><dt>{t('现在在做', 'Now')}</dt><dd>TypeLex</dd></div>
@@ -723,6 +734,8 @@ const inkData = { locale, altHome, projects: featured };
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<ConsoleMark />
+
 
 <script>
 // @ts-nocheck -- 原型（prototype/v3）整体移植的脚本，保持原型形态，不逐行补类型
@@ -741,6 +754,8 @@ const railInd = document.getElementById('rail-ind');
 const toastEl = document.getElementById('toast');
 const chapters = [...document.querySelectorAll('[data-chapter]')];
 const sceneLinks = [...document.querySelectorAll('[data-scene]')];
+// 触屏设备：地址栏收展引发的高度小幅变化不触发画布重建（防滚动跳动）
+const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const small = matchMedia('(max-width: 760px)');
 
@@ -1064,7 +1079,7 @@ const POSES = [
   { x: 0.92, y: -0.10, s: 0.80, rx: 0.14, ry: -0.26, rz: -0.06, a: 0.50 },
 ];
 const MOBILE_POSES = [
-  { x: 0.04, y: -1.78, s: 0.74, rx: 0.25, ry: -0.22, rz: 0.02, a: 0.46 },
+  { x: 0.04, y: -1.78, s: 0.82, rx: 0.25, ry: -0.22, rz: 0.02, a: 0.58 },
   { x: 0.0, y: -0.55, s: 0.75, rx: 0.30, ry: -0.22, rz: 0.03, a: 0.58 },
   { x: 0.0, y: -0.05, s: 1.12, rx: 0.14, ry: -0.16, rz: -0.02, a: 0.60 },
   { x: 0.42, y: -0.78, s: 0.68, rx: 0.16, ry: -0.22, rz: -0.04, a: 0.64 },
@@ -1082,6 +1097,7 @@ const VERTEX = `
   uniform float uProgress;
   uniform float uTime;
   uniform float uPixelRatio;
+  uniform float uSizeMul;
   uniform float uHover;
   uniform float uFadeAmount;
   uniform float uSeal;
@@ -1094,6 +1110,7 @@ const VERTEX = `
   varying float vGrain;
   varying float vCinnabar;
   varying float vShade;
+  varying float vIntro;
   void main() {
     float seed = fract(sin(dot(fieldUV, vec2(127.1, 311.7))) * 43758.5453);
     float segment = floor(uProgress);
@@ -1229,6 +1246,8 @@ const VERTEX = `
     // 朱砂点睛：方印章 ~2.8% 的粒子染红；星尘尘埃期不显红，聚拢盖印时才落朱砂
     vCinnabar = step(0.972, grain) * uSeal * (1.0 - dustW);
     // 点径强随机 1.1–2.3（更细），辅以少量调制
+    // uSizeMul 只随首屏权重生效：山形需要大点补密度，梯田/星尘靠细点保边缘锐度
+    // （大点软边叠加会糊成灰雾，故第二章节起退回原始点径）
     gl_PointSize = (1.00 + seed * 1.10
       + vLight * mix(0.85, 0.30, introWeight)
       + vDepth * 0.55
@@ -1237,7 +1256,8 @@ const VERTEX = `
       + crest * mix(0.75, 0.45, introWeight)
       + terrEdge * 0.80
       + glint * 1.30
-      - dustW * 0.30) * uPixelRatio;
+      - dustW * 0.30) * uPixelRatio * mix(1.0, uSizeMul, introWeight);
+    vIntro = introWeight;
     float cull = 0.0;
     if (clearZone > 0.001) cull = max(cull, 0.90 * clearZone);
     cull = max(cull, terrCull);
@@ -1259,12 +1279,14 @@ const FRAGMENT = `
   varying float vGrain;
   varying float vCinnabar;
   varying float vShade;
+  varying float vIntro;
   void main() {
     // 方形点（切比雪夫距离），近硬边：软边叠多了就是灰雾，硬边才是颗粒
     float d = max(abs(gl_PointCoord.x - 0.5), abs(gl_PointCoord.y - 0.5)) * 2.0;
     if (d > 1.0) discard;
     // "实"靠密度堆，不靠单点浓：alpha 压到 0.5 档，重叠 2-3 层才刚饱和
-    float alpha = (1.0 - smoothstep(0.88, 1.0, d)) * (0.46 + vDepth * 0.14) * vFade * uAlpha * vGrain;
+    // 首屏（vIntro）移动端密度不足，墨量下限随 introWeight 抬到 0.60 补偿
+    float alpha = (1.0 - smoothstep(0.88, 1.0, d)) * (0.46 + vIntro * 0.14 + vDepth * 0.14) * vFade * uAlpha * vGrain;
     alpha = clamp(alpha, 0.0, 1.0);
     float tone = mix(0.03 + vLight * 0.22, 0.80 + vLight * 0.20, uDark);
     // 坡向光照 / 梯田退晕：shade 0.5 为中性，山用坡向明暗、田用高低退晕
@@ -1287,8 +1309,8 @@ function startField(THREE) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-  const columns = small.matches ? 170 : 470;
-  const rows = small.matches ? 135 : 370;
+  const columns = small.matches ? 200 : 470;
+  const rows = small.matches ? 150 : 370;
 
   const positions = [], f1 = [], f2 = [], f3 = [], uv = [];
   const sh0 = [], sh1 = [], sh2 = [], sh3 = [];
@@ -1322,6 +1344,7 @@ function startField(THREE) {
 
   const uniforms = {
     uProgress: { value: 0 }, uTime: { value: 0 }, uPixelRatio: { value: 1 },
+    uSizeMul: { value: 1 },
     uPointer: { value: new THREE.Vector2() }, uResolution: { value: new THREE.Vector2(1, 1) },
     uHover: { value: 0 }, uDark: { value: 0 }, uAlpha: { value: 1 }, uFadeAmount: { value: 1 },
     uSeal: { value: 0 },
@@ -1398,10 +1421,14 @@ function startField(THREE) {
   function resize() {
     const w = fieldHost.clientWidth, h = fieldHost.clientHeight;
     if (!w || !h) return;
+    // 兜底：纯高度的小幅变化多为移动端地址栏收展，忽略以防滚动中山形跳变
+    if (resize._w && w === resize._w && coarsePointer && Math.abs(h - resize._h) < 100) return;
+    resize._w = w; resize._h = h;
     const ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2);
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     uniforms.uPixelRatio.value = ratio;
+    uniforms.uSizeMul.value = w / h < 1.1 ? 1.55 : 1.0;
     uniforms.uResolution.value.set(w, h);
     camera.aspect = w / h;
     camera.position.set(0, 0, w / h < 1.1 ? 9.4 : 7.8);
@@ -1440,9 +1467,16 @@ function startFallback() {
     }
   }
   let frame = 0;
+  // 回退画布同理：纯高度小幅变化（地址栏收展）不重建位图，防滚动跳动
+  let fbW = 0, fbH = 0;
   function paint() {
-    const w = canvas.width = Math.floor(fieldHost.clientWidth * Math.min(devicePixelRatio, 2));
-    const h = canvas.height = Math.floor(fieldHost.clientHeight * Math.min(devicePixelRatio, 2));
+    const w0 = fieldHost.clientWidth, h0 = fieldHost.clientHeight;
+    if (w0 && h0 && !(fbW && w0 === fbW && coarsePointer && Math.abs(h0 - fbH) < 100)) {
+      fbW = w0; fbH = h0;
+      canvas.width = Math.floor(w0 * Math.min(devicePixelRatio, 2));
+      canvas.height = Math.floor(h0 * Math.min(devicePixelRatio, 2));
+    }
+    const w = canvas.width = canvas.width || 1, h = canvas.height = canvas.height || 1;
     ctx.clearRect(0, 0, w, h);
     const p = Math.max(0, Math.min(3, state.target));
     const index = Math.min(3, Math.floor(p)), blend = Math.min(1, p - index);

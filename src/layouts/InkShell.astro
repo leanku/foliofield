@@ -2,6 +2,7 @@
 /* 子页共享壳层：与首页「山水墨韵」同一墨色体系（原型 v4/ink.css + ink.js 的项目化）
    用法：<InkShell title description locale active langHref> <main>…</main> </InkShell> */
 import SEOHead from '../components/SEOHead.astro';
+import ConsoleMark from '../components/ConsoleMark.astro';
 interface Props {
 	title: string;
 	description: string;
@@ -72,7 +73,11 @@ const t = {
 		<footer class="site-footer">
 			<span>© <span class="js-year">{new Date().getFullYear()}</span> Leanku</span>
 		</footer>
-		<a class="top-btn" href="#top" aria-label={t.top}>{t.top} <span class="arr" aria-hidden="true">↗</span></a>
+		<a class="top-btn" href="#top" aria-label={t.top}>
+			<svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+				<path d="M8 13V3M8 3 3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
+		</a>
 		<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 		<style is:global>
@@ -164,7 +169,9 @@ const t = {
 				.header-nav { gap: 2px; }
 				.brand { display: none; }
 				.ctrl { padding: 0 7px; min-width: 30px; }
-				.header-right .ctrl { min-width: 30px; padding: 0 8px; }
+				/* 右侧主题/语言按钮：40×40 触控标准 */
+				.header-right .ctrl { height: 40px; min-width: 40px; padding: 0 10px; }
+				.header-right [data-theme-btn] { font-size: 16px; }
 			}
 
 			/* 页首章节标签 + 大标题（册页题签） */
@@ -188,21 +195,24 @@ const t = {
 			}
 			.site-footer a:hover { color: var(--ink); }
 
-			/* 固定右侧：回到顶部 */
+			/* 固定右侧：回到顶部（图标圆钮，移动端 44px 触控标准） */
 			.top-btn {
 				position: fixed; right: clamp(14px, 2.4vw, 36px); bottom: 26px; z-index: 40;
-				height: 34px; padding: 0 13px; display: inline-flex; align-items: center; gap: 7px;
-				border-radius: 999px;
-				font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted);
+				width: 38px; height: 38px; display: inline-grid; place-items: center;
+				border-radius: 50%;
+				color: var(--muted);
 				background: color-mix(in srgb, var(--paper) 82%, transparent);
 				backdrop-filter: blur(10px) saturate(1.2);
 				box-shadow: 0 6px 24px rgba(0,0,0,.08);
 				opacity: 0; pointer-events: none; transform: translateY(10px);
 				transition: color .2s, opacity .28s, transform .28s var(--ease), background .45s var(--ease);
 			}
+			@media (pointer: coarse) {
+				.top-btn { width: 44px; height: 44px; }
+			}
 			.top-btn.is-on { opacity: 1; pointer-events: auto; transform: none; }
 			.top-btn:hover { color: var(--ink); }
-			.top-btn .arr { font-size: 12px; line-height: 1; transform: translateY(-1px); }
+			.top-btn .arr { display: block; }
 
 			/* toast（占位提示） */
 			.toast {
@@ -296,5 +306,6 @@ const t = {
 				el.textContent = String(new Date().getFullYear());
 			});
 		</script>
+		<ConsoleMark />
 	</body>
 </html>

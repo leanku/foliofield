@@ -94,6 +94,8 @@ GitHub Pages 的工作流应执行 `npm ci && npm run build`，并发布 `dist/`
 
 视觉方向参考 [overtrue/blog](https://github.com/overtrue/blog) 与 [overtrue.me](https://overtrue.me/)。Foliofield 为独立实现，未复制其源码、品牌、内容或素材。
 
+各版本的重要变更记录在 [CHANGELOG](CHANGELOG.md)。
+
 ## 许可证
 
 Foliofield 使用 [MIT License](LICENSE) 开源。

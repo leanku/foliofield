@@ -94,6 +94,8 @@ If Foliofield helps you publish your work, [star the repository](https://github.
 
 The design direction is informed by [overtrue/blog](https://github.com/overtrue/blog) and [overtrue.me](https://overtrue.me/). Foliofield is an independent implementation: it does not copy their source code, branding, content, or assets.
 
+Notable changes per release are documented in the [CHANGELOG](CHANGELOG.md).
+
 ## License
 
 Foliofield is released under the [MIT License](LICENSE).
