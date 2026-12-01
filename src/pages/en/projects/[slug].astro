@@ -5,7 +5,8 @@ import { site } from '../../../config/site';
 import { getProjects, entrySlug } from '../../../lib/content';
 
 export async function getStaticPaths() {
-	const projects = await getProjects('en');
+	// Projects with detail:false don't get a detail page; prev/next navigation only walks detail pages too
+	const projects = (await getProjects('en')).filter((p) => p.data.detail);
 	return projects.map((entry, i) => ({
 		params: { slug: entrySlug(entry.id) },
 		props: { entry, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
@@ -40,7 +41,9 @@ const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width
 		</section>
 
 		<figure class="cover" aria-hidden="true">
-			<svg class="glyph" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19 12 5l8 14M8 15h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg>
+			{entry.data.image
+				? <img src={entry.data.image} alt="" loading="lazy" />
+				: <svg class="glyph" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19 12 5l8 14M8 15h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg>}
 		</figure>
 
 		<div class="reading">
@@ -117,6 +120,8 @@ const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width
 		display: grid; place-items: center;
 	}
 	.cover .glyph { opacity: .14; transform: scale(4.2); transform-origin: center; color: var(--ink); }
+	/* Real image when frontmatter image is set; border comes from .cover */
+	.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 	/* ---------- 正文 + 档案栏 ---------- */
 	.reading { padding: 60px var(--gutter) 0; display: grid; grid-template-columns: minmax(0, min(720px, calc(100% - 260px - clamp(40px, 6vw, 96px)))) 260px; justify-content: center; gap: clamp(40px, 6vw, 96px); align-items: start; }

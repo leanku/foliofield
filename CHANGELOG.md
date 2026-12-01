@@ -4,6 +4,20 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 修复
+
+- 移动端滑动抖动根治：粒子画布锚定改为 `position: fixed; inset: 0`（对标 overtrue.me，让 resize 无害），移除触屏 resize 守卫；移动端底栏去掉 backdrop-filter 改高不透明实底
+- CI astro check 4 个 TypeScript 错误（复制按钮 `querySelectorAll` 泛型）
+- 微信/QQ 分享卡片：body 首位注入离屏 og 图，微信可抓取缩略图（微信不读 OG 的平台限制）
+- 中文首页分享/SEO 描述误用英文默认值：`site.description` 双语化，首页/JSON-LD/RSS 按语言取值
+
+### 新增
+
+- 作品 frontmatter `detail` 开关（默认 true）：false 时不生成详情页，卡片链接回退 website || github，前后篇导航与 sitemap/JSON-LD 自动跳过
+- 作品详情页封面：frontmatter `image` 有值时渲染真图（细框裁切），缺省保持字形水印；该字段与 og:image 一处两用
+
 ## [0.0.4] - 2026-12-01
 
 ### 变更

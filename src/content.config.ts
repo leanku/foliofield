@@ -35,8 +35,10 @@ const projects = defineCollection({
 		year: z.number().optional(),
 		/** 创建者（可选）：覆盖 site.creator 的站点默认值 */
 		creator: z.string().optional(),
-		/** 自定义分享图（可选）：透传 og:image / twitter:image，缺省用 site.ogImage */
+		/** 自定义分享图/封面（可选）：透传 og:image / twitter:image；详情页封面区有值渲染真图，缺省用字形水印 */
 		image: z.string().optional(),
+		/** 是否生成详情页（默认 true）：false 时不生成详情页，卡片链接回退 website || github */
+		detail: z.boolean().default(true),
 		github: z.string().url().optional(),
 		website: z.string().url().optional(),
 	}),

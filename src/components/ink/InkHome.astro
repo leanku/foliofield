@@ -19,11 +19,12 @@ const building = projects.find((p) => p.data.status === 'building');
 
 const featured = projects.slice(0, 3).map((p) => {
 	const slug = entrySlug(p.id);
-	const href = p.data.website || `${projectsPath}${slug}/`;
+	// detail:false 的项目没有详情页：链接回退 website || github，都没有则落回作品列表
+	const href = p.data.website || p.data.github || (p.data.detail ? `${projectsPath}${slug}/` : projectsPath);
 	// 链接文案分三类：GitHub 仓库显示「GitHub」、官网显示域名、仅详情页不显示文字（只留箭头）
 	const link = p.data.website
 		? (/github\.com/i.test(p.data.website) ? 'GitHub' : p.data.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))
-		: '';
+		: (!p.data.detail && p.data.github ? 'GitHub' : '');
 	return {
 		name: p.data.title,
 		role: { zh: '独立开发', en: 'Solo' },

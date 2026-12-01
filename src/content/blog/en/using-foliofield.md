@@ -54,7 +54,7 @@ Three things to know:
 
 1. **Pairing is done via `translationKey`**. Put the Chinese version under `src/content/blog/zh/` with `locale: zh` and the same `translationKey`, and the two pages will point at each other (hreflang and og:locale follow automatically). Single-language posts are fine — just skip the other side.
 2. **`draft: true` hides a post everywhere**: lists, RSS, sitemap, and llms.txt all exclude it.
-3. **Want your own share card?** Set `image` in the frontmatter (relative path or full URL) and og:image / twitter:image follow along; otherwise the site default from `site.ogImage` is used.
+3. **Want your own share card?** Set `image` in the frontmatter (relative path or full URL) and og:image / twitter:image follow along; project detail pages also render this image as their cover (the glyph watermark shows when unset). Otherwise the site default from `site.ogImage` is used.
 
 The body is plain Markdown: code blocks get Shiki dual-theme highlighting, tables degrade to horizontal scroll on mobile, and no layout work is needed.
 
@@ -70,10 +70,11 @@ website: "https://example.com"          # optional: official site
 github: "https://github.com/you/repo"   # optional: source code
 year: 2024        # optional: launch year
 creator: "Collab"  # optional: overrides the site default in site.creator
-image: "/images/cover.png"   # optional: custom share image, falls back to the site default
+image: "/images/cover.png"   # optional: custom share image + detail-page cover; falls back to the site default (share) and the glyph watermark (cover)
+detail: true      # optional: generate a detail page (default true); false skips it and card links fall back to website || github
 ```
 
-Every project gets a detail page (`/projects/<slug>/`): a scroll-label heading, a one-line fact row for status / stack / site, the body beside a "Colophon" sidebar, and prev/next navigation at the bottom linking all projects.
+Every project gets a detail page (`/projects/<slug>/`): a scroll-label heading, a one-line fact row for status / stack / site, the body beside a "Colophon" sidebar, and prev/next navigation at the bottom linking all projects. For external-only projects set `detail: false` — no detail page is generated, list and homepage links point to the official site or GitHub, and prev/next navigation plus sitemap skip the project automatically.
 
 `status` renders as a four-level state dot: live gets a cinnabar dot with a glow, building breathes as an outlined circle, planned and archived fade into greys — the Chinese site shows Chinese labels, the English site shows Live / Building and so on.
 

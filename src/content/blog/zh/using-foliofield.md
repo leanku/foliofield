@@ -55,7 +55,7 @@ draft: false
 
 1. **双语配对靠 `translationKey`**。把英文版放进 `src/content/blog/en/`、`locale` 改为 `en`、`translationKey` 保持一致，两个页面就会互相指认（hreflang / og:locale 一起生效）。只写单语也完全可以，另一侧不建文件即可。
 2. **`draft: true` 的文章全站不可见**：列表、RSS、sitemap、llms.txt 都不会收录。
-3. **想让分享卡片有自己的脸**，frontmatter 写 `image`（相对路径或完整 URL 都行），og:image / twitter:image 会跟着换；不写则回退 `site.ogImage`。
+3. **想让分享卡片有自己的脸**，frontmatter 写 `image`（相对路径或完整 URL 都行），og:image / twitter:image 会跟着换；作品详情页的封面区也会渲染这张图（不写则用字形水印）。不写则回退 `site.ogImage`。
 
 正文就是普通 Markdown：代码块走 Shiki 双主题高亮，表格在移动端自动降级为横向滚动，无需操心排版。
 
@@ -71,10 +71,11 @@ website: "https://example.com"          # 可选：官网地址
 github: "https://github.com/you/repo"   # 可选：源码地址
 year: 2024        # 可选：上线年份
 creator: "合作"  # 可选：创建者，不写则用 site.creator 的站点默认值
-image: "/images/cover.png"   # 可选：自定义分享图，不写则用全站默认图
+image: "/images/cover.png"   # 可选：自定义分享图 + 详情页封面，不写则分享用全站默认图、封面用字形水印
+detail: true      # 可选：是否生成详情页（默认 true）；false 时不生成详情页，卡片链接回退 website || github
 ```
 
-每个作品都会生成详情页（`/projects/<slug>/`）：册页题签开头，状态、技术、网址一行档案，正文与右侧「项目档案」栏并排，底部前后篇导航串起所有作品。
+每个作品都会生成详情页（`/projects/<slug>/`）：册页题签开头，状态、技术、网址一行档案，正文与右侧「项目档案」栏并排，底部前后篇导航串起所有作品。不想要详情页的纯外站作品，写 `detail: false` 即可——详情页不再生成，列表与首页的链接自动指向官网或 GitHub，前后篇导航与 sitemap 也会跳过它。
 
 `status` 渲染成四档状态圆点：运行中是朱砂点带光晕，构建中是空心圆呼吸，规划中与已归档灰阶收敛——中文站显示中文文案，英文站显示 Live / Building 等。
 

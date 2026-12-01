@@ -3,7 +3,9 @@ import { site } from '../config/site';
 import SEOHead from '../components/SEOHead.astro';
 
 interface Props { title?: string; description?: string; locale?: 'zh' | 'en'; }
-const { title = `${site.name} · ${site.brand}`, description = site.description, locale = 'zh' } = Astro.props;
+const { title = `${site.name} · ${site.brand}`, description, locale = 'zh' } = Astro.props;
+// 首页描述缺省取 site.description 对应语言（分享卡片/SEO 用）
+const desc = description ?? site.description[locale];
 const langHref = locale === 'zh' ? '/en/' : '/';
 ---
 
@@ -13,7 +15,7 @@ const langHref = locale === 'zh' ? '/en/' : '/';
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="light dark" />
-		<SEOHead {title} {description} {locale} {langHref} kind="home" />
+		<SEOHead {title} description={desc} {locale} {langHref} kind="home" />
 		<meta name="theme-color" content="#f7f6f2" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />

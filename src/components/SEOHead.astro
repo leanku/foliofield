@@ -75,7 +75,7 @@ const person: Record<string, unknown> = {
 	name: site.name,
 	url: origin.href,
 	jobTitle: site.role,
-	description: site.description,
+	description: site.description[locale],
 	image: new URL(site.avatar, origin).href,
 	email: `mailto:${site.email}`,
 	homeLocation: { '@type': 'Place', name: site.location },

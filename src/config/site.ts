@@ -7,7 +7,11 @@ export const site = {
 		zh: '独立开发',
 		en: 'Independent development',
 	},
-	description: 'Building useful software, writing about the work, and staying curious.',
+	// 站点描述（首页 meta/og:description、RSS 频道、JSON-LD Person 共用）；按语言取值
+	description: {
+		zh: '构建有用的软件，写下构建的过程，保持好奇。',
+		en: 'Building useful software, writing about the work, and staying curious.',
+	},
 	location: "Xi'an",
 	email: 'support@leanku.com',
 	url: 'https://www.leanku.com',
