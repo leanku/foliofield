@@ -8,7 +8,7 @@ import { site } from '../config/site';
 type Post = Awaited<ReturnType<typeof getPosts>>[number];
 
 export const GET: APIRoute = async ({ site: base }) => {
-	const origin = (base ?? new URL('https://leanku.com')).origin;
+	const origin = (base ?? new URL('https://www.leanku.com')).origin;
 	const gh = site.socials.find((s) => s.label === 'GitHub');
 
 	// 已在「起点」小节推荐的文章在导览中置底，避免重复占位
@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site: base }) => {
 	const lines: string[] = [
 		'# Leanku · foliofield',
 		'',
-		'> foliofield 是开发者 Leanku 的个人站点：「folio」是纸页，「field」是田野——收纳做过的作品、写下的文字，以及还在进行中的实验。全站以 Astro 静态构建，以墨与宣纸为底的中文排版美学，中英双语并行，并为人类读者与 AI Agent 提供同等的阅读入口。',
+		'> foliofield 是开发者 Leanku 的个人站点：山水墨韵叙事风格的静态站点。全站以 Astro 静态构建，以墨与宣纸为底的中文排版美学，中英双语并行，并为人类读者与 AI Agent 提供同等的阅读入口。',
 		'>',
 		'> foliofield is the personal site of Leanku, an independent developer — projects, writing, and experiments in progress. Built statically with Astro, ink-on-paper typography, bilingual, and equally readable by humans and agents.',
 		'',

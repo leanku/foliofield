@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-	site: 'https://leanku.com',
+	site: 'https://www.leanku.com',
 	output: 'static',
 	integrations: [
 		// i18n：sitemap 内输出 xhtml:link 双语 alternate（zh 无前缀 / en 带 /en/）
