@@ -4,13 +4,13 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-## [0.0.3]
+## [0.0.3] - 2026-12-01
 
 ### 变更
 
 - 子页主题按钮改 SVG 图标（半圆/太阳/月亮随状态显隐），与首页统一；头部按钮提到 44×44
-- 作品区链接仅 GitHub 仓库显示文字，其余只留箭头图标
-- 方印印文山字印
+- 作品区链接：GitHub 仓库显示「GitHub」，官网显示域名，详情页只留箭头
+- 方印印文由「知」改为「山」
 
 ### 修复
 
@@ -52,6 +52,7 @@
 
 - 移除联系页占位联系方式
 
-[未发布]: https://github.com/leanku/foliofield/compare/v0.0.2...HEAD
+[未发布]: https://github.com/leanku/foliofield/compare/v0.0.3...HEAD
+[0.0.3]: https://github.com/leanku/foliofield/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/leanku/foliofield/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/leanku/foliofield/releases/tag/v0.0.1
