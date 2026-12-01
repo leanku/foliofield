@@ -556,8 +556,8 @@ const inkData = { locale, altHome, projects: featured };
     }
     .rail a::before, .rail-ind { display: none; }
     .rail-name { font-size: 11px; }
-    /* 作品区单列内容贴顶致「上挤下空」：整组垂直居中，故事卡内部加呼吸感 */
-    .work-grid { align-content: center; }
+    /* 作品区保持靠上，仅加大标题与内容区间距缓解「上挤下空」 */
+    .work-grid { margin-top: clamp(26px, 6vh, 46px); }
     .story { gap: 14px; }
     .story-foot { padding: 12px 0 4px; }
     .ascii-one { display: none; }
