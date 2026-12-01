@@ -179,7 +179,7 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	paint();
 
 	// Code block copy button: inject a wrapper so the label/button stick to the visible corner while code scrolls horizontally
-	document.querySelectorAll('pre[data-language]').forEach((pre) => {
+	document.querySelectorAll<HTMLElement>('pre[data-language]').forEach((pre) => {
 		const wrap = document.createElement('div');
 		wrap.className = 'code-wrap';
 		wrap.dataset.language = pre.dataset.language ?? '';

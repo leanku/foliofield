@@ -33,6 +33,8 @@ const langHref = locale === 'zh' ? '/en/' : '/';
 		</script>
 	</head>
 	<body>
+		<!-- 微信抓图：离屏渲染保证可被抓取为分享缩略图，正常用户不可见 -->
+		<img src={new URL(site.ogImage, site.url).href} alt="" aria-hidden="true" style="position:absolute;top:-9999px;left:-9999px;width:300px;height:300px;object-fit:cover;" />
 		<slot />
 	</body>
 </html>

@@ -184,7 +184,7 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	paint();
 
 	// 代码块复制按钮：注入包裹层（标签/按钮贴可视区右上角，不随横向滚动偏移）
-	document.querySelectorAll('pre[data-language]').forEach((pre) => {
+	document.querySelectorAll<HTMLElement>('pre[data-language]').forEach((pre) => {
 		const wrap = document.createElement('div');
 		wrap.className = 'code-wrap';
 		wrap.dataset.language = pre.dataset.language ?? '';

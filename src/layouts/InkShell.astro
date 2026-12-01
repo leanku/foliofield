@@ -29,6 +29,8 @@ interface Props {
 const { title, description, locale, active, langHref, type = 'website', kind, items, breadcrumb, image, publishedTime, modifiedTime, tags, noindex } = Astro.props;
 // 标题后缀统一由壳层拼接（各页面只传标题本体），改品牌只动 site.ts
 const fullTitle = `${title} · ${site.name}`;
+// 微信分享卡片不读 OG：抓 body 首图当缩略图，此图与 og:image 同源（og-default 为 1200×630）
+const shareImageAbs = new URL(image ?? site.ogImage, site.url).href;
 const home = locale === 'zh' ? '/' : '/en/';
 const nav = locale === 'zh'
 	? [{ id: 'home', label: '卷首', href: '/' }, { id: 'projects', label: '作品', href: '/projects/' }, { id: 'blog', label: '文字', href: '/blog/' }, { id: 'about', label: '联系', href: '/about/' }]
@@ -70,6 +72,8 @@ const t = {
 		</script>
 	</head>
 	<body id="top" data-demo-label={t.demo}>
+		<!-- 微信抓图：离屏渲染保证可被抓取为分享缩略图，正常用户不可见 -->
+		<img src={shareImageAbs} alt="" aria-hidden="true" style="position:absolute;top:-9999px;left:-9999px;width:300px;height:300px;object-fit:cover;" />
 		<header class="site-header">
 			<a class="brand-link" href={home} aria-label="foliofield home">
 				<span class="mark" aria-hidden="true">

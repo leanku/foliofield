@@ -1576,4 +1576,35 @@ if (previewChapter) {
 }
 
 if (!(THREE && startField(THREE))) startFallback();
+
+/* ---------- 真机抖动诊断角标（?dbg=1 时启用，验收后移除） ---------- */
+if (new URLSearchParams(location.search).has('dbg')) {
+  const badge = document.createElement('div');
+  badge.style.cssText = 'position:fixed;top:6px;left:6px;z-index:9999;font:11px/1.5 ui-monospace,monospace;background:#000c;color:#0f0;padding:8px 10px;border-radius:6px;pointer-events:none;white-space:pre;max-width:70vw';
+  document.body.appendChild(badge);
+  let prev = '';
+  let tickN = 0;
+  const vv = visualViewport;
+  function renderBadge() {
+    const canvasW = canvas?.width ?? 0, canvasH = canvas?.height ?? 0;
+    const docH = document.documentElement.offsetHeight;
+    const line = [
+      `y=${scrollY}`,
+      `iH=${innerHeight}`,
+      `vv=${vv ? Math.round(vv.height) + (vv.offsetTop ? `+${Math.round(vv.offsetTop)}` : '') : '-'}`,
+      `docH=${docH}`,
+      `buf=${canvasW}x${canvasH}`,
+      `mode=${root.dataset.field ?? '?'}`,
+    ].join('\n');
+    // 值有变化时标红闪烁，便于真机目视捕捉抖动瞬间哪个量在跳
+    if (line !== prev) {
+      badge.textContent = line;
+      badge.style.color = prev ? '#f48' : '#0f0';
+      prev = line;
+    }
+    if (++tickN % 4 === 0) badge.style.color = '#0f0';
+    requestAnimationFrame(renderBadge);
+  }
+  requestAnimationFrame(renderBadge);
+}
 </script>
