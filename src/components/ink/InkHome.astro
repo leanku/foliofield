@@ -17,12 +17,14 @@ const statusLabel = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) 
 const featured = projects.slice(0, 3).map((p) => {
 	const slug = entrySlug(p.id);
 	const href = p.data.website || `${projectsPath}${slug}/`;
+	// 链接文案只标注 GitHub 仓库；其余（官网 / 详情页）不显示文字，仅保留右侧箭头图标
+	const link = p.data.website && /github\.com/i.test(p.data.website) ? 'GitHub' : '';
 	return {
 		name: p.data.title,
 		role: { zh: '独立开发', en: 'Solo' },
 		stack: (p.data.tags ?? []).join(' · '),
 		desc: { zh: p.data.description, en: p.data.description },
-		link: p.data.website ? p.data.website.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'GitHub',
+		link,
 		href,
 		status: statusLabel(p.data.status),
 	};
@@ -304,6 +306,8 @@ const inkData = { locale, altHome, projects: featured };
   }
   .story-foot svg { transition: transform .28s var(--ease); }
   .story-foot:hover svg { transform: translate(3px, -3px); }
+  /* 无文字（非 GitHub 链接）时保留空 span 占位，箭头仍靠右 */
+  .story-foot span:empty { visibility: hidden; }
   .all-link {
     display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono);
     font-size: 11px; letter-spacing: .08em; color: var(--muted);
@@ -504,9 +508,9 @@ const inkData = { locale, altHome, projects: featured };
   @media (max-width: 760px) {
     :root { --rail: 0px; }
     .site-header { height: 62px; padding: 0 var(--gutter); }
-    /* 右上主题/语言按钮：40×40 触控标准，图标随之放大 */
-    .ctrl { height: 40px; min-width: 40px; padding: 0 10px; }
-    .ctrl svg { width: 16px; height: 16px; }
+    /* 右上主题/语言按钮：44×44 触控标准，图标随之放大 */
+    .ctrl { height: 44px; min-width: 44px; padding: 0 12px; }
+    .ctrl svg { width: 18px; height: 18px; }
     .ctrl .label { display: none; }
     .chapter-inner { padding: 78px var(--gutter) 96px; }
     .rail {
@@ -660,7 +664,7 @@ const inkData = { locale, altHome, projects: featured };
           <h3 class="story-title" id="story-title">闻言录</h3>
           <p class="story-sub" id="story-desc">字句成录，回响为闻。</p>
           <a class="story-foot" id="story-link" href={featured[0]?.href ?? projectsPath}>
-            <span id="story-link-text">https://www.wenyanlu.cn</span>
+            <span id="story-link-text"></span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -850,7 +854,13 @@ document.querySelectorAll('[data-project]').forEach((tab) => {
 });
 
 /* ---------- scroll -> scene ---------- */
-function measure() { state.offsets = chapters.map((c) => c.offsetTop); }
+function measure() {
+  // 文档高度没变就不重算（移动端地址栏收展只改视口、不改 svh 布局），避免偏移漂移引发进度抖动
+  const docH = document.documentElement.offsetHeight;
+  if (measure._h === docH) return;
+  measure._h = docH;
+  state.offsets = chapters.map((c) => c.offsetTop);
+}
 function updateScroll() {
   const y = scrollY;
   const offsets = state.offsets.length === chapters.length ? state.offsets : chapters.map((c) => c.offsetTop);
@@ -859,7 +869,16 @@ function updateScroll() {
   const distance = offsets[index + 1] ? offsets[index + 1] - offsets[index] : chapters[index].offsetHeight;
   const progress = Math.min(chapters.length - 1, index + Math.max(0, (y - offsets[index]) / Math.max(distance, 1)));
   state.target = progress;
-  const active = chapters[Math.round(progress)].id;
+  // 场景切换滞回：越过边界再走 6% 才翻转，防止停在边界附近时来回滚动导致场景高频横跳
+  const rounded = Math.round(progress);
+  const prev = state.sceneIndex ?? rounded;
+  let scene = prev;
+  if (rounded !== prev) {
+    const boundary = rounded > prev ? rounded - 0.5 : rounded + 0.5;
+    if (rounded > prev ? progress >= boundary + 0.06 : progress <= boundary - 0.06) scene = rounded;
+  }
+  state.sceneIndex = scene;
+  const active = chapters[scene].id;
   sceneLinks.forEach((link) => {
     if (link.dataset.scene === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -920,7 +939,7 @@ function vnoise(x, seed) {
 
 // 方印文字掩膜：离屏 canvas 画印文，返回 0..1（笔画内 1）。加载时构建一次
 // SEAL_GLYPH 预留可换：'知' / '文' / 'LK' 均可
-const SEAL_GLYPH = '知';
+const SEAL_GLYPH = '山';
 const sealGlyph = (() => {
   try {
     const N = 256;
@@ -1042,7 +1061,7 @@ const FORMS = [
     const y = lanes[seg] * 0.95 + flow + across * width + (b - 0.5) * 0.035;
     return [s * 2.75, y, t * 1.15];
   },
-  // 3 · 朱砂方印：直角硬边框带 + 中央"文"字笔画；印外散成星尘（呼应"聚拢星尘"）
+  // 3 · 朱砂方印：直角硬边框带 + 中央 SEAL_GLYPH 印文笔画；印外散成星尘（呼应"聚拢星尘"）
   (s, t) => {
     const a = hash(s * 1.9, t * 2.3);
     const b = hash(t * 3.3, s * 4.1);

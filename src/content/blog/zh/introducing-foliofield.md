@@ -17,7 +17,7 @@ draft: false
 ## 它准备了什么
 
 - **中英双语**：`src/content/blog` 与 `src/content/projects` 按 `zh/`、`en/` 目录组织，`translationKey` 把同一篇内容的中英版本配对，页面自动互指（hreflang 三连已内置）。
-- **三档主题**：跟随系统 / 浅色 / 深色，图标即状态（◐ ☀ ☾），切换带径向墨晕过渡，首帧脚本预置防闪色。
+- **三档主题**：跟随系统 / 浅色 / 深色，图标即状态（半圆 / 太阳 / 月亮），切换带径向墨晕过渡，首帧脚本预置防闪色。
 - **完整的机器阅读层**：`rss.xml`、`sitemap-index.xml`、`robots.txt`、`llms.txt` 四件套全部由构建生成，域名单一来源于 `astro.config.mjs`，换域名只改一处。
 - **SEO 开箱即用**：canonical、Open Graph、Twitter Card 与 `WebSite` / `Person` / `BlogPosting` 结构化数据由统一的 `SEOHead` 组件输出，分享图自动带上。
 - **动效克制**：首页字标聚拢与粒子墨场（WebGL，回退 Canvas 2D）、404 的星尘散尽，均尊重 `prefers-reduced-motion`。

@@ -42,11 +42,19 @@ const t = {
 		<title>{title}</title>
 		<script is:inline>
 			// 首帧主题预置（防闪色）；与首页共用 foliofield-theme 存储键
+			// data-theme-mode 记录来源：未选过 = system（跟随系统），选过 = light/dark（驱动按钮图标）
 			try {
 				const saved = localStorage.getItem('foliofield-theme');
-				if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-				else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
-			} catch {}
+				if (saved === 'light' || saved === 'dark') {
+					document.documentElement.dataset.theme = saved;
+					document.documentElement.dataset.themeMode = saved;
+				} else {
+					if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+					document.documentElement.dataset.themeMode = 'system';
+				}
+			} catch {
+				document.documentElement.dataset.themeMode = 'system';
+			}
 		</script>
 	</head>
 	<body id="top" data-demo-label={t.demo}>
@@ -63,7 +71,19 @@ const t = {
 				))}
 			</nav>
 			<div class="header-right">
-				<button class="ctrl" data-theme-btn type="button" aria-label={t.theme} title={t.theme}>◐</button>
+				<button class="ctrl" data-theme-btn type="button" aria-label={t.theme} title={t.theme}>
+					<svg class="theme-ico ico-system" viewBox="0 0 14 14" aria-hidden="true">
+						<circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.1" />
+						<path d="M7 1.8a5.2 5.2 0 0 1 0 10.4Z" fill="currentColor" />
+					</svg>
+					<svg class="theme-ico ico-light" viewBox="0 0 14 14" aria-hidden="true">
+						<circle cx="7" cy="7" r="2.9" fill="none" stroke="currentColor" stroke-width="1.1" />
+						<path d="M7 .9v1.9M7 11.2v1.9M.9 7h1.9M11.2 7h1.9M2.75 2.75l1.35 1.35M9.9 9.9l1.35 1.35M11.25 2.75L9.9 4.1M4.1 9.9l-1.35 1.35" fill="none" stroke="currentColor" stroke-width="1.1" />
+					</svg>
+					<svg class="theme-ico ico-dark" viewBox="0 0 14 14" aria-hidden="true">
+						<path d="M11.6 8.3A5.1 5.1 0 1 1 5.7 2.4a4.2 4.2 0 0 0 5.9 5.9Z" fill="currentColor" />
+					</svg>
+				</button>
 				<a class="ctrl" href={langHref} lang={locale === 'zh' ? 'en' : 'zh'} title={t.lang} aria-label={t.lang}>{locale === 'zh' ? 'EN' : '中'}</a>
 			</div>
 		</header>
@@ -162,16 +182,20 @@ const t = {
 			.ctrl:hover { color: var(--ink); }
 			.ctrl.is-here { color: var(--ink); font-weight: 600; }
 			.header-right .ctrl:hover { background: var(--soft); }
-			/* 右侧主题/语言按钮：与首页同规格（38px 宽、14px 字号），主题符号再放大一号 */
-			.header-right .ctrl { min-width: 38px; padding: 0 12px; font-size: 14px; }
-			.header-right [data-theme-btn] { font-size: 15px; }
+			/* 右侧主题/语言按钮：与首页同规格（38px 宽），主题图标同款 SVG（半圆/太阳/月亮） */
+			.header-right .ctrl { min-width: 38px; padding: 0 12px; }
+			.header-right [data-theme-btn] svg { width: 15px; height: 15px; }
+			[data-theme-btn] .theme-ico { display: none; }
+			:root[data-theme-mode="system"] [data-theme-btn] .ico-system,
+			:root[data-theme-mode="light"] [data-theme-btn] .ico-light,
+			:root[data-theme-mode="dark"] [data-theme-btn] .ico-dark { display: block; }
 			@media (max-width: 760px) {
 				.header-nav { gap: 2px; }
 				.brand { display: none; }
 				.ctrl { padding: 0 7px; min-width: 30px; }
-				/* 右侧主题/语言按钮：40×40 触控标准 */
-				.header-right .ctrl { height: 40px; min-width: 40px; padding: 0 10px; }
-				.header-right [data-theme-btn] { font-size: 16px; }
+				/* 右侧主题/语言按钮：44×44 触控标准，主题图标随按钮放大 */
+				.header-right .ctrl { height: 44px; min-width: 44px; padding: 0 12px; }
+				.header-right [data-theme-btn] svg { width: 18px; height: 18px; }
 			}
 
 			/* 页首章节标签 + 大标题（册页题签） */
@@ -272,9 +296,10 @@ const t = {
 				btn.addEventListener('click', (event) => {
 					root.style.setProperty('--ink-x', `${Math.round(event.clientX)}px`);
 					root.style.setProperty('--ink-y', `${Math.round(event.clientY)}px`);
-					const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-					applyTheme(next, true);
-					try { localStorage.setItem('foliofield-theme', next); } catch {}
+				const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+				applyTheme(next, true);
+				root.dataset.themeMode = next;
+				try { localStorage.setItem('foliofield-theme', next); } catch {}
 				});
 			});
 

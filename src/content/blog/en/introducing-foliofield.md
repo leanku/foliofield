@@ -17,7 +17,7 @@ It asks one question: does a personal site have to be a dashboard of cards, or c
 ## What it ships with
 
 - **Bilingual by structure**: `src/content/blog` and `src/content/projects` are organized under `zh/` and `en/`; `translationKey` pairs the two versions of the same piece, and pages point at each other automatically (hreflang is built in).
-- **Three-mode theme**: system / light / dark, with the icon showing the current mode (◐ ☀ ☾), a radial ink-wash transition, and a first-frame script that prevents flashing.
+- **Three-mode theme**: system / light / dark, with the icon showing the current mode (half-circle / sun / moon), a radial ink-wash transition, and a first-frame script that prevents flashing.
 - **A complete machine-reading layer**: `rss.xml`, `sitemap-index.xml`, `robots.txt`, and `llms.txt` are all generated at build time, with the domain sourced from a single place in `astro.config.mjs`.
 - **SEO out of the box**: canonical, Open Graph, Twitter Card, and `WebSite` / `Person` / `BlogPosting` structured data are emitted by one shared `SEOHead` component, default share image included.
 - **Restrained motion**: the homepage wordmark assembly and particle ink field (WebGL with a Canvas 2D fallback), and the stardust 404, all respect `prefers-reduced-motion`.
