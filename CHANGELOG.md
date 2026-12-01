@@ -4,7 +4,7 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-## [未发布]
+## [0.0.5] - 2026-12-01
 
 ### 修复
 
@@ -15,6 +15,7 @@
 
 ### 新增
 
+- 首页作品卡脚注补文案：仅详情页显示「观 / View」（原为空只留箭头），无链接且无详情页兜底作品名录显示「名录 / Index」；仅 GitHub 仓库且无官网的作品优先跳详情页（详情页内含仓库链接）
 - 作品 frontmatter `detail` 开关（默认 true）：false 时不生成详情页，卡片链接回退 website || github，前后篇导航与 sitemap/JSON-LD 自动跳过
 - 作品详情页封面：frontmatter `image` 有值时渲染真图（细框裁切），缺省保持字形水印；该字段与 og:image 一处两用
 
@@ -84,6 +85,7 @@
 
 - 移除联系页占位联系方式
 
+[0.0.5]: https://github.com/leanku/foliofield/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/leanku/foliofield/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/leanku/foliofield/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/leanku/foliofield/compare/v0.0.1...v0.0.2

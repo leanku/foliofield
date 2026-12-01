@@ -19,12 +19,23 @@ const building = projects.find((p) => p.data.status === 'building');
 
 const featured = projects.slice(0, 3).map((p) => {
 	const slug = entrySlug(p.id);
-	// detail:false 的项目没有详情页：链接回退 website || github，都没有则落回作品列表
-	const href = p.data.website || p.data.github || (p.data.detail ? `${projectsPath}${slug}/` : projectsPath);
-	// 链接文案分三类：GitHub 仓库显示「GitHub」、官网显示域名、仅详情页不显示文字（只留箭头）
-	const link = p.data.website
-		? (/github\.com/i.test(p.data.website) ? 'GitHub' : p.data.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))
-		: (!p.data.detail && p.data.github ? 'GitHub' : '');
+	// 链接与文案按目的地分四类：官网显示域名 / GitHub 仓库「GitHub」/ 详情页「观/View」/
+	// 无链接且无详情页（detail:false）兜底作品名录「名录/Index」
+	let href: string;
+	let link: string;
+	if (p.data.website) {
+		href = p.data.website;
+		link = /github\.com/i.test(p.data.website) ? 'GitHub' : p.data.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
+	} else if (p.data.detail) {
+		href = `${projectsPath}${slug}/`;
+		link = t('观', 'View');
+	} else if (p.data.github) {
+		href = p.data.github;
+		link = 'GitHub';
+	} else {
+		href = projectsPath;
+		link = t('名录', 'Index');
+	}
 	return {
 		name: p.data.title,
 		role: { zh: '独立开发', en: 'Solo' },
