@@ -4,13 +4,13 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-## [未发布]
+## [0.0.3]
 
 ### 变更
 
 - 子页主题按钮改 SVG 图标（半圆/太阳/月亮随状态显隐），与首页统一；头部按钮提到 44×44
 - 作品区链接仅 GitHub 仓库显示文字，其余只留箭头图标
-- 方印印文由「知」改为「山」
+- 方印印文山字印
 
 ### 修复
 

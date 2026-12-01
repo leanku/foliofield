@@ -17,8 +17,10 @@ const statusLabel = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) 
 const featured = projects.slice(0, 3).map((p) => {
 	const slug = entrySlug(p.id);
 	const href = p.data.website || `${projectsPath}${slug}/`;
-	// 链接文案只标注 GitHub 仓库；其余（官网 / 详情页）不显示文字，仅保留右侧箭头图标
-	const link = p.data.website && /github\.com/i.test(p.data.website) ? 'GitHub' : '';
+	// 链接文案分三类：GitHub 仓库显示「GitHub」、官网显示域名、仅详情页不显示文字（只留箭头）
+	const link = p.data.website
+		? (/github\.com/i.test(p.data.website) ? 'GitHub' : p.data.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))
+		: '';
 	return {
 		name: p.data.title,
 		role: { zh: '独立开发', en: 'Solo' },
@@ -664,7 +666,7 @@ const inkData = { locale, altHome, projects: featured };
           <h3 class="story-title" id="story-title">闻言录</h3>
           <p class="story-sub" id="story-desc">字句成录，回响为闻。</p>
           <a class="story-foot" id="story-link" href={featured[0]?.href ?? projectsPath}>
-            <span id="story-link-text"></span>
+            <span id="story-link-text">{featured[0]?.link ?? ''}</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
