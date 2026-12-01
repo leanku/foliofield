@@ -101,9 +101,9 @@ const inkData = { locale, altHome, projects: featured };
   .skip:focus { top: 16px; }
 
   /* ---------------------------- field ---------------------------- */
-  /* field 锚定大视口高（100lvh）：地址栏收起时正好满屏、弹出时底部被裁——高度是恒定常量，
-     配合 resize 守卫（触屏纯高度变化一律忽略），粒子层对地址栏收展完全零响应，杜绝滚动抖动 */
-  .field { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: 0; pointer-events: none; }
+  /* field 锚定当前视口（inset:0，不用任何 vh 单位）：画布盒永远等于可见视口，
+     RO 触发时 buffer 与 CSS 盒同帧更新——参考 overtrue.me 的成熟实现，地址栏收展平滑无抖动 */
+  .field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
   #field-canvas {
     width: 100%; height: 100%; display: block; pointer-events: auto;
     touch-action: pan-y; cursor: grab;
@@ -527,8 +527,8 @@ const inkData = { locale, altHome, projects: featured };
       flex-direction: row; align-items: center; justify-content: center; gap: 26px;
       padding: 12px 0 16px; text-align: center;
       border-top: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
-      background: color-mix(in srgb, var(--paper) 72%, transparent);
-      backdrop-filter: blur(12px);
+      /* 高不透明实底替代 backdrop-filter：iOS 工具栏动画期间模糊合成是抖动放大器（参考站首页无模糊层） */
+      background: color-mix(in srgb, var(--paper) 94%, transparent);
     }
     .rail a {
       height: auto; min-width: 44px; min-height: 44px; padding: 0 14px;
@@ -766,8 +766,6 @@ const railInd = document.getElementById('rail-ind');
 const toastEl = document.getElementById('toast');
 const chapters = [...document.querySelectorAll('[data-chapter]')];
 const sceneLinks = [...document.querySelectorAll('[data-scene]')];
-// 触屏设备：地址栏收展引发的高度小幅变化不触发画布重建（防滚动跳动）
-const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const small = matchMedia('(max-width: 760px)');
 
@@ -1446,14 +1444,10 @@ function startField(THREE) {
   }
   function stop() { cancelAnimationFrame(frame); frame = 0; }
   function resize() {
+    // 与 overtrue.me 同构：inset:0 容器 + 无守卫自由 resize，buffer 恒等于 CSS 盒（同帧完成，无拉伸窗口）
     const w = fieldHost.clientWidth;
-    // h 取 .field 的计算高（100lvh 的恒定像素值）：地址栏收展时 layout 高会变、计算高不变，
-    // buffer 从首帧起就是 lvh，与 CSS 尺寸一致不拉伸；触屏端此后恒等 → 守卫永远短路，零重建
-    const h = Math.round(parseFloat(getComputedStyle(fieldHost).height)) || fieldHost.clientHeight;
+    const h = fieldHost.clientHeight;
     if (!w || !h) return;
-    // 触屏端宽度不变、仅高度变化 = 地址栏收展（旋转/分屏会改宽度不受影响），一律忽略以防滚动抖动
-    if (resize._w && coarsePointer && w === resize._w && h === resize._h) return;
-    resize._w = w; resize._h = h;
     const ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2);
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
@@ -1497,12 +1491,13 @@ function startFallback() {
     }
   }
   let frame = 0;
-  // 回退画布同理：h 取 100lvh 计算高（恒定），触屏端宽度不变时位图不再重分配，防滚动抖动
+  // 回退画布：尺寸变化才重分配位图（paint 每帧执行，避免每帧清位图）；
+  // 地址栏收展时随 RO 正常 resize——与 WebGL 路径同构，不做触屏特殊化
   let fbW = 0, fbH = 0;
   function paint() {
     const w0 = fieldHost.clientWidth;
-    const h0 = Math.round(parseFloat(getComputedStyle(fieldHost).height)) || fieldHost.clientHeight;
-    if (w0 && h0 && !(fbW && coarsePointer && w0 === fbW && h0 === fbH)) {
+    const h0 = fieldHost.clientHeight;
+    if (w0 && h0 && (w0 !== fbW || h0 !== fbH)) {
       fbW = w0; fbH = h0;
       canvas.width = Math.floor(w0 * Math.min(devicePixelRatio, 2));
       canvas.height = Math.floor(h0 * Math.min(devicePixelRatio, 2));
