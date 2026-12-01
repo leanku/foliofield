@@ -10,11 +10,13 @@
 
 - 子页主题按钮改 SVG 图标（半圆/太阳/月亮随状态显隐），与首页统一；头部按钮提到 44×44
 - 作品区链接：GitHub 仓库显示「GitHub」，官网显示域名，详情页只留箭头
-- 方印印文由「知」改为「山」
+- 方印印文改为山字印
 
 ### 修复
 
 - 首页滚动停在章节边界时场景横跳（切换加滞回）
+- 移动端地址栏收展引发的滚动抖动（粒子画布锚定 100lvh，触屏端纯高度变化零响应）
+- 触屏端点击主题/语言按钮后悬停背景残留（hover 限定真悬停设备）
 
 ## [0.0.2] - 2026-12-01
 
@@ -52,7 +54,6 @@
 
 - 移除联系页占位联系方式
 
-[未发布]: https://github.com/leanku/foliofield/compare/v0.0.3...HEAD
 [0.0.3]: https://github.com/leanku/foliofield/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/leanku/foliofield/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/leanku/foliofield/releases/tag/v0.0.1

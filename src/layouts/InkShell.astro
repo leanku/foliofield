@@ -181,7 +181,11 @@ const t = {
 			}
 			.ctrl:hover { color: var(--ink); }
 			.ctrl.is-here { color: var(--ink); font-weight: 600; }
-			.header-right .ctrl:hover { background: var(--soft); }
+			/* 触屏端 :hover 点击后会粘滞，悬停背景限定真悬停设备，触屏用瞬态 :active */
+			@media (hover: hover) {
+				.header-right .ctrl:hover { background: var(--soft); }
+			}
+			.header-right .ctrl:active { background: var(--soft); }
 			/* 右侧主题/语言按钮：与首页同规格（38px 宽），主题图标同款 SVG（半圆/太阳/月亮） */
 			.header-right .ctrl { min-width: 38px; padding: 0 12px; }
 			.header-right [data-theme-btn] svg { width: 15px; height: 15px; }

@@ -98,8 +98,9 @@ const inkData = { locale, altHome, projects: featured };
   .skip:focus { top: 16px; }
 
   /* ---------------------------- field ---------------------------- */
-  /* field 锚定小视口高（100svh）：移动端地址栏收展时高度恒定，画布不随滚动重建（避免跳动） */
-  .field { position: fixed; top: 0; left: 0; width: 100%; height: 100svh; z-index: 0; pointer-events: none; }
+  /* field 锚定大视口高（100lvh）：地址栏收起时正好满屏、弹出时底部被裁——高度是恒定常量，
+     配合 resize 守卫（触屏纯高度变化一律忽略），粒子层对地址栏收展完全零响应，杜绝滚动抖动 */
+  .field { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: 0; pointer-events: none; }
   #field-canvas {
     width: 100%; height: 100%; display: block; pointer-events: auto;
     touch-action: pan-y; cursor: grab;
@@ -131,8 +132,11 @@ const inkData = { locale, altHome, projects: featured };
     transition: color .2s;
   }
   .ctrl:hover { color: var(--ink); }
-  /* 主题 / 语言按钮：鼠标移入带背景 */
-  #theme-btn:hover, #lang-btn:hover { background: var(--soft); }
+  /* 主题 / 语言按钮：鼠标移入带背景。触屏端 :hover 点击后会粘滞，限定真悬停设备，触屏用瞬态 :active */
+  @media (hover: hover) {
+    #theme-btn:hover, #lang-btn:hover { background: var(--soft); }
+  }
+  #theme-btn:active, #lang-btn:active { background: var(--soft); }
   .ctrl svg { width: 14px; height: 14px; }
   .ctrl .label { line-height: 1; }
   /* 图标即状态：◐ 跟随系统 / ☀ 浅色 / ☾ 深色，按 data-theme-mode 显隐 */
@@ -445,9 +449,13 @@ const inkData = { locale, altHome, projects: featured };
   }
   :root[data-scene="about"] .ctrl { color: var(--night-muted); }
   :root[data-scene="about"] .ctrl:hover { color: var(--night-ink); }
-  /* 夜色场景下 hover 背景不能用 --soft（亮色主题下是浅灰，会与 --night-ink 同色） */
-  :root[data-scene="about"] #theme-btn:hover,
-  :root[data-scene="about"] #lang-btn:hover { background: rgba(255,255,255,.09); }
+  /* 夜色场景下 hover 背景不能用 --soft（亮色主题下是浅灰，会与 --night-ink 同色）；同理限定真悬停设备 */
+  @media (hover: hover) {
+    :root[data-scene="about"] #theme-btn:hover,
+    :root[data-scene="about"] #lang-btn:hover { background: rgba(255,255,255,.09); }
+  }
+  :root[data-scene="about"] #theme-btn:active,
+  :root[data-scene="about"] #lang-btn:active { background: rgba(255,255,255,.09); }
   :root[data-scene="about"] .rail a { color: #6f6f6f; }
   :root[data-scene="about"] .rail a[aria-current="location"],
   :root[data-scene="about"] .rail a:hover { color: var(--night-ink); }
@@ -1440,10 +1448,13 @@ function startField(THREE) {
   }
   function stop() { cancelAnimationFrame(frame); frame = 0; }
   function resize() {
-    const w = fieldHost.clientWidth, h = fieldHost.clientHeight;
+    const w = fieldHost.clientWidth;
+    // h 取 .field 的计算高（100lvh 的恒定像素值）：地址栏收展时 layout 高会变、计算高不变，
+    // buffer 从首帧起就是 lvh，与 CSS 尺寸一致不拉伸；触屏端此后恒等 → 守卫永远短路，零重建
+    const h = Math.round(parseFloat(getComputedStyle(fieldHost).height)) || fieldHost.clientHeight;
     if (!w || !h) return;
-    // 兜底：纯高度的小幅变化多为移动端地址栏收展，忽略以防滚动中山形跳变
-    if (resize._w && w === resize._w && coarsePointer && Math.abs(h - resize._h) < 100) return;
+    // 触屏端宽度不变、仅高度变化 = 地址栏收展（旋转/分屏会改宽度不受影响），一律忽略以防滚动抖动
+    if (resize._w && coarsePointer && w === resize._w && h === resize._h) return;
     resize._w = w; resize._h = h;
     const ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2);
     renderer.setPixelRatio(ratio);
@@ -1488,11 +1499,12 @@ function startFallback() {
     }
   }
   let frame = 0;
-  // 回退画布同理：纯高度小幅变化（地址栏收展）不重建位图，防滚动跳动
+  // 回退画布同理：h 取 100lvh 计算高（恒定），触屏端宽度不变时位图不再重分配，防滚动抖动
   let fbW = 0, fbH = 0;
   function paint() {
-    const w0 = fieldHost.clientWidth, h0 = fieldHost.clientHeight;
-    if (w0 && h0 && !(fbW && w0 === fbW && coarsePointer && Math.abs(h0 - fbH) < 100)) {
+    const w0 = fieldHost.clientWidth;
+    const h0 = Math.round(parseFloat(getComputedStyle(fieldHost).height)) || fieldHost.clientHeight;
+    if (w0 && h0 && !(fbW && coarsePointer && w0 === fbW && h0 === fbH)) {
       fbW = w0; fbH = h0;
       canvas.width = Math.floor(w0 * Math.min(devicePixelRatio, 2));
       canvas.height = Math.floor(h0 * Math.min(devicePixelRatio, 2));
