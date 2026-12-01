@@ -15,6 +15,8 @@ const blog = defineCollection({
 		locale,
 		translationKey: z.string(),
 		draft: z.boolean().default(false),
+		/** 自定义分享图（可选）：透传 og:image / twitter:image，缺省用 site.ogImage */
+		image: z.string().optional(),
 	}),
 });
 
@@ -33,6 +35,8 @@ const projects = defineCollection({
 		year: z.number().optional(),
 		/** 创建者（可选）：覆盖 site.creator 的站点默认值 */
 		creator: z.string().optional(),
+		/** 自定义分享图（可选）：透传 og:image / twitter:image，缺省用 site.ogImage */
+		image: z.string().optional(),
 		github: z.string().url().optional(),
 		website: z.string().url().optional(),
 	}),

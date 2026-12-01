@@ -2,6 +2,7 @@
 title: "Using foliofield"
 description: "From clone to deploy: how to start your own site with foliofield, and the few files you touch when writing posts, adding projects, and tweaking config."
 date: 2026-11-30
+updated: 2026-12-01
 tags: ["foliofield", "Astro"]
 locale: en
 translationKey: using-foliofield
@@ -40,6 +41,8 @@ Create a Markdown file under `src/content/blog/en/` with this frontmatter:
 title: "Post title"
 description: "One-line summary, used in lists, RSS, and SEO description"
 date: 2026-11-30
+updated: 2026-11-30   # optional: revision date, emitted as dateModified
+image: "/images/cover.png"   # optional: custom share image, falls back to the site default
 tags: ["tag"]
 locale: en
 translationKey: my-post
@@ -47,35 +50,61 @@ draft: false
 ---
 ```
 
-Two things to know:
+Three things to know:
 
 1. **Pairing is done via `translationKey`**. Put the Chinese version under `src/content/blog/zh/` with `locale: zh` and the same `translationKey`, and the two pages will point at each other (hreflang and og:locale follow automatically). Single-language posts are fine — just skip the other side.
 2. **`draft: true` hides a post everywhere**: lists, RSS, sitemap, and llms.txt all exclude it.
+3. **Want your own share card?** Set `image` in the frontmatter (relative path or full URL) and og:image / twitter:image follow along; otherwise the site default from `site.ogImage` is used.
 
 The body is plain Markdown: code blocks get Shiki dual-theme highlighting, tables degrade to horizontal scroll on mobile, and no layout work is needed.
 
 ## Adding a project
 
-Projects live in `src/content/projects/{zh,en}/` with three extra fields:
+Projects live in `src/content/projects/{zh,en}/`. Beyond `title` / `description` / `tags`, the frontmatter supports:
 
 ```yaml
 featured: true   # whether it appears in the homepage "Work" section
-order: 1         # display order
+order: 1         # display order, used by the list page and prev/next navigation
 status: live     # live | building | planned | archived
+website: "https://example.com"          # optional: official site
+github: "https://github.com/you/repo"   # optional: source code
+year: 2024        # optional: launch year
+creator: "Collab"  # optional: overrides the site default in site.creator
+image: "/images/cover.png"   # optional: custom share image, falls back to the site default
 ```
 
-`status` renders as a state label on the page — `building` and `planned` projects are just as welcome as finished ones.
+Every project gets a detail page (`/projects/<slug>/`): a scroll-label heading, a one-line fact row for status / stack / site, the body beside a "Colophon" sidebar, and prev/next navigation at the bottom linking all projects.
+
+`status` renders as a four-level state dot: live gets a cinnabar dot with a glow, building breathes as an outlined circle, planned and archived fade into greys — the Chinese site shows Chinese labels, the English site shows Live / Building and so on.
 
 ## Configuration
 
 Almost everything lives in `src/config/site.ts`:
 
-- `name` / `brand`: shown in page titles, JSON-LD, and llms.txt
+- `name` / `brand`: shown in page titles, JSON-LD, and llms.txt; the footer brand and year come from the shared `SiteFooter.astro` component, which reads the same place
 - `url`: your domain; RSS / sitemap / robots / llms.txt links all derive from it
-- `avatar`, `socials`: rendered in the homepage contact block
+- `avatar`, `socials`: rendered in the homepage contact block; socials also feed the JSON-LD `sameAs`
 - `bio.zh` / `bio.en`: the self-introduction on the contact page, inline links supported
+- `intro.zh` / `intro.en`: the About one-liner, shared by the homepage about block, the contact aside, and the SEO description — change it once and the whole site follows
+- `facts`: the three-fact row on the homepage and contact page (Based / Now building / Open to); "Now building" automatically picks the project with `status: building`, falling back to `fallback` when none matches
+- `creator.zh` / `creator.en`: the site default for the "Creator" row on project detail pages; each project can override it via frontmatter
+- `ogImage`: the site-wide default share image (1200×630) — replace `public/images/og-default.png` to change it
+- `email` / `location` / `role`: contact and profile info, also consumed by the JSON-LD Person node
+
+The "· site name" suffix on subpage titles is appended by `InkShell.astro`; pages pass the bare title only — rebranding still means editing `site.ts` alone.
 
 One level deeper: `astro.config.mjs` (domain and Shiki settings) and `src/layouts/InkShell.astro` (the design tokens of the ink system — `--paper`, `--ink`, `--cinnabar`; change a few lines and the site takes on another temperament).
+
+## SEO & structured data
+
+SEO works out of the box, no plugins required — one shared `SEOHead` component emits it all:
+
+- **The basics**: canonical, the hreflang trio (zh-CN / en / x-default), Open Graph, and Twitter Card on every page.
+- **JSON-LD structured data**: a single site-wide `@graph` with nodes linked by `@id` — the homepage is a `ProfilePage` (entity pointing at `Person`), list pages are `CollectionPage + ItemList`, articles are `BlogPosting`, and post/project detail pages carry a `BreadcrumbList`. The `Person` node picks up your role, location, email, and socials from `site.ts`.
+- **Bilingual sitemap**: each URL carries zh-CN / en-US `xhtml:link` alternates, making it easier for search engines to pair the language versions.
+- **Share images**: one site-wide default; posts and projects can set their own via the frontmatter `image` field (see above).
+
+Before going live, paste the homepage and any post URL into the [Rich Results Test](https://search.google.com/test/rich-results) to validate the structured data.
 
 ## Deploy
 

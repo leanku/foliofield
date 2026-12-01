@@ -19,7 +19,7 @@ const website = entry.data.website;
 const github = entry.data.github;
 const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
 ---
-<InkShell title={`${entry.data.title} · Leanku`} description={entry.data.description} locale="en" active="projects" langHref={`/projects/${slug}/`} tags={entry.data.tags}>
+<InkShell title={entry.data.title} description={entry.data.description} locale="en" active="projects" langHref={`/projects/${slug}/`} tags={entry.data.tags} image={entry.data.image} breadcrumb={[{ name: 'Home', url: '/en/' }, { name: 'Projects', url: '/en/projects/' }, { name: entry.data.title, url: `/en/projects/${slug}/` }]}>
 	<main>
 		<section class="proj-head">
 			<p class="page-label mono"><a href="/en/projects/">02 / Projects</a></p>

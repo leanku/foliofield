@@ -4,7 +4,7 @@ import { getProjects, entrySlug } from '../../../lib/content';
 const projects = await getProjects('en');
 const statusLabel: Record<string, string> = { live: 'Live', building: 'Building', planned: 'Planned' };
 ---
-<InkShell title="Projects — Leanku" description="Open-source work: WenYanLu, TypeLex, LeanStudio and more — each one built to be used." locale="en" active="projects" langHref="/projects/">
+<InkShell title="Projects" description="Open-source work: WenYanLu, TypeLex, LeanStudio and more — each one built to be used." locale="en" active="projects" langHref="/projects/" kind="list" items={projects.map((p) => ({ name: p.data.title, url: `/en/projects/${entrySlug(p.id)}/` }))}>
 	<main class="page">
 		<p class="page-label mono">02 / Projects</p>
 		<h1 class="page-title">Projects<em>.</em></h1>

@@ -6,22 +6,22 @@ const building = (await getProjects('zh')).find((p) => p.data.status === 'buildi
 const github = site.socials.find((s) => s.label === 'GitHub');
 const year = new Date().getFullYear();
 ---
-<InkShell title="联系 · Leanku" description="后端，也略懂前端。现在在尝试 AI agents 与 MCP。" locale="zh" active="about" langHref="/en/about/">
+<InkShell title="联系" description={site.intro.zh} locale="zh" active="about" langHref="/en/about/">
 	<main class="page">
 		<p class="page-label mono">04 / About</p>
-		<h1 class="page-title">Leanku<em>foliofield</em></h1>
-		<p class="page-aside">后端，也略懂前端以及DevOps。现在在尝试 AI agents ...</p>
+		<h1 class="page-title">{site.name}<em>{site.brand}</em></h1>
+		<p class="page-aside">{site.intro.zh}</p>
 
 		<div class="stage">
 			<div class="lead">
 				<div class="who">
-					<span class="avatar avatar-lg" role="img" aria-label="Leanku 头像">
+					<span class="avatar avatar-lg" role="img" aria-label={`${site.name} 头像`}>
 						<img src={site.avatar} alt="" loading="lazy" />
 					</span>
 					<dl class="facts">
-						<div><dt>所在地</dt><dd>{site.location}</dd></div>
-						<div><dt>现在在做</dt><dd>{building?.data.title ?? '—'}</dd></div>
-						<div><dt>开放</dt><dd>协作</dd></div>
+						<div><dt>{site.facts.location.label.zh}</dt><dd>{site.location}</dd></div>
+						<div><dt>{site.facts.now.label.zh}</dt><dd>{building?.data.title ?? site.facts.now.fallback}</dd></div>
+						<div><dt>{site.facts.open.label.zh}</dt><dd>{site.facts.open.value.zh}</dd></div>
 					</dl>
 				</div>
 

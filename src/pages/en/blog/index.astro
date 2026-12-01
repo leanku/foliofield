@@ -5,7 +5,7 @@ const posts = await getPosts('en');
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 const monthDay = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 ---
-<InkShell title="Writing — Leanku" description="Writing: worked-out and not-yet-worked-out thoughts, all laid on paper." locale="en" active="blog" langHref="/blog/">
+<InkShell title="Writing" description="Writing: worked-out and not-yet-worked-out thoughts, all laid on paper." locale="en" active="blog" langHref="/blog/" kind="list" items={posts.map((p) => ({ name: p.data.title, url: `/en/blog/${entrySlug(p.id)}/` }))}>
 	<main class="page">
 		<p class="page-label mono">03 / Writing</p>
 		<h1 class="page-title">notes<em>.</em></h1>

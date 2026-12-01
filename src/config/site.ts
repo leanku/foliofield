@@ -10,7 +10,7 @@ export const site = {
 	description: 'Building useful software, writing about the work, and staying curious.',
 	location: "Xi'an",
 	email: 'support@leanku.com',
-	url: 'https://leanku.com',
+	url: 'https://www.leanku.com',
 	avatar: '/images/gravatar.jpg',
 	// 全站默认分享图（scripts/og.svg → scripts/gen-og.mjs 生成）
 	ogImage: '/images/og-default.png',
@@ -27,6 +27,17 @@ export const site = {
 	hero: {
 		title: 'Make work\nthat travels.',
 		intro: 'I build backend systems and open-source tools, while exploring how AI can make software more useful.',
+	},
+	// About 简介句（首页 about-bio、联系页 aside 与 meta description 共用，改一处全站同步）
+	intro: {
+		zh: '后端，也略懂前端以及DevOps。现在在尝试 AI agents ...',
+		en: 'Backend systems and also know a bit of frontend and DevOps. Now exploring AI agents ...',
+	},
+	// About 事实三联（首页与联系页共用标签）；「在做」动态取 status=building 项目，取不到回退 fallback
+	facts: {
+		location: { label: { zh: '坐标', en: 'Based' } },
+		now: { label: { zh: '在做', en: 'Now building' }, fallback: 'TypeLex' },
+		open: { label: { zh: '开放', en: 'Open to' }, value: { zh: '协作', en: 'Remote work' } },
 	},
 } as const;
 

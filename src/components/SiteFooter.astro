@@ -1,0 +1,35 @@
+---
+/* 全站共享页脚：品牌读 site.name，年份构建时渲染 + 客户端刷新为访客当前年。
+   variant 区分两种版式：shell = 子页（gutter 边距 + 分隔线），home = 首页末章（窄间距 + 夜色分隔线） */
+import { site } from '../config/site';
+const { variant = 'shell' } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class:list={['site-footer', variant]}>
+	<span>© <span class="js-year">{year}</span> {site.name}</span>
+	<slot />
+</footer>
+
+<script>
+	// 年份实时化：构建时年份是无 JS 的兜底，客户端统一刷新为访客当前年
+	document.querySelectorAll('.js-year').forEach((el) => {
+		el.textContent = String(new Date().getFullYear());
+	});
+</script>
+
+<style>
+	.site-footer {
+		display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+		font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
+	}
+	.site-footer a:hover { color: var(--ink); }
+	.shell {
+		margin: 0 var(--gutter); padding: 18px 0 26px;
+		border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+		color: var(--muted);
+	}
+	.home {
+		margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--night-line);
+		color: #6f6f6f;
+	}
+</style>

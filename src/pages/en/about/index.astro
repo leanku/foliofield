@@ -6,22 +6,22 @@ const building = (await getProjects('en')).find((p) => p.data.status === 'buildi
 const github = site.socials.find((s) => s.label === 'GitHub');
 const year = new Date().getFullYear();
 ---
-<InkShell title="About — Leanku" description="Independent developer building dependable software. Now exploring AI agents ..." locale="en" active="about" langHref="/about/">
+<InkShell title="About" description={site.intro.en} locale="en" active="about" langHref="/about/">
 	<main class="page">
 		<p class="page-label mono">04 / About</p>
-		<h1 class="page-title">Leanku<em>foliofield</em></h1>
-		<p class="page-aside">Backend systems and open-source tools. Now exploring AI agents ...</p>
+		<h1 class="page-title">{site.name}<em>{site.brand}</em></h1>
+		<p class="page-aside">{site.intro.en}</p>
 
 		<div class="stage">
 			<div class="lead">
 				<div class="who">
-					<span class="avatar avatar-lg" role="img" aria-label="Leanku avatar">
+					<span class="avatar avatar-lg" role="img" aria-label={`${site.name} avatar`}>
 						<img src={site.avatar} alt="" loading="lazy" />
 					</span>
 					<dl class="facts">
-						<div><dt>Based in</dt><dd>{site.location}</dd></div>
-						<div><dt>Now building</dt><dd>{building?.data.title ?? '—'}</dd></div>
-						<div><dt>Open to</dt><dd>Remote collab</dd></div>
+						<div><dt>{site.facts.location.label.en}</dt><dd>{site.location}</dd></div>
+						<div><dt>{site.facts.now.label.en}</dt><dd>{building?.data.title ?? site.facts.now.fallback}</dd></div>
+						<div><dt>{site.facts.open.label.en}</dt><dd>{site.facts.open.value.en}</dd></div>
 					</dl>
 				</div>
 

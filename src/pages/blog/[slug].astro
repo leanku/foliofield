@@ -14,7 +14,7 @@ const bodyText = (entry.body ?? '').replace(/\s/g, '');
 const minutes = Math.max(1, Math.round(bodyText.length / 400));
 const dateISO = entry.data.date.toISOString().slice(0, 10);
 ---
-<InkShell title={`${entry.data.title} · Leanku`} description={entry.data.description} locale="zh" active="blog" langHref={`/en/blog/${entrySlug(entry.id)}/`} type="article" publishedTime={entry.data.date} modifiedTime={entry.data.updated} tags={entry.data.tags}>
+<InkShell title={entry.data.title} description={entry.data.description} locale="zh" active="blog" langHref={`/en/blog/${entrySlug(entry.id)}/`} type="article" publishedTime={entry.data.date} modifiedTime={entry.data.updated} tags={entry.data.tags} image={entry.data.image} breadcrumb={[{ name: '卷首', url: '/' }, { name: '文字', url: '/blog/' }, { name: entry.data.title, url: `/blog/${entrySlug(entry.id)}/` }]}>
 	<main class="reading">
 		<article class="article">
 			<p class="page-label mono"><a href="/blog/">03 / Writing</a></p>
@@ -26,11 +26,18 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 				<time datetime={dateISO}>{dateISO}</time>
 				<span class="dot" aria-hidden="true">·</span>
 				<span>约 {minutes} 分钟</span>
-				<span class="dot" aria-hidden="true">·</span>
-				<span>{entry.data.tags.join(' / ')}</span>
 			</div>
+			<p class="deck">{entry.data.description}</p>
+			{entry.data.image && (
+				<figure class="cover-figure">
+					<img src={entry.data.image} alt="" loading="lazy" />
+				</figure>
+			)}
 			<div class="prose">
 				<Content />
+			</div>
+			<div class="endtags">
+				{entry.data.tags.map((t) => <span class="tag-pill">{t}</span>)}
 			</div>
 			<nav class="neighbors">
 				{prev ? (
@@ -59,14 +66,30 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	.reading { display: grid; grid-template-columns: minmax(0, min(760px, calc(100% - 236px - clamp(40px, 6vw, 96px)))) minmax(0, min(236px, 100%)); justify-content: center; gap: clamp(40px, 6vw, 96px); padding: 150px var(--gutter) 80px; }
 	.article { max-width: 760px; }
 	/* 作者行：头像 + 作者 + 日期，位于标题下方 */
-	.byline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
-	.byline .by { color: var(--soft-ink); font-weight: 500; letter-spacing: .06em; }
+	/* 作者行：紧凑单行，小写不拉伸；头像缩至 24px 贴合行高 */
+	.byline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--muted); }
+	.byline .by { color: var(--soft-ink); font-weight: 500; }
 	.byline .dot { color: var(--line); }
+	.byline .avatar-sm { width: 24px; height: 24px; font-size: 10px; }
+	/* 文章介绍（deck）：frontmatter description，取代原首段导语样式 */
+	.deck { margin-top: 18px; font-size: 17px; line-height: 1.8; color: var(--soft-ink); max-width: 36em; }
+	/* 卷尾标签：正文之后的收尾印，全页唯一的朱砂点睛 */
+	.endtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+	.tag-pill {
+		font-family: var(--mono); font-size: 11px; letter-spacing: .02em; line-height: 1;
+		color: var(--cinnabar); border: 1px solid color-mix(in srgb, var(--cinnabar) 40%, transparent);
+		border-radius: 2px; padding: 5px 11px 4px;
+	}
 	.title { font-size: clamp(30px, 4.4vw, 50px); font-weight: 600; letter-spacing: -.05em; line-height: 1.1; margin-top: 14px; }
+	/* 引首图：frontmatter 写了 image 才展示的扁幅画引；无图整块不渲染，布局零跳动 */
+	.cover-figure { margin: 28px 0 0; }
+	.cover-figure img {
+		width: 100%; height: clamp(180px, 24vw, 300px); object-fit: cover; display: block;
+		border: 1px solid var(--line); border-radius: 2px; background: var(--soft);
+	}
 	/* 正文：宋体宣纸 */
 	.prose { margin-top: 34px; font-family: var(--song); font-size: 17px; line-height: 1.95; color: var(--ink); }
 	.prose :global(p) { margin: 0 0 22px; }
-	.prose :global(p:first-of-type) { font-size: 19px; color: var(--soft-ink); }
 	.prose :global(h2) { font-family: var(--font); font-size: 21px; font-weight: 600; letter-spacing: -.03em; margin: 48px 0 14px; scroll-margin-top: 96px; }
 	.prose :global(h3) { font-family: var(--font); font-size: 16.5px; font-weight: 600; letter-spacing: -.02em; margin: 38px 0 12px; scroll-margin-top: 96px; }
 	.prose :global(a) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 38%, transparent); transition: color .2s, text-decoration-color .2s; }
@@ -77,21 +100,44 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	.prose :global(table) { width: 100%; border-collapse: collapse; margin: 26px 0; font-family: var(--font); font-size: 14px; line-height: 1.7; }
 	/* 长串代码/URL 防撑破；溢出断词可继承到内联 code */
 	.prose :global(p), .prose :global(li), .prose :global(td), .prose :global(th) { overflow-wrap: break-word; }
-	.prose :global(img) { max-width: 100%; height: auto; }
+	.prose :global(img) { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px; margin: 6px 0 2px; }
 	.prose :global(th) { text-align: left; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); }
 	.prose :global(td) { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 	.prose :global(td:first-child), .prose :global(th:first-child) { padding-left: 2px; }
 	.prose :global(td:last-child), .prose :global(th:last-child) { padding-right: 2px; }
 	.prose :global(blockquote) { margin: 26px 0; padding: 2px 0 2px 20px; border-left: 2px solid var(--ink); color: var(--soft-ink); }
 	.prose :global(pre) {
-		font-family: var(--mono); font-size: 12.5px; line-height: 1.7;
+		font-family: var(--mono); font-size: 14px; line-height: 1.7;
 		background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
 		padding: 16px 18px; overflow-x: auto; margin: 26px 0;
 	}
-	.prose :global(code) { font-family: var(--mono); font-size: .88em; background: var(--soft); padding: 1px 5px; border-radius: 3px; }
-	.prose :global(pre code) { background: none; padding: 0; }
+	/* 行内 code：中性墨淡底，不抢色；代码块内重置回正文配色（Shiki 双主题上色） */
+	.prose :global(code) { font-family: var(--mono); font-size: .88em; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--soft-ink); padding: 1px 6px; border-radius: 3px; }
+	.prose :global(pre code) { background: none; padding: 0; color: inherit; }
+	/* 代码块语言标签：右上常显，hover 时让位给复制按钮 */
+	.prose :global(pre) { position: relative; }
+	.prose :global(pre)::after {
+		content: attr(data-language);
+		position: absolute; top: 12px; right: 14px;
+		font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+		color: var(--muted); opacity: .85; pointer-events: none;
+		transition: opacity .2s;
+	}
+	.prose :global(pre:hover)::after { opacity: 0; }
+	/* 复制按钮：hover 浮现，点击后朱砂反馈 1.5s；触屏无 hover 常显半透明 */
+	.prose :global(.copy-btn) {
+		position: absolute; top: 8px; right: 10px;
+		font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+		color: var(--soft-ink); background: var(--paper);
+		border: 1px solid var(--line); border-radius: 3px;
+		padding: 4px 9px; opacity: 0; transition: opacity .2s, color .2s, border-color .2s;
+		cursor: pointer;
+	}
+	.prose :global(pre:hover .copy-btn) { opacity: 1; }
+	@media (hover: none) { .prose :global(.copy-btn) { opacity: .75; } }
+	.prose :global(.copy-btn.is-done) { color: var(--cinnabar); border-color: color-mix(in srgb, var(--cinnabar) 40%, transparent); }
 	/* 文末：前后篇 */
-	.neighbors { margin-top: 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+	.neighbors { margin-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 	.neighbors a { padding: 16px 0; display: grid; gap: 6px; align-content: start; }
 	.neighbors .dir { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); }
 	.neighbors .t { font-size: 15.5px; font-weight: 500; letter-spacing: -.02em; }
@@ -132,4 +178,20 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	}
 	addEventListener('scroll', paint, { passive: true });
 	paint();
+
+	// 代码块复制按钮：注入 + 点击复制 + 1.5s 反馈
+	document.querySelectorAll('pre[data-language]').forEach((pre) => {
+		const btn = document.createElement('button');
+		btn.className = 'copy-btn';
+		btn.type = 'button';
+		btn.textContent = '复制';
+		btn.setAttribute('aria-label', '复制代码');
+		btn.addEventListener('click', async () => {
+			try { await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, '')); } catch {}
+			btn.textContent = '已复制';
+			btn.classList.add('is-done');
+			setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('is-done'); }, 1500);
+		});
+		pre.appendChild(btn);
+	});
 </script>

@@ -5,7 +5,7 @@ const posts = await getPosts('zh');
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 const monthDay = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 ---
-<InkShell title="文字 · Leanku" description="写作目录：想通的和没想通的，都摊在纸上。" locale="zh" active="blog" langHref="/en/blog/">
+<InkShell title="文字" description="写作目录：想通的和没想通的，都摊在纸上。" locale="zh" active="blog" langHref="/en/blog/" kind="list" items={posts.map((p) => ({ name: p.data.title, url: `/blog/${entrySlug(p.id)}/` }))}>
 	<main class="page">
 		<p class="page-label mono">03 / Writing</p>
 		<h1 class="page-title">文字<em>.</em></h1>

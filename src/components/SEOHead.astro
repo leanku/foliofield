@@ -1,7 +1,10 @@
 ---
 /* SEO 统一出口：canonical / hreflang / Open Graph / Twitter Card / JSON-LD
    用法：<SEOHead title description locale langHref /> 放在各布局 <head> 内；
-   文章页追加 type="article" publishedTime modifiedTime tags。
+   文章页追加 type="article" publishedTime modifiedTime tags；
+   首页 kind="home"（ProfilePage），列表页 kind="list" + items（CollectionPage + ItemList），
+   详情页传 breadcrumb（首页→列表→当前页）生成 BreadcrumbList；
+   image 透传页面自定义分享图（缺省回退 site.ogImage）。
    langHref 缺省时按「zh 无前缀、en 带 /en/」规则从当前路径推导。 */
 import { site } from '../config/site';
 
@@ -12,6 +15,12 @@ interface Props {
 	/** 对应语言版本路径；显式传 null 可禁用 hreflang（如 404） */
 	langHref?: string | null;
 	type?: 'website' | 'article';
+	/** 页面形态：home → ProfilePage，list → CollectionPage，缺省 → WebPage */
+	kind?: 'home' | 'list';
+	/** kind="list" 时的条目列表（CollectionPage + ItemList） */
+	items?: { name: string; url: string }[];
+	/** 面包屑（含当前页，按序取 position），生成 BreadcrumbList */
+	breadcrumb?: { name: string; url: string }[];
 	publishedTime?: Date;
 	modifiedTime?: Date;
 	tags?: string[];
@@ -25,6 +34,9 @@ const {
 	locale = 'zh',
 	langHref,
 	type = 'website',
+	kind,
+	items = [],
+	breadcrumb,
 	publishedTime,
 	modifiedTime,
 	tags = [],
@@ -52,43 +64,97 @@ const ogAltLocale = locale === 'zh' ? 'en_US' : 'zh_CN';
 // BlogPosting headline 去掉页名后缀
 const headline = title.replace(/\s*[·—]\s*Leanku\s*$/, '');
 
+// —— JSON-LD：单一 @graph，节点用 @id 互相引用，避免 Person 重复序列化 ——
+const personId = `${origin.origin}/#person`;
+const websiteId = `${origin.origin}/#website`;
+const webpageId = `${canonical}#webpage`;
+
 const person: Record<string, unknown> = {
 	'@type': 'Person',
+	'@id': personId,
 	name: site.name,
 	url: origin.href,
+	jobTitle: site.role,
+	description: site.description,
+	image: new URL(site.avatar, origin).href,
+	email: `mailto:${site.email}`,
+	homeLocation: { '@type': 'Place', name: site.location },
+	knowsLanguage: ['zh', 'en'],
 };
 if (site.socials.length) person['sameAs'] = site.socials.map((s) => s.href);
 
-const websiteLd = {
-	'@context': 'https://schema.org',
-	'@graph': [
-		{
-			'@type': 'WebSite',
-			name: `${site.name} · ${site.brand}`,
-			url: origin.href,
-			inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
-			description,
-			publisher: person,
-		},
-		person,
-	],
+const websiteLd: Record<string, unknown> = {
+	'@type': 'WebSite',
+	'@id': websiteId,
+	name: `${site.name} · ${site.brand}`,
+	url: origin.href,
+	inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+	description,
+	publisher: { '@id': personId },
 };
 
-const articleLd = type === 'article' ? {
-	'@context': 'https://schema.org',
-	'@type': 'BlogPosting',
-	headline,
-	description,
-	image: imageAbs,
+// 页面节点：首页 ProfilePage（mainEntity 指向 Person）／列表页 CollectionPage（+ ItemList）／其余 WebPage
+const pageBase: Record<string, unknown> = {
+	'@id': webpageId,
 	url: canonical,
-	datePublished: publishedTime?.toISOString(),
-	dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
+	name: headline,
+	description,
 	inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
-	keywords: tags.join(', '),
-	author: person,
-	publisher: person,
-	mainEntityOfPage: canonical,
-} : null;
+	isPartOf: { '@id': websiteId },
+};
+let pageLd: Record<string, unknown>;
+if (kind === 'home') {
+	pageLd = { '@type': 'ProfilePage', ...pageBase, mainEntity: { '@id': personId } };
+} else if (kind === 'list') {
+	pageLd = { '@type': 'CollectionPage', ...pageBase };
+	if (items.length > 0) {
+		pageLd['mainEntity'] = {
+			'@type': 'ItemList',
+			itemListElement: items.map((item, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				name: item.name,
+				url: new URL(item.url, origin).href,
+			})),
+		};
+	}
+} else {
+	pageLd = { '@type': 'WebPage', ...pageBase };
+}
+
+const graph: Record<string, unknown>[] = [websiteLd, person, pageLd];
+
+if (breadcrumb && breadcrumb.length > 0) {
+	graph.push({
+		'@type': 'BreadcrumbList',
+		itemListElement: breadcrumb.map((node, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			name: node.name,
+			item: new URL(node.url, origin).href,
+		})),
+	});
+}
+
+if (type === 'article') {
+	graph.push({
+		'@type': 'BlogPosting',
+		'@id': `${canonical}#article`,
+		headline,
+		description,
+		image: imageAbs,
+		url: canonical,
+		datePublished: publishedTime?.toISOString(),
+		dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
+		inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+		keywords: tags.join(', '),
+		author: { '@id': personId },
+		publisher: { '@id': personId },
+		mainEntityOfPage: { '@id': webpageId },
+	});
+}
+
+const pageLdJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\u003c');
 ---
 
 <meta name="description" content={description} />
@@ -119,5 +185,4 @@ const articleLd = type === 'article' ? {
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 {tags.length > 0 && <meta property="article:tag" content={tags.join(', ')} />}
 
-<script type="application/ld+json" set:html={JSON.stringify(websiteLd).replace(/</g, '\u003c')} />
-{articleLd && <script type="application/ld+json" set:html={JSON.stringify(articleLd).replace(/</g, '\u003c')} />}
+<script type="application/ld+json" set:html={pageLdJson} />

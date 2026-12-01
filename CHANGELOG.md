@@ -4,6 +4,21 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.0.4] - 2026-12-01
+
+### 变更
+
+- 公共内容分离：页脚组件、About 简介与事实三联、标题后缀统一由 `site.ts` / 共享组件提供
+- 标签改词：坐标 / 在做 / 开放；「在做」动态取当前构建中项目
+- 文章页重排：byline 收紧、新增 deck 简介、标签移至文末（朱砂矩形胶囊）、可选引首图（frontmatter `image`）
+- 代码高亮换 vitesse 双主题、字号增至 14px，新增语言标签与复制按钮
+- 使用指南（中英）同步上述全部变化
+
+### SEO
+
+- JSON-LD 重构为单一 `@graph`，Person 补全；首页 ProfilePage、列表页 CollectionPage、详情页 BreadcrumbList
+- 文章/项目可选 `image` 自定义分享图；sitemap 输出 zh/en 双语 alternate
+
 ## [0.0.3] - 2026-12-01
 
 ### 变更
@@ -55,6 +70,7 @@
 
 - 移除联系页占位联系方式
 
+[0.0.4]: https://github.com/leanku/foliofield/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/leanku/foliofield/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/leanku/foliofield/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/leanku/foliofield/releases/tag/v0.0.1
