@@ -114,17 +114,17 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	/* 行内 code：中性墨淡底，不抢色；代码块内重置回正文配色（Shiki 双主题上色） */
 	.prose :global(code) { font-family: var(--mono); font-size: .88em; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--soft-ink); padding: 1px 6px; border-radius: 3px; }
 	.prose :global(pre code) { background: none; padding: 0; color: inherit; }
-	/* 代码块语言标签：右上常显，hover 时让位给复制按钮 */
-	.prose :global(pre) { position: relative; }
-	.prose :global(pre)::after {
+	/* 代码块容器：JS 注入包裹层，语言标签/复制按钮挂在包裹层上（不随横向滚动偏移） */
+	.prose :global(.code-wrap) { position: relative; }
+	.prose :global(.code-wrap)::after {
 		content: attr(data-language);
 		position: absolute; top: 12px; right: 14px;
 		font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
 		color: var(--muted); opacity: .85; pointer-events: none;
 		transition: opacity .2s;
 	}
-	.prose :global(pre:hover)::after { opacity: 0; }
-	/* 复制按钮：hover 浮现，点击后朱砂反馈 1.5s；触屏无 hover 常显半透明 */
+	.prose :global(.code-wrap:hover)::after { opacity: 0; }
+	/* 复制按钮：hover 浮现，点击后朱砂反馈 1.5s */
 	.prose :global(.copy-btn) {
 		position: absolute; top: 8px; right: 10px;
 		font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
@@ -133,8 +133,12 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 		padding: 4px 9px; opacity: 0; transition: opacity .2s, color .2s, border-color .2s;
 		cursor: pointer;
 	}
-	.prose :global(pre:hover .copy-btn) { opacity: 1; }
-	@media (hover: none) { .prose :global(.copy-btn) { opacity: .75; } }
+	.prose :global(.code-wrap:hover .copy-btn) { opacity: 1; }
+	/* 触屏无 hover：隐藏语言标签避免与按钮叠放遮挡代码，按钮常显实底 */
+	@media (hover: none) {
+		.prose :global(.code-wrap)::after { display: none; }
+		.prose :global(.copy-btn) { opacity: 1; }
+	}
 	.prose :global(.copy-btn.is-done) { color: var(--cinnabar); border-color: color-mix(in srgb, var(--cinnabar) 40%, transparent); }
 	/* 文末：前后篇 */
 	.neighbors { margin-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -179,8 +183,13 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	addEventListener('scroll', paint, { passive: true });
 	paint();
 
-	// 代码块复制按钮：注入 + 点击复制 + 1.5s 反馈
+	// 代码块复制按钮：注入包裹层（标签/按钮贴可视区右上角，不随横向滚动偏移）
 	document.querySelectorAll('pre[data-language]').forEach((pre) => {
+		const wrap = document.createElement('div');
+		wrap.className = 'code-wrap';
+		wrap.dataset.language = pre.dataset.language ?? '';
+		pre.replaceWith(wrap);
+		wrap.appendChild(pre);
 		const btn = document.createElement('button');
 		btn.className = 'copy-btn';
 		btn.type = 'button';
@@ -192,6 +201,6 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 			btn.classList.add('is-done');
 			setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('is-done'); }, 1500);
 		});
-		pre.appendChild(btn);
+		wrap.appendChild(btn);
 	});
 </script>

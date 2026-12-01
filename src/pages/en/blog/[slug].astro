@@ -112,17 +112,17 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	/* 行内 code：中性墨淡底，不抢色；代码块内重置回正文配色（Shiki 双主题上色） */
 	.prose :global(code) { font-family: var(--mono); font-size: .88em; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--soft-ink); padding: 1px 6px; border-radius: 3px; }
 	.prose :global(pre code) { background: none; padding: 0; color: inherit; }
-	/* Code block language label: always visible top-right, gives way to the copy button on hover */
-	.prose :global(pre) { position: relative; }
-	.prose :global(pre)::after {
+	/* Code block wrapper: injected by JS so the label/copy button stick to the visible corner while code scrolls horizontally */
+	.prose :global(.code-wrap) { position: relative; }
+	.prose :global(.code-wrap)::after {
 		content: attr(data-language);
 		position: absolute; top: 12px; right: 14px;
 		font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
 		color: var(--muted); opacity: .85; pointer-events: none;
 		transition: opacity .2s;
 	}
-	.prose :global(pre:hover)::after { opacity: 0; }
-	/* Copy button: appears on hover, cinnabar feedback for 1.5s after click; semi-transparent on touch screens without hover */
+	.prose :global(.code-wrap:hover)::after { opacity: 0; }
+	/* Copy button: appears on hover, cinnabar feedback for 1.5s after click */
 	.prose :global(.copy-btn) {
 		position: absolute; top: 8px; right: 10px;
 		font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
@@ -131,8 +131,12 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 		padding: 4px 9px; opacity: 0; transition: opacity .2s, color .2s, border-color .2s;
 		cursor: pointer;
 	}
-	.prose :global(pre:hover .copy-btn) { opacity: 1; }
-	@media (hover: none) { .prose :global(.copy-btn) { opacity: .75; } }
+	.prose :global(.code-wrap:hover .copy-btn) { opacity: 1; }
+	/* Touch devices without hover: hide the language label to avoid stacking with the button, keep the button visible with solid background */
+	@media (hover: none) {
+		.prose :global(.code-wrap)::after { display: none; }
+		.prose :global(.copy-btn) { opacity: 1; }
+	}
 	.prose :global(.copy-btn.is-done) { color: var(--cinnabar); border-color: color-mix(in srgb, var(--cinnabar) 40%, transparent); }
 	.neighbors { margin-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 	.neighbors a { padding: 16px 0; display: grid; gap: 6px; align-content: start; }
@@ -174,8 +178,13 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 	addEventListener('scroll', paint, { passive: true });
 	paint();
 
-	// Code block copy button: inject + copy on click + 1.5s feedback
+	// Code block copy button: inject a wrapper so the label/button stick to the visible corner while code scrolls horizontally
 	document.querySelectorAll('pre[data-language]').forEach((pre) => {
+		const wrap = document.createElement('div');
+		wrap.className = 'code-wrap';
+		wrap.dataset.language = pre.dataset.language ?? '';
+		pre.replaceWith(wrap);
+		wrap.appendChild(pre);
 		const btn = document.createElement('button');
 		btn.className = 'copy-btn';
 		btn.type = 'button';
@@ -187,6 +196,6 @@ const dateISO = entry.data.date.toISOString().slice(0, 10);
 			btn.classList.add('is-done');
 			setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1500);
 		});
-		pre.appendChild(btn);
+		wrap.appendChild(btn);
 	});
 </script>
