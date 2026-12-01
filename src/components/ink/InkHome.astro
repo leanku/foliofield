@@ -528,7 +528,13 @@ const inkData = { locale, altHome, projects: featured };
   }
   @media (max-width: 760px) {
     :root { --rail: 0px; }
-    .site-header { height: 62px; padding: 0 var(--gutter); }
+    .site-header {
+      height: 62px; padding: 0 var(--gutter);
+      /* iOS 工具栏收展动画期间每帧重模糊是整页抖动放大器（参考站头部无模糊层），移动端改高不透明实底 */
+      backdrop-filter: none;
+      background: color-mix(in srgb, var(--paper) 94%, transparent);
+    }
+    :root[data-scene="about"] .site-header { background: rgba(7, 7, 7, .94); }
     /* 右上主题/语言按钮：44×44 触控标准，图标随之放大 */
     .ctrl { height: 44px; min-width: 44px; padding: 0 12px; }
     .ctrl svg { width: 18px; height: 18px; }
@@ -547,7 +553,8 @@ const inkData = { locale, altHome, projects: featured };
       flex-direction: row; gap: 6px;
       align-items: center; justify-content: center; font-size: 11px;
     }
-    .rail a::before, .rail-name, .rail-ind { display: none; }
+    .rail a::before, .rail-ind { display: none; }
+    .rail-name { font-size: 11px; }
     .ascii-one { display: none; }
     .ascii-stack { display: block; width: min(100%, 82cqw); }
     .hero { gap: 26px; padding-bottom: 0; }
