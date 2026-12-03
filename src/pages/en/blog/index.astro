@@ -59,15 +59,18 @@ const monthDay = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${St
 		background: var(--ink); transform: scaleX(0); transform-origin: left;
 		transition: transform .42s var(--ease);
 	}
-	.post:hover h2::after { transform: scaleX(1); }
-	.post:hover h2 { color: var(--ink); }
+	/* Touch devices keep :hover sticky after tap; hover effects only on true hover-capable devices */
+	@media (hover: hover) {
+		.post:hover h2::after { transform: scaleX(1); }
+		.post:hover h2 { color: var(--ink); }
+	}
 	.post .tag {
 		font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase;
 		/* pill shape matching the detail page tag-pill, neutral ink outline (cinnabar accent stays on the detail page) */
 		border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 2px; padding: 3px 9px; width: fit-content;
 	}
 	.post p { grid-column: 2; color: var(--muted); font-size: 14px; max-width: 46em; }
-	@media (max-width: 720px) {
+	@media (max-width: 760px) {
 		.post { grid-template-columns: 1fr auto; }
 		.post time { grid-column: 1 / -1; }
 		.post p { grid-column: 1 / -1; }

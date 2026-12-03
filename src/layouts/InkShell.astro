@@ -218,6 +218,8 @@ const t = {
 				.header-right { gap: 0; }
 				.header-right .ctrl { height: 44px; min-width: 36px; padding: 0; }
 				.header-right [data-theme-btn] svg { width: 18px; height: 18px; }
+				/* 回到顶部：与头部/底栏同理由改高不透明实底——fixed 元素的 backdrop-filter 是 iOS 工具栏动画抖动放大器 */
+				.top-btn { backdrop-filter: none; background: color-mix(in srgb, var(--paper) 92%, transparent); }
 			}
 
 			/* 页首章节标签 + 大标题（册页题签） */

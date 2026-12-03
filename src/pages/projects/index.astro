@@ -64,7 +64,12 @@ const statusLabel: Record<string, string> = { live: '运行中', building: '构�
 	a.row { cursor: pointer; }
 	.row-num { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
 	.row-name { font-size: clamp(24px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; transition: transform .3s var(--ease), color .2s; }
-	.row:hover .row-name { transform: translateX(10px); }
+	/* 触屏端 :hover 点击后会粘滞，悬停动效限定真悬停设备（描述展开触屏已有 hover:none 兜底） */
+	@media (hover: hover) {
+		.row:hover .row-name { transform: translateX(10px); }
+		.row:hover .row-desc { grid-template-rows: 1fr; }
+	}
+	.row:focus-within .row-desc { grid-template-rows: 1fr; }
 	.row-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
 	.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
 	.dot.live { background: var(--cinnabar); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cinnabar) 18%, transparent); }
@@ -82,10 +87,9 @@ const statusLabel: Record<string, string> = { live: '运行中', building: '构�
 		font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--ink);
 		border-bottom: 1px solid var(--ink); padding-bottom: 2px; width: fit-content;
 	}
-	.row:hover .row-desc, .row:focus-within .row-desc { grid-template-rows: 1fr; }
 	/* 触屏无 hover：描述行直接展开 */
 	@media (hover: none) { .row-desc { grid-template-rows: 1fr; } }
-	@media (max-width: 720px) {
+	@media (max-width: 760px) {
 		.row { grid-template-columns: 2.4rem 1fr auto; }
 		.row-stack { display: none; }
 		.row-desc { grid-column: 1 / -1; }
