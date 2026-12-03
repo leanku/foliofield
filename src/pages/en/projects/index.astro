@@ -57,8 +57,9 @@ const statusLabel: Record<string, string> = { live: 'Live', building: 'Building'
 		display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto auto;
 		gap: 4px 22px; align-items: baseline;
 		border-bottom: 1px solid var(--line); padding: 26px 0 24px;
-		cursor: pointer;
 	}
+	/* pointer only for linkable rows; detail:false rows render as a static div */
+	a.row { cursor: pointer; }
 	.row-num { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
 	.row-name { font-size: clamp(24px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; transition: transform .3s var(--ease), color .2s; }
 	.row:hover .row-name { transform: translateX(10px); }
@@ -79,6 +80,8 @@ const statusLabel: Record<string, string> = { live: 'Live', building: 'Building'
 		border-bottom: 1px solid var(--ink); padding-bottom: 2px; width: fit-content;
 	}
 	.row:hover .row-desc, .row:focus-within .row-desc { grid-template-rows: 1fr; }
+	/* touch devices have no hover: expand the description row by default */
+	@media (hover: none) { .row-desc { grid-template-rows: 1fr; } }
 	@media (max-width: 720px) {
 		.row { grid-template-columns: 2.4rem 1fr auto; }
 		.row-stack { display: none; }

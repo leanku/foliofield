@@ -17,7 +17,7 @@ const statusLabel = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) 
 // 「在做」事实项：动态取当前 building 项目，取不到回退 site.ts 配置
 const building = projects.find((p) => p.data.status === 'building');
 
-const featured = projects.slice(0, 3).map((p) => {
+const featured = projects.slice(0, site.home.works).map((p) => {
 	const slug = entrySlug(p.id);
 	// 链接与文案按目的地分四类：官网显示域名 / GitHub 仓库「GitHub」/ 详情页「观/View」/
 	// 无链接且无详情页（detail:false）兜底作品名录「名录/Index」
@@ -46,7 +46,7 @@ const featured = projects.slice(0, 3).map((p) => {
 		status: statusLabel(p.data.status),
 	};
 });
-const notes = posts.slice(0, 3).map((post) => ({
+const notes = posts.slice(0, site.home.notes).map((post) => ({
 	href: `${blogPath}${entrySlug(post.id)}/`,
 	year: String(post.data.date.getUTCFullYear()),
 	tag: post.data.tags?.[0] ?? '',
@@ -137,22 +137,26 @@ const inkData = { locale, altHome, projects: featured };
   .brand-link { display: inline-flex; align-items: center; gap: 10px; }
   .mark { width: 22px; height: 22px; display: grid; place-items: center; color: var(--ink); }
   .brand { font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
-  .header-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 5px; }
+  /* 顶栏右侧控件贴内容：文字按钮随内容宽，图标按钮 32 方块，hover 底色贴身 */
   .ctrl {
-    height: 30px; min-width: 38px; padding: 0 12px; display: inline-flex;
+    height: 32px; padding: 0 10px; display: inline-flex;
     align-items: center; justify-content: center; gap: 6px;
-    border-radius: 3px;
-    font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted);
+    border-radius: 4px;
+    font-family: var(--mono); font-size: 13.5px; letter-spacing: .02em; color: var(--muted);
     font-weight: 500;
     transition: color .2s;
   }
+  .ctrl-ico { width: 32px; padding: 0; }
+  /* 语言按钮固定宽：EN / 中 宽度不同，切换时避免按钮跳动 */
+  .ctrl-lang { min-width: 38px; }
   .ctrl:hover { color: var(--ink); }
-  /* 主题 / 语言按钮：鼠标移入带背景。触屏端 :hover 点击后会粘滞，限定真悬停设备，触屏用瞬态 :active */
+  /* 顶栏右侧按钮：鼠标移入轻底色（随 currentColor 走，双主题自动适配）。触屏端 :hover 点击后会粘滞，限定真悬停设备，触屏用瞬态 :active */
   @media (hover: hover) {
-    #theme-btn:hover, #lang-btn:hover { background: var(--soft); }
+    .header-right .ctrl:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   }
-  #theme-btn:active, #lang-btn:active { background: var(--soft); }
-  .ctrl svg { width: 14px; height: 14px; }
+  .header-right .ctrl:active { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .ctrl svg { width: 15px; height: 15px; }
   .ctrl .label { line-height: 1; }
   /* 图标即状态：◐ 跟随系统 / ☀ 浅色 / ☾ 深色，按 data-theme-mode 显隐 */
   #theme-btn .theme-ico { display: none; }
@@ -369,7 +373,10 @@ const inkData = { locale, altHome, projects: featured };
     transition: padding .3s var(--ease), border-color .3s;
   }
   .note:last-child { border-bottom: 1px solid var(--line); }
-  .note:hover { padding-left: 12px; border-color: var(--ink); }
+  /* hover 下划线：亮 hover 行下方分隔线（与归档链接的下边线 hover 一致）；末行亮自身底边，任何一行都只有一条下边线 */
+  .note:hover { padding-left: 12px; }
+  .note:hover + .note { border-top-color: var(--ink); }
+  .note:last-child:hover { border-bottom-color: var(--ink); }
   .note time {
     display: flex; flex-direction: column; gap: 4px;
     font-family: var(--mono); font-size: 15px; font-weight: 500;
@@ -410,6 +417,8 @@ const inkData = { locale, altHome, projects: featured };
   .about-bio {
     margin-top: clamp(18px, 3vh, 28px); max-width: 44ch; font-size: 14px;
     line-height: 1.95; color: #c9c9c9;
+    /* intro 支持 \n 换行：保留配置中的换行，其余空白照常折叠 */
+    white-space: pre-line;
   }
   .about-facts {
     margin-top: clamp(22px, 3.6vh, 38px); display: grid;
@@ -535,8 +544,9 @@ const inkData = { locale, altHome, projects: featured };
       background: color-mix(in srgb, var(--paper) 94%, transparent);
     }
     :root[data-scene="about"] .site-header { background: rgba(7, 7, 7, .94); }
-    /* 右上主题/语言按钮：44×44 触控标准，图标随之放大 */
-    .ctrl { height: 44px; min-width: 44px; padding: 0 12px; }
+    /* 右上主题/语言按钮：触控高度保持 44px，横向贴身收紧间隔 */
+    .header-right { gap: 0; }
+    .ctrl { height: 44px; min-width: 36px; padding: 0; }
     .ctrl svg { width: 18px; height: 18px; }
     .ctrl .label { display: none; }
     .chapter-inner { padding: 78px var(--gutter) 96px; }
@@ -603,12 +613,12 @@ const inkData = { locale, altHome, projects: featured };
     <span class="brand">foliofield</span>
   </a>
   <div class="header-right">
-    <a class="ctrl" href="https://github.com/leanku/foliofield" target="_blank" rel="noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库">
+    <a class="ctrl ctrl-ico" href="https://github.com/leanku/foliofield" target="_blank" rel="noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库">
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" fill="currentColor"/>
       </svg>
     </a>
-    <button class="ctrl" id="theme-btn" type="button" title="主题：跟随系统 / 浅色 / 深色" aria-label="切换主题">
+    <button class="ctrl ctrl-ico" id="theme-btn" type="button" title="主题：跟随系统 / 浅色 / 深色" aria-label="切换主题">
       <svg class="theme-ico ico-system" viewBox="0 0 14 14" aria-hidden="true">
         <circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
         <path d="M7 1.8a5.2 5.2 0 0 1 0 10.4Z" fill="currentColor"/>
@@ -621,7 +631,7 @@ const inkData = { locale, altHome, projects: featured };
         <path d="M11.6 8.3A5.1 5.1 0 1 1 5.7 2.4a4.2 4.2 0 0 0 5.9 5.9Z" fill="currentColor"/>
       </svg>
     </button>
-    <a class="ctrl" id="lang-btn" href={altHome} lang={locale === 'zh' ? 'en' : 'zh'} title="切换语言 / Language" aria-label="切换语言">{locale === 'zh' ? 'EN' : '中'}</a>
+    <a class="ctrl ctrl-lang" id="lang-btn" href={altHome} lang={locale === 'zh' ? 'en' : 'zh'} title="切换语言 / Language" aria-label="切换语言">{locale === 'zh' ? 'EN' : '中'}</a>
   </div>
 </header>
 
@@ -653,7 +663,7 @@ const inkData = { locale, altHome, projects: featured };
         </h1>
         <div class="hero-foot reveal">
           <div class="hero-say">
-            <p class="lead">{t('保持热爱,山高路远。', 'Keep passion and journey on.')}</p>
+            <p class="lead">{t('山高路远，保持热爱。', 'Keep passion and journey on.')}</p>
             <p class="meta mono">
               <span>Xi'an · GMT+8</span>
               <span>{t('开发者', 'Independent developer')}</span>

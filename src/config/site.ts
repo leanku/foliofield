@@ -32,16 +32,21 @@ export const site = {
 		title: 'Make work\nthat travels.',
 		intro: 'I build backend systems and open-source tools, while exploring how AI can make software more useful.',
 	},
-	// About 简介句（首页 about-bio、联系页 aside 与 meta description 共用，改一处全站同步）
+	// About 简介句（首页 about-bio、联系页 aside 与 meta description 共用，改一处全站同步）；支持 \n 换行，SEO 输出自动归一为空格
 	intro: {
-		zh: '后端，也略懂前端以及DevOps。现在在尝试 AI agents ...',
-		en: 'Backend systems and also know a bit of frontend and DevOps. Now exploring AI agents ...',
+		zh: '后端，也略懂前端以及DevOps。\n关注技术开发、互联网、设计与文学。',
+		en: 'Backend systems and also know a bit of frontend and DevOps.\nFocused on technology, internet, design, and literature.',
 	},
 	// About 事实三联（首页与联系页共用标签）；「在做」动态取 status=building 项目，取不到回退 fallback
 	facts: {
 		location: { label: { zh: '坐标', en: 'Based' } },
 		now: { label: { zh: '在做', en: 'Now building' }, fallback: 'TypeLex' },
 		open: { label: { zh: '开放', en: 'Open to' }, value: { zh: '协作', en: 'Remote work' } },
+	},
+	// 首页作品与文字两章的展示数量（各取内容库最新 N 条；背景粒子形态按章节固定，与此数量无关）
+	home: {
+		works: 3,
+		notes: 3,
 	},
 } as const;
 

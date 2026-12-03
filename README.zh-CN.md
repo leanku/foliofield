@@ -5,7 +5,7 @@
 [![许可证：MIT](https://img.shields.io/badge/License-MIT-D4F36A?logo=opensourceinitiative&logoColor=111)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/leanku/foliofield?style=flat&logo=github)](https://github.com/leanku/foliofield/stargazers)
 
-面向开发者的开源个人主页模板，适合展示项目、沉淀写作并持续公开构建。Foliofield 默认静态生成、内容驱动、支持中英文，并且不依赖前端运行时框架。
+面向开发者的个人主页模板，适合展示项目、沉淀写作并持续公开构建。Foliofield 默认静态生成、内容驱动、支持中英文，并且不依赖前端运行时框架。
 
 [English](README.md)
 

@@ -87,8 +87,9 @@ detail: true      # 可选：是否生成详情页（默认 true）；false 时�
 - `url`：站点域名，RSS / sitemap / robots / llms.txt 的链接同源
 - `avatar`、`socials`：头像与社交链接，首页联系区自动渲染，社交链接同时进入 JSON-LD 的 `sameAs`
 - `bio.zh` / `bio.en`：联系区的一段自述，支持内联链接
-- `intro.zh` / `intro.en`：About 简介句，首页 about 区、联系页侧栏与 SEO description 共用，改一处全站同步
+- `intro.zh` / `intro.en`：About 简介句，首页 about 区、联系页侧栏与 SEO description 共用，改一处全站同步；支持 `\n` 换行，SEO 输出会自动把换行归一为空格
 - `facts`：首页与联系页的事实三联（坐标 / 在做 / 开放）标签与文案；「在做」自动取当前 `status: building` 的项目名，取不到回退 `fallback`
+- `home.works` / `home.notes`：首页「作品」「文字」两章各展示最新几条（默认各 3），改数字即可增减
 - `creator.zh` / `creator.en`：项目详情页档案栏「创建者」的站点默认值，单个项目可在 frontmatter 用 `creator` 覆盖
 - `ogImage`：全站默认分享图（1200×630），替换 `public/images/og-default.png` 即可换图
 - `email` / `location` / `role`：联系区与档案信息，也进入 JSON-LD 的 Person 节点

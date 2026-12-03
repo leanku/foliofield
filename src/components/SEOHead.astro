@@ -30,7 +30,7 @@ interface Props {
 
 const {
 	title,
-	description,
+	description: rawDescription,
 	locale = 'zh',
 	langHref,
 	type = 'website',
@@ -43,6 +43,9 @@ const {
 	image,
 	noindex = false,
 } = Astro.props;
+
+// intro 等配置支持 \n 换行：meta/JSON-LD 里统一归一为空格（搜索摘要的换行语义）
+const description = rawDescription.replace(/\s*\n\s*/g, ' ').trim();
 
 const origin = Astro.site ?? new URL(site.url);
 const pathname = Astro.url.pathname;

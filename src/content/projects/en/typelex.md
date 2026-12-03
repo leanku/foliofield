@@ -10,3 +10,7 @@ status: building
 ---
 
 Hammer the words into your memory
+
+Currently only available offline, demo link:
+
+[TypeLex](https://typelex.leanku.com/)

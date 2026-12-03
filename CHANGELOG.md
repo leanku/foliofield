@@ -4,6 +4,24 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.0.6] - 2026-12-03
+
+### 变更
+
+- 顶栏右侧控件紧凑化：图标按钮定稿 32 方块、语言按钮固定宽（EN/中切换不再跳动）、hover 底色随文字色轻染 8%（双主题自动适配）；移动端横向贴身收紧（间距归零、宽 36，触控高度保持 44）
+- 作品页：触屏端描述行默认展开（原 hover 展开在移动端不可见）；手型只给可点链接行，静态条目不再误导
+- 文字页标签改矩形胶囊（中性墨描边，与详情页同形）；内容库为空时显示占位
+- 使用指南（中英）同步上述变化
+
+### 新增
+
+- `home.works` / `home.notes`：首页作品与文字展示数量可配置（默认各 3）
+- About 简介句 `intro` 支持 `\n` 换行：页面渲染真实换行，SEO 输出自动归一为空格
+
+### 修复
+
+- 首页文字列表 hover 末行上下分隔线同时变墨；hover 反馈统一改为行下方下划线（与「归档」链接同语言）
+
 ## [0.0.5] - 2026-12-01
 
 ### 修复
@@ -85,6 +103,7 @@
 
 - 移除联系页占位联系方式
 
+[0.0.6]: https://github.com/leanku/foliofield/compare/v0.0.5...v0.0.6
 [0.0.5]: https://github.com/leanku/foliofield/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/leanku/foliofield/compare/v0.0.3...v0.0.4
 [0.0.3]: https://github.com/leanku/foliofield/compare/v0.0.2...v0.0.3

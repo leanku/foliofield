@@ -59,8 +59,9 @@ const statusLabel: Record<string, string> = { live: '运行中', building: '构�
 		display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto auto;
 		gap: 4px 22px; align-items: baseline;
 		border-bottom: 1px solid var(--line); padding: 26px 0 24px;
-		cursor: pointer;
 	}
+	/* 手型只给可点的链接行；detail:false 的静态 div 行不误导 */
+	a.row { cursor: pointer; }
 	.row-num { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
 	.row-name { font-size: clamp(24px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; transition: transform .3s var(--ease), color .2s; }
 	.row:hover .row-name { transform: translateX(10px); }
@@ -82,6 +83,8 @@ const statusLabel: Record<string, string> = { live: '运行中', building: '构�
 		border-bottom: 1px solid var(--ink); padding-bottom: 2px; width: fit-content;
 	}
 	.row:hover .row-desc, .row:focus-within .row-desc { grid-template-rows: 1fr; }
+	/* 触屏无 hover：描述行直接展开 */
+	@media (hover: none) { .row-desc { grid-template-rows: 1fr; } }
 	@media (max-width: 720px) {
 		.row { grid-template-columns: 2.4rem 1fr auto; }
 		.row-stack { display: none; }

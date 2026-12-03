@@ -11,7 +11,10 @@ const monthDay = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${St
 		<h1 class="page-title">文字<em>.</em></h1>
 		<p class="page-aside">想通的和没想通的，都摊在纸上。</p>
 
-		{years.map((year) => (
+		{posts.length === 0 ? (
+			<p class="empty mono">还没有字落下来。</p>
+		) : (
+			years.map((year) => (
 			<section class="volume" aria-label={`${year} 年文章`}>
 				<div class="year mono" aria-hidden="true">20<span class="year-ink">{String(year).slice(2)}</span></div>
 				<div class="posts">
@@ -25,12 +28,15 @@ const monthDay = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${St
 					))}
 				</div>
 			</section>
-		))}
+		))
+		)}
 	</main>
 </InkShell>
 <style>
 	/* 年份分卷：淡墨大字年份作分隔 */
 	.volume { margin-top: clamp(40px, 7vh, 72px); position: relative; }
+	/* 空状态：内容库为空时的占位 */
+	.empty { margin-top: clamp(40px, 7vh, 72px); font-size: 12px; letter-spacing: .08em; color: var(--muted); }
 	.year {
 		font-size: clamp(90px, 17vw, 210px); font-weight: 600; letter-spacing: -.06em;
 		line-height: .82; color: transparent;
@@ -57,7 +63,11 @@ const monthDay = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${St
 	}
 	.post:hover h2::after { transform: scaleX(1); }
 	.post:hover h2 { color: var(--ink); }
-	.post .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+	.post .tag {
+		font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase;
+		/* 与详情页 tag-pill 同形的矩形胶囊，中性墨描边（朱砂一点留给详情页） */
+		border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 2px; padding: 3px 9px; width: fit-content;
+	}
 	.post p { grid-column: 2; color: var(--muted); font-size: 14px; max-width: 46em; }
 	@media (max-width: 720px) {
 		.post { grid-template-columns: 1fr auto; }

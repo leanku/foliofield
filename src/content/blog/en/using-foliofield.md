@@ -86,8 +86,9 @@ Almost everything lives in `src/config/site.ts`:
 - `url`: your domain; RSS / sitemap / robots / llms.txt links all derive from it
 - `avatar`, `socials`: rendered in the homepage contact block; socials also feed the JSON-LD `sameAs`
 - `bio.zh` / `bio.en`: the self-introduction on the contact page, inline links supported
-- `intro.zh` / `intro.en`: the About one-liner, shared by the homepage about block, the contact aside, and the SEO description — change it once and the whole site follows
+- `intro.zh` / `intro.en`: the About one-liner, shared by the homepage about block, the contact aside, and the SEO description — change it once and the whole site follows; `\n` line breaks are supported and normalized to spaces in SEO output
 - `facts`: the three-fact row on the homepage and contact page (Based / Now building / Open to); "Now building" automatically picks the project with `status: building`, falling back to `fallback` when none matches
+- `home.works` / `home.notes`: how many latest entries the homepage "Work" and "Writing" chapters show (3 each by default) — just change the numbers
 - `creator.zh` / `creator.en`: the site default for the "Creator" row on project detail pages; each project can override it via frontmatter
 - `ogImage`: the site-wide default share image (1200×630) — replace `public/images/og-default.png` to change it
 - `email` / `location` / `role`: contact and profile info, also consumed by the JSON-LD Person node
