@@ -136,6 +136,19 @@ const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width
 	.prose :global(li + li) { margin-top: 6px; }
 	.prose :global(strong) { color: var(--ink); font-weight: 600; }
 	.prose :global(code) { font-family: var(--mono); font-size: .88em; background: var(--soft); border-radius: 3px; padding: .1em .4em; }
+	/* h3 / list markers / tables / blockquote / hr: same spec as blog detail page (links keep this page's cinnabar underline style) */
+	.prose :global(h3) { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; margin: 28px 0 10px; }
+	.prose :global(ol) { margin: 14px 0 0; padding-left: 1.2em; font-size: 15px; line-height: 1.9; color: var(--soft-ink); }
+	.prose :global(li::marker) { color: var(--muted); }
+	.prose :global(table) { width: 100%; border-collapse: collapse; margin: 26px 0; font-size: 14px; line-height: 1.7; }
+	.prose :global(p), .prose :global(li), .prose :global(td), .prose :global(th) { overflow-wrap: break-word; }
+	.prose :global(th) { text-align: left; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); }
+	.prose :global(td) { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+	.prose :global(td:first-child), .prose :global(th:first-child) { padding-left: 2px; }
+	.prose :global(td:last-child), .prose :global(th:last-child) { padding-right: 2px; }
+	.prose :global(blockquote) { margin: 26px 0; padding: 2px 0 2px 20px; border-left: 2px solid color-mix(in srgb, var(--cinnabar) 55%, transparent); color: var(--soft-ink); }
+	.prose :global(blockquote p) { font-size: 14.5px; }
+	.prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
 
 	.colophon { border-left: 1px solid var(--line); padding-left: 28px; }
 	.colophon .c-k { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }

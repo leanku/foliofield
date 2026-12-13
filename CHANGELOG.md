@@ -4,6 +4,12 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 新增
+
+- DeskHush 项目页（中英双语，translationKey 配对），含封面图；作品详情页 `.prose` 补齐 h3/表格/引文/分隔线样式（与博客详情页同规格）
+
 ## [0.0.6] - 2026-12-03
 
 ### 变更
