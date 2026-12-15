@@ -13,20 +13,34 @@ interface Props {
 	/** 对应语言版本路径；传 null 禁用 hreflang（如 404） */
 	langHref?: string | null;
 	type?: 'website' | 'article';
-	/** 页面形态：list → CollectionPage + ItemList（传 items） */
-	kind?: 'home' | 'list';
+	/** 页面形态：list → CollectionPage + ItemList（传 items），project → SoftwareApplication */
+	kind?: 'home' | 'list' | 'project';
 	/** kind="list" 时的条目列表 */
 	items?: { name: string; url: string }[];
+	/** kind="project" 时的项目元数据 */
+	project?: {
+		name: string;
+		description: string;
+		url: string;
+		tags?: string[];
+		github?: string;
+		website?: string;
+		year?: number;
+		creator?: string;
+	};
 	/** 面包屑（首页→列表→当前页），生成 BreadcrumbList */
 	breadcrumb?: { name: string; url: string }[];
 	/** 页面自定义分享图（缺省回退 site.ogImage） */
 	image?: string;
+	imageWidth?: number;
+	imageHeight?: number;
 	publishedTime?: Date;
 	modifiedTime?: Date;
+	wordCount?: number;
 	tags?: string[];
 	noindex?: boolean;
 }
-const { title, description, locale, active, langHref, type = 'website', kind, items, breadcrumb, image, publishedTime, modifiedTime, tags, noindex } = Astro.props;
+const { title, description, locale, active, langHref, type = 'website', kind, items, project, breadcrumb, image, imageWidth, imageHeight, publishedTime, modifiedTime, wordCount, tags, noindex } = Astro.props;
 // 标题后缀统一由壳层拼接（各页面只传标题本体），改品牌只动 site.ts
 const fullTitle = `${title} · ${site.name}`;
 // 分享卡片不读 OG：抓 body 首图当缩略图，此图与 og:image 同源（og-default 为 1200×630）
@@ -48,7 +62,7 @@ const t = {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="light dark" />
-		<SEOHead title={fullTitle} {description} {locale} {langHref} {type} {kind} {items} {breadcrumb} {image} {publishedTime} {modifiedTime} {tags} {noindex} />
+		<SEOHead title={fullTitle} {description} {locale} {langHref} {type} {kind} {items} {project} {breadcrumb} {image} {imageWidth} {imageHeight} {publishedTime} {modifiedTime} {wordCount} {tags} {noindex} />
 		<meta name="theme-color" content="#ffffff" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />

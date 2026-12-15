@@ -111,6 +111,10 @@ const inkData = { locale, altHome, projects: featured };
     background: var(--ink); color: var(--paper); border-radius: 3px;
   }
   .skip:focus { top: 16px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
 
   /* ---------------------------- field ---------------------------- */
   /* field 锚定当前视口（inset:0，不用任何 vh 单位）：画布盒永远等于可见视口，
@@ -219,14 +223,16 @@ const inkData = { locale, altHome, projects: featured };
   :root[data-js="true"] .chapter.is-active .reveal { opacity: 1; transform: none; }
 
   /* ---------------------------- 01 intro：沿用立体斜体字符画 ---------------------------- */
+  .chapter-intro .chapter-inner { padding-bottom: 64px; }  /* intro 章单独放宽底部：字标下移的余量来源之一，矮屏间距不受损 */
   .chapter-intro { border-bottom: 0; }
   .hero {
     flex: 1; min-height: 0; display: grid;
-    grid-template-rows: 1.72fr auto .50fr; align-items: stretch;
+    /* 首行份额加大：字符画收窄 720px 后整体下移，贴近左下 .lead，上部留给山脊双峰 */
+    grid-template-rows: 2.35fr auto .55fr; align-items: stretch;
   }
   .ascii {
     position: relative;
-    grid-row: 2; align-self: center; width: min(100%, 1200px); margin-left: -.2vw;
+    grid-row: 2; align-self: center; width: min(100%, 720px); margin-left: -.15vw;
     container-type: inline-size;
   }
   .ascii-svg {
@@ -234,7 +240,7 @@ const inkData = { locale, altHome, projects: featured };
     color: var(--ink); opacity: .9;
     transition: color .45s var(--ease), opacity .45s var(--ease);
   }
-  .ascii-svg path { fill: none; stroke: currentColor; stroke-width: .21; stroke-linecap: square; }
+  .ascii-svg path { fill: none; stroke: currentColor; stroke-width: .23; stroke-linecap: square; }
   .ascii-stack { display: none; }
   .hero-foot {
     grid-row: 3; align-self: end; width: 100%;
@@ -263,9 +269,9 @@ const inkData = { locale, altHome, projects: featured };
   /* ---------------------------- 02 work ---------------------------- */
   .chapter-work {
     background: linear-gradient(180deg,
-      color-mix(in srgb, var(--paper) 90%, transparent) 0%,
-      color-mix(in srgb, var(--paper) 48%, transparent) 48%,
-      transparent 86%);
+      color-mix(in srgb, var(--paper) 68%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 26%, transparent) 42%,
+      transparent 80%);
   }
   .section-head {
     display: flex; align-items: baseline; justify-content: space-between;
@@ -342,9 +348,9 @@ const inkData = { locale, altHome, projects: featured };
   /* ---------------------------- 03 writing ---------------------------- */
   .chapter-writing {
     background: linear-gradient(180deg,
-      color-mix(in srgb, var(--paper) 90%, transparent) 0%,
-      color-mix(in srgb, var(--paper) 50%, transparent) 50%,
-      transparent 88%);
+      color-mix(in srgb, var(--paper) 68%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 28%, transparent) 42%,
+      transparent 82%);
   }
   .writing-grid {
     flex: 1; min-height: 0; margin-top: clamp(24px, 4vh, 44px);
@@ -392,10 +398,10 @@ const inkData = { locale, altHome, projects: featured };
   .chapter-about {
     border-bottom: 0; color: var(--night-ink);
     background: linear-gradient(90deg,
-      rgba(7,7,7,.94) 0%,
-      rgba(7,7,7,.86) 34%,
-      rgba(7,7,7,.52) 62%,
-      rgba(7,7,7,.26) 100%);
+      rgba(7,7,7,.92) 0%,
+      rgba(7,7,7,.78) 32%,
+      rgba(7,7,7,.34) 62%,
+      rgba(7,7,7,.10) 100%);
   }
   .hello { font-family: var(--mono); font-size: 14px; letter-spacing: .12em; color: var(--night-muted); }
   .about-grid {
@@ -571,7 +577,7 @@ const inkData = { locale, altHome, projects: featured };
     .story { gap: 14px; }
     .story-foot { padding: 12px 0 4px; }
     .ascii-one { display: none; }
-    .ascii-stack { display: block; width: min(100%, 82cqw); }
+    .ascii-stack { display: block; width: min(100%, 66cqw); }
     .hero { gap: 26px; padding-bottom: 0; }
     .meta { gap: 12px; font-size: 10px; }
     .section-title { font-size: 27px; }
@@ -657,7 +663,8 @@ const inkData = { locale, altHome, projects: featured };
   <section class="chapter chapter-intro" id="intro" data-chapter aria-labelledby="intro-title">
     <div class="chapter-inner">
       <div class="hero">
-        <h1 class="ascii reveal" id="intro-title" aria-label={site.name}>
+        <h1 class="ascii reveal" id="intro-title">
+          <span class="sr-only">{site.name} · {site.brand} — {site.description[locale]}</span>
           <svg class="ascii-svg ascii-one" viewBox="0 0 66 14" aria-hidden="true" focusable="false"><path d="M1.00 1.82L2.00 1.82 M2.00 1.82L3.00 1.82 M3.00 1.82L4.00 1.82 M11.00 1.82L12.00 1.82 M12.00 1.82L13.00 1.82 M13.00 1.82L14.00 1.82 M14.00 1.82L15.00 1.82 M15.00 1.82L16.00 1.82 M16.00 1.82L17.00 1.82 M17.00 1.82L18.00 1.82 M21.00 1.82L22.00 1.82 M22.00 1.82L23.00 1.82 M23.00 1.82L24.00 1.82 M24.00 1.82L25.00 1.82 M25.00 1.82L26.00 1.82 M26.00 1.82L27.00 1.82 M27.00 1.82L28.00 1.82 M28.00 1.82L29.00 1.82 M31.00 1.82L32.00 1.82 M32.00 1.82L33.00 1.82 M33.00 1.82L34.00 1.82 M34.00 1.82L35.00 1.82 M35.00 1.82L36.00 1.82 M36.00 1.82L37.00 1.82 M37.00 1.82L38.00 1.82 M38.00 1.82L39.00 1.82 M42.00 1.82L43.00 1.82 M43.00 1.82L44.00 1.82 M44.00 1.82L45.00 1.82 M47.00 1.82L48.00 1.82 M48.00 1.82L49.00 1.82 M53.00 1.82L54.00 1.82 M54.00 1.82L55.00 1.82 M55.00 1.82L56.00 1.82 M58.00 1.82L59.00 1.82 M59.00 1.82L60.00 1.82 M60.00 1.82L61.00 1.82 M0.00 2.00L0.00 3.64 M1.09 2.00L1.91 3.64 M4.09 2.00L4.91 3.64 M10.00 2.00L10.00 3.64 M11.09 2.00L11.91 3.64 M14.00 3.82L15.00 3.82 M15.00 3.82L16.00 3.82 M16.00 3.82L17.00 3.82 M18.09 2.00L18.91 3.64 M20.00 2.00L20.00 3.64 M21.09 2.00L21.91 3.64 M25.00 3.82L26.00 3.82 M26.00 3.82L27.00 3.82 M29.09 2.00L29.91 3.64 M30.00 2.00L30.00 3.64 M31.09 2.00L31.91 3.64 M35.00 3.82L36.00 3.82 M36.00 3.82L37.00 3.82 M37.00 3.82L38.00 3.82 M40.09 2.00L40.91 3.64 M41.00 2.00L41.00 3.64 M42.09 2.00L42.91 3.64 M45.09 2.00L45.91 3.64 M46.00 2.00L46.00 3.64 M47.09 2.00L47.91 3.64 M50.09 2.00L50.91 3.64 M52.00 2.00L52.00 3.64 M53.09 2.00L53.91 3.64 M56.09 2.00L56.91 3.64 M57.00 2.00L57.00 3.64 M58.09 2.00L58.91 3.64 M61.09 2.00L61.91 3.64 M0.09 4.00L0.91 5.64 M2.09 4.00L2.91 5.64 M5.09 4.00L5.91 5.64 M10.09 4.00L10.91 5.64 M12.09 4.00L12.91 5.64 M16.00 5.82L17.00 5.82 M17.00 5.82L18.00 5.82 M18.91 4.00L18.09 5.64 M19.00 4.00L19.00 5.64 M20.09 4.00L20.91 5.64 M22.09 4.00L22.91 5.64 M25.09 4.00L25.91 5.64 M26.00 4.00L26.00 5.64 M27.09 4.00L27.91 5.64 M30.09 4.00L30.91 5.64 M32.09 4.00L32.91 5.64 M35.09 4.00L35.91 5.64 M36.09 4.00L36.91 5.64 M38.09 4.00L38.91 5.64 M41.09 4.00L41.91 5.64 M43.09 4.00L43.91 5.64 M46.09 4.00L46.91 5.64 M47.91 4.00L47.09 5.64 M50.91 4.00L50.09 5.64 M51.00 4.00L51.00 5.64 M52.09 4.00L52.91 5.64 M54.09 4.00L54.91 5.64 M57.09 4.00L57.91 5.64 M58.09 4.00L58.91 5.64 M59.09 4.00L59.91 5.64 M62.09 4.00L62.91 5.64 M1.09 6.00L1.91 7.64 M3.09 6.00L3.91 7.64 M6.09 6.00L6.91 7.64 M11.09 6.00L11.91 7.64 M13.09 6.00L13.91 7.64 M16.09 6.00L16.91 7.64 M17.00 7.82L18.00 7.82 M18.00 6.00L18.00 7.64 M19.91 6.00L19.09 7.64 M20.00 7.82L21.00 7.82 M21.09 6.00L21.91 7.64 M23.09 6.00L23.91 7.64 M27.00 7.82L28.00 7.82 M28.00 7.82L29.00 7.82 M31.09 6.00L31.91 7.64 M33.09 6.00L33.91 7.64 M36.09 6.00L36.91 7.64 M37.09 6.00L37.91 7.64 M39.09 6.00L39.91 7.64 M42.09 6.00L42.91 7.64 M44.09 6.00L44.91 7.64 M48.00 7.82L49.00 7.82 M49.00 7.82L50.00 7.82 M50.00 7.82L51.00 7.82 M53.09 6.00L53.91 7.64 M55.09 6.00L55.91 7.64 M58.09 6.00L58.91 7.64 M59.09 6.00L59.91 7.64 M60.09 6.00L60.91 7.64 M63.09 6.00L63.91 7.64 M2.09 8.00L2.91 9.64 M4.09 8.00L4.91 9.64 M7.09 8.00L7.91 9.64 M8.00 9.82L9.00 9.82 M9.00 9.82L10.00 9.82 M10.00 9.82L11.00 9.82 M11.00 9.82L12.00 9.82 M12.09 8.00L12.91 9.64 M14.09 8.00L14.91 9.64 M17.09 8.00L17.91 9.64 M18.00 9.82L19.00 9.82 M19.00 8.00L19.00 9.64 M20.09 8.00L20.91 9.64 M22.09 8.00L22.91 9.64 M24.09 8.00L24.91 9.64 M27.09 8.00L27.91 9.64 M29.09 8.00L29.91 9.64 M32.09 8.00L32.91 9.64 M34.09 8.00L34.91 9.64 M37.09 8.00L37.91 9.64 M38.09 8.00L38.91 9.64 M40.09 8.00L40.91 9.64 M43.09 8.00L43.91 9.64 M45.09 8.00L45.91 9.64 M48.09 8.00L48.91 9.64 M49.09 8.00L49.91 9.64 M51.09 8.00L51.91 9.64 M54.09 8.00L54.91 9.64 M56.09 8.00L56.91 9.64 M59.09 8.00L59.91 9.64 M60.09 8.00L60.91 9.64 M61.09 8.00L61.91 9.64 M64.09 8.00L64.91 9.64 M3.09 10.00L3.91 11.64 M5.09 10.00L5.91 11.64 M6.00 11.82L7.00 11.82 M7.00 11.82L8.00 11.82 M8.00 11.82L9.00 11.82 M9.00 11.82L10.00 11.82 M10.00 11.82L11.00 11.82 M11.00 11.82L12.00 11.82 M12.00 11.82L13.00 11.82 M13.09 10.00L13.91 11.64 M15.09 10.00L15.91 11.64 M16.00 11.82L17.00 11.82 M17.00 11.82L18.00 11.82 M18.00 11.82L19.00 11.82 M19.00 11.82L20.00 11.82 M20.00 11.82L21.00 11.82 M21.00 11.82L22.00 11.82 M22.00 11.82L23.00 11.82 M23.09 10.00L23.91 11.64 M25.09 10.00L25.91 11.64 M26.00 11.82L27.00 11.82 M27.00 11.82L28.00 11.82 M28.09 10.00L28.91 11.64 M30.09 10.00L30.91 11.64 M31.00 11.82L32.00 11.82 M32.00 11.82L33.00 11.82 M33.09 10.00L33.91 11.64 M35.09 10.00L35.91 11.64 M36.00 11.82L37.00 11.82 M37.00 11.82L38.00 11.82 M38.09 10.00L38.91 11.64 M39.09 10.00L39.91 11.64 M41.09 10.00L41.91 11.64 M42.00 11.82L43.00 11.82 M43.00 11.82L44.00 11.82 M44.09 10.00L44.91 11.64 M46.09 10.00L46.91 11.64 M47.00 11.82L48.00 11.82 M48.00 11.82L49.00 11.82 M49.09 10.00L49.91 11.64 M50.09 10.00L50.91 11.64 M52.09 10.00L52.91 11.64 M53.00 11.82L54.00 11.82 M54.00 11.82L55.00 11.82 M55.09 10.00L55.91 11.64 M57.09 10.00L57.91 11.64 M58.00 11.82L59.00 11.82 M59.00 11.82L60.00 11.82 M60.00 11.82L61.00 11.82 M61.00 11.82L62.00 11.82 M62.00 11.82L63.00 11.82 M63.00 11.82L64.00 11.82 M64.00 11.82L65.00 11.82 M65.09 10.00L65.91 11.64 M4.09 12.00L4.91 13.64 M5.00 12.00L5.00 13.64 M6.00 13.82L7.00 13.82 M7.00 13.82L8.00 13.82 M8.00 13.82L9.00 13.82 M9.00 13.82L10.00 13.82 M10.00 13.82L11.00 13.82 M11.00 13.82L12.00 13.82 M12.00 13.82L13.00 13.82 M13.00 12.00L13.00 13.64 M14.09 12.00L14.91 13.64 M15.00 12.00L15.00 13.64 M16.00 13.82L17.00 13.82 M17.00 13.82L18.00 13.82 M18.00 13.82L19.00 13.82 M19.00 13.82L20.00 13.82 M20.00 13.82L21.00 13.82 M21.00 13.82L22.00 13.82 M22.00 13.82L23.00 13.82 M23.00 12.00L23.00 13.64 M24.09 12.00L24.91 13.64 M25.00 12.00L25.00 13.64 M26.00 13.82L27.00 13.82 M27.00 13.82L28.00 13.82 M28.00 12.00L28.00 13.64 M29.09 12.00L29.91 13.64 M30.00 12.00L30.00 13.64 M31.00 13.82L32.00 13.82 M32.00 13.82L33.00 13.82 M33.00 12.00L33.00 13.64 M34.09 12.00L34.91 13.64 M35.00 12.00L35.00 13.64 M36.00 13.82L37.00 13.82 M37.00 13.82L38.00 13.82 M38.00 12.00L38.00 13.64 M40.09 12.00L40.91 13.64 M41.00 12.00L41.00 13.64 M42.00 13.82L43.00 13.82 M43.00 13.82L44.00 13.82 M44.00 12.00L44.00 13.64 M45.09 12.00L45.91 13.64 M46.00 12.00L46.00 13.64 M47.00 13.82L48.00 13.82 M48.00 13.82L49.00 13.82 M49.00 12.00L49.00 13.64 M51.09 12.00L51.91 13.64 M52.00 12.00L52.00 13.64 M53.00 13.82L54.00 13.82 M54.00 13.82L55.00 13.82 M55.00 12.00L55.00 13.64 M56.09 12.00L56.91 13.64 M57.00 12.00L57.00 13.64 M58.00 13.82L59.00 13.82 M59.00 13.82L60.00 13.82 M60.00 13.82L61.00 13.82 M61.00 13.82L62.00 13.82 M62.00 13.82L63.00 13.82 M63.00 13.82L64.00 13.82 M64.00 13.82L65.00 13.82 M65.00 12.00L65.00 13.64"/></svg>
           <svg class="ascii-svg ascii-stack" viewBox="0 0 45 28" aria-hidden="true" focusable="false"><path d="M1.00 1.82L2.00 1.82 M2.00 1.82L3.00 1.82 M3.00 1.82L4.00 1.82 M11.00 1.82L12.00 1.82 M12.00 1.82L13.00 1.82 M13.00 1.82L14.00 1.82 M14.00 1.82L15.00 1.82 M15.00 1.82L16.00 1.82 M16.00 1.82L17.00 1.82 M17.00 1.82L18.00 1.82 M21.00 1.82L22.00 1.82 M22.00 1.82L23.00 1.82 M23.00 1.82L24.00 1.82 M24.00 1.82L25.00 1.82 M25.00 1.82L26.00 1.82 M26.00 1.82L27.00 1.82 M27.00 1.82L28.00 1.82 M28.00 1.82L29.00 1.82 M31.00 1.82L32.00 1.82 M32.00 1.82L33.00 1.82 M33.00 1.82L34.00 1.82 M34.00 1.82L35.00 1.82 M35.00 1.82L36.00 1.82 M36.00 1.82L37.00 1.82 M37.00 1.82L38.00 1.82 M38.00 1.82L39.00 1.82 M0.00 2.00L0.00 3.64 M1.09 2.00L1.91 3.64 M4.09 2.00L4.91 3.64 M10.00 2.00L10.00 3.64 M11.09 2.00L11.91 3.64 M14.00 3.82L15.00 3.82 M15.00 3.82L16.00 3.82 M16.00 3.82L17.00 3.82 M18.09 2.00L18.91 3.64 M20.00 2.00L20.00 3.64 M21.09 2.00L21.91 3.64 M25.00 3.82L26.00 3.82 M26.00 3.82L27.00 3.82 M29.09 2.00L29.91 3.64 M30.00 2.00L30.00 3.64 M31.09 2.00L31.91 3.64 M35.00 3.82L36.00 3.82 M36.00 3.82L37.00 3.82 M37.00 3.82L38.00 3.82 M40.09 2.00L40.91 3.64 M0.09 4.00L0.91 5.64 M2.09 4.00L2.91 5.64 M5.09 4.00L5.91 5.64 M10.09 4.00L10.91 5.64 M12.09 4.00L12.91 5.64 M16.00 5.82L17.00 5.82 M17.00 5.82L18.00 5.82 M18.91 4.00L18.09 5.64 M19.00 4.00L19.00 5.64 M20.09 4.00L20.91 5.64 M22.09 4.00L22.91 5.64 M25.09 4.00L25.91 5.64 M26.00 4.00L26.00 5.64 M27.09 4.00L27.91 5.64 M30.09 4.00L30.91 5.64 M32.09 4.00L32.91 5.64 M35.09 4.00L35.91 5.64 M36.09 4.00L36.91 5.64 M38.09 4.00L38.91 5.64 M41.09 4.00L41.91 5.64 M1.09 6.00L1.91 7.64 M3.09 6.00L3.91 7.64 M6.09 6.00L6.91 7.64 M11.09 6.00L11.91 7.64 M13.09 6.00L13.91 7.64 M16.09 6.00L16.91 7.64 M17.00 7.82L18.00 7.82 M18.00 6.00L18.00 7.64 M19.91 6.00L19.09 7.64 M20.00 7.82L21.00 7.82 M21.09 6.00L21.91 7.64 M23.09 6.00L23.91 7.64 M27.00 7.82L28.00 7.82 M28.00 7.82L29.00 7.82 M31.09 6.00L31.91 7.64 M33.09 6.00L33.91 7.64 M36.09 6.00L36.91 7.64 M37.09 6.00L37.91 7.64 M39.09 6.00L39.91 7.64 M42.09 6.00L42.91 7.64 M2.09 8.00L2.91 9.64 M4.09 8.00L4.91 9.64 M7.09 8.00L7.91 9.64 M8.00 9.82L9.00 9.82 M9.00 9.82L10.00 9.82 M10.00 9.82L11.00 9.82 M11.00 9.82L12.00 9.82 M12.09 8.00L12.91 9.64 M14.09 8.00L14.91 9.64 M17.09 8.00L17.91 9.64 M18.00 9.82L19.00 9.82 M19.00 8.00L19.00 9.64 M20.09 8.00L20.91 9.64 M22.09 8.00L22.91 9.64 M24.09 8.00L24.91 9.64 M27.09 8.00L27.91 9.64 M29.09 8.00L29.91 9.64 M32.09 8.00L32.91 9.64 M34.09 8.00L34.91 9.64 M37.09 8.00L37.91 9.64 M38.09 8.00L38.91 9.64 M40.09 8.00L40.91 9.64 M43.09 8.00L43.91 9.64 M3.09 10.00L3.91 11.64 M5.09 10.00L5.91 11.64 M6.00 11.82L7.00 11.82 M7.00 11.82L8.00 11.82 M8.00 11.82L9.00 11.82 M9.00 11.82L10.00 11.82 M10.00 11.82L11.00 11.82 M11.00 11.82L12.00 11.82 M12.00 11.82L13.00 11.82 M13.09 10.00L13.91 11.64 M15.09 10.00L15.91 11.64 M16.00 11.82L17.00 11.82 M17.00 11.82L18.00 11.82 M18.00 11.82L19.00 11.82 M19.00 11.82L20.00 11.82 M20.00 11.82L21.00 11.82 M21.00 11.82L22.00 11.82 M22.00 11.82L23.00 11.82 M23.09 10.00L23.91 11.64 M25.09 10.00L25.91 11.64 M26.00 11.82L27.00 11.82 M27.00 11.82L28.00 11.82 M28.09 10.00L28.91 11.64 M30.09 10.00L30.91 11.64 M31.00 11.82L32.00 11.82 M32.00 11.82L33.00 11.82 M33.09 10.00L33.91 11.64 M35.09 10.00L35.91 11.64 M36.00 11.82L37.00 11.82 M37.00 11.82L38.00 11.82 M38.09 10.00L38.91 11.64 M39.09 10.00L39.91 11.64 M41.09 10.00L41.91 11.64 M42.00 11.82L43.00 11.82 M43.00 11.82L44.00 11.82 M44.09 10.00L44.91 11.64 M4.09 12.00L4.91 13.64 M5.00 12.00L5.00 13.64 M6.00 13.82L7.00 13.82 M7.00 13.82L8.00 13.82 M8.00 13.82L9.00 13.82 M9.00 13.82L10.00 13.82 M10.00 13.82L11.00 13.82 M11.00 13.82L12.00 13.82 M12.00 13.82L13.00 13.82 M13.00 12.00L13.00 13.64 M14.09 12.00L14.91 13.64 M15.00 12.00L15.00 13.64 M16.00 13.82L17.00 13.82 M17.00 13.82L18.00 13.82 M18.00 13.82L19.00 13.82 M19.00 13.82L20.00 13.82 M20.00 13.82L21.00 13.82 M21.00 13.82L22.00 13.82 M22.00 13.82L23.00 13.82 M23.00 12.00L23.00 13.64 M24.09 12.00L24.91 13.64 M25.00 12.00L25.00 13.64 M26.00 13.82L27.00 13.82 M27.00 13.82L28.00 13.82 M28.00 12.00L28.00 13.64 M29.09 12.00L29.91 13.64 M30.00 12.00L30.00 13.64 M31.00 13.82L32.00 13.82 M32.00 13.82L33.00 13.82 M33.00 12.00L33.00 13.64 M34.09 12.00L34.91 13.64 M35.00 12.00L35.00 13.64 M36.00 13.82L37.00 13.82 M37.00 13.82L38.00 13.82 M38.00 12.00L38.00 13.64 M40.09 12.00L40.91 13.64 M41.00 12.00L41.00 13.64 M42.00 13.82L43.00 13.82 M43.00 13.82L44.00 13.82 M44.00 12.00L44.00 13.64 M1.00 15.82L2.00 15.82 M2.00 15.82L3.00 15.82 M3.00 15.82L4.00 15.82 M6.00 15.82L7.00 15.82 M7.00 15.82L8.00 15.82 M12.00 15.82L13.00 15.82 M13.00 15.82L14.00 15.82 M14.00 15.82L15.00 15.82 M17.00 15.82L18.00 15.82 M18.00 15.82L19.00 15.82 M19.00 15.82L20.00 15.82 M0.00 16.00L0.00 17.64 M1.09 16.00L1.91 17.64 M4.09 16.00L4.91 17.64 M5.00 16.00L5.00 17.64 M6.09 16.00L6.91 17.64 M9.09 16.00L9.91 17.64 M11.00 16.00L11.00 17.64 M12.09 16.00L12.91 17.64 M15.09 16.00L15.91 17.64 M16.00 16.00L16.00 17.64 M17.09 16.00L17.91 17.64 M20.09 16.00L20.91 17.64 M0.09 18.00L0.91 19.64 M2.09 18.00L2.91 19.64 M5.09 18.00L5.91 19.64 M6.91 18.00L6.09 19.64 M9.91 18.00L9.09 19.64 M10.00 18.00L10.00 19.64 M11.09 18.00L11.91 19.64 M13.09 18.00L13.91 19.64 M16.09 18.00L16.91 19.64 M17.09 18.00L17.91 19.64 M18.09 18.00L18.91 19.64 M21.09 18.00L21.91 19.64 M1.09 20.00L1.91 21.64 M3.09 20.00L3.91 21.64 M7.00 21.82L8.00 21.82 M8.00 21.82L9.00 21.82 M9.00 21.82L10.00 21.82 M12.09 20.00L12.91 21.64 M14.09 20.00L14.91 21.64 M17.09 20.00L17.91 21.64 M18.09 20.00L18.91 21.64 M19.09 20.00L19.91 21.64 M22.09 20.00L22.91 21.64 M2.09 22.00L2.91 23.64 M4.09 22.00L4.91 23.64 M7.09 22.00L7.91 23.64 M8.09 22.00L8.91 23.64 M10.09 22.00L10.91 23.64 M13.09 22.00L13.91 23.64 M15.09 22.00L15.91 23.64 M18.09 22.00L18.91 23.64 M19.09 22.00L19.91 23.64 M20.09 22.00L20.91 23.64 M23.09 22.00L23.91 23.64 M3.09 24.00L3.91 25.64 M5.09 24.00L5.91 25.64 M6.00 25.82L7.00 25.82 M7.00 25.82L8.00 25.82 M8.09 24.00L8.91 25.64 M9.09 24.00L9.91 25.64 M11.09 24.00L11.91 25.64 M12.00 25.82L13.00 25.82 M13.00 25.82L14.00 25.82 M14.09 24.00L14.91 25.64 M16.09 24.00L16.91 25.64 M17.00 25.82L18.00 25.82 M18.00 25.82L19.00 25.82 M19.00 25.82L20.00 25.82 M20.00 25.82L21.00 25.82 M21.00 25.82L22.00 25.82 M22.00 25.82L23.00 25.82 M23.00 25.82L24.00 25.82 M24.09 24.00L24.91 25.64 M4.09 26.00L4.91 27.64 M5.00 26.00L5.00 27.64 M6.00 27.82L7.00 27.82 M7.00 27.82L8.00 27.82 M8.00 26.00L8.00 27.64 M10.09 26.00L10.91 27.64 M11.00 26.00L11.00 27.64 M12.00 27.82L13.00 27.82 M13.00 27.82L14.00 27.82 M14.00 26.00L14.00 27.64 M15.09 26.00L15.91 27.64 M16.00 26.00L16.00 27.64 M17.00 27.82L18.00 27.82 M18.00 27.82L19.00 27.82 M19.00 27.82L20.00 27.82 M20.00 27.82L21.00 27.82 M21.00 27.82L22.00 27.82 M22.00 27.82L23.00 27.82 M23.00 27.82L24.00 27.82 M24.00 26.00L24.00 27.64"/></svg>
         </h1>
@@ -766,7 +773,7 @@ const inkData = { locale, altHome, projects: featured };
             : <a class="mail" href="#about" data-demo={t('邮箱占位', 'Email TBD')}>{t('support@leanku.com ', 'support@leanku.com ')}<span class="placeholder">{t('占位', 'TBD')}</span></a>}
         <div class="socials">
           {site.socials.map((s) => <a href={s.href} rel="noreferrer" target="_blank">{s.label}</a>)}
-          <a href="/rss.xml">RSS</a>
+          <a href={locale === 'en' ? '/en/rss.xml' : '/rss.xml'}>RSS</a>
           <a href={aboutPath}>{t('联系页', 'About')}</a>
         </div>
       </div>
@@ -785,7 +792,21 @@ const inkData = { locale, altHome, projects: featured };
 
 <script>
 // @ts-nocheck -- 原型（prototype/v3）整体移植的脚本，保持原型形态，不逐行补类型
-import * as THREE from 'three';
+// 具名导入：tree-shaking 只打包用到的核心类，避免 `import * as THREE` 全量入库（bundle 771KB → 约减半）
+import {
+	WebGLRenderer,
+	ShaderMaterial,
+	Scene,
+	Points,
+	PerspectiveCamera,
+	BufferGeometry,
+	Float32BufferAttribute,
+	Vector2,
+	Group,
+	MathUtils,
+} from 'three';
+// 原型脚本以「命名空间对象」形态把 THREE 传进 startField(THREE)——具名导入后需重组同名空间，调用点零改动
+const THREE = { WebGLRenderer, ShaderMaterial, Scene, Points, PerspectiveCamera, BufferGeometry, Float32BufferAttribute, Vector2, Group, MathUtils };
 /* foliofield · 交互与「山水墨韵」粒子层 */
 const root = document.documentElement;
 root.dataset.js = 'true';
@@ -806,7 +827,8 @@ const small = matchMedia('(max-width: 760px)');
 const state = {
   target: 0, project: 0, targetProject: 0,
   px: 0, py: 0, tx: 0, ty: 0, hover: 0, hoverTarget: 0,
-  dragX: 0, dragY: 0, paused: reduced.matches, lang: DATA.locale, theme: 'system', offsets: [],
+  dragX: 0, dragY: 0, clickX: 0, clickY: 0, clickAge: 99,
+  paused: reduced.matches, lang: DATA.locale, theme: 'system', offsets: [],
 };
 
 /* ---------- toast ---------- */
@@ -942,8 +964,16 @@ addEventListener('resize', () => { measure(); scheduleScroll(); });
 new ResizeObserver(() => { measure(); scheduleScroll(); }).observe(document.body);
 
 /* ---------- pointer ---------- */
-let dragging = false, lastX = 0, lastY = 0;
+let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
+function triggerRipple(clientX, clientY) {
+  const rect = fieldHost.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  state.clickX = ((clientX - rect.left) / rect.width - 0.5) * 2;
+  state.clickY = -((clientY - rect.top) / rect.height - 0.5) * 2;
+  state.clickAge = 0;
+}
 canvas.addEventListener('pointerdown', (event) => {
+  downX = event.clientX; downY = event.clientY;
   if (event.pointerType === 'touch') return;
   dragging = true; lastX = event.clientX; lastY = event.clientY;
   canvas.setPointerCapture(event.pointerId);
@@ -960,9 +990,19 @@ addEventListener('pointermove', (event) => {
     lastX = event.clientX; lastY = event.clientY;
   }
 }, { passive: true });
+addEventListener('pointerup', (event) => {
+  if (Math.hypot(event.clientX - downX, event.clientY - downY) < 8 && !event.target?.closest?.('a, button')) {
+    triggerRipple(event.clientX, event.clientY);
+  }
+});
 ['pointerup', 'pointercancel'].forEach((type) => canvas.addEventListener(type, () => { dragging = false; }));
 root.addEventListener('pointerleave', () => { state.tx = 0; state.ty = 0; state.hoverTarget = 0; });
 canvas.addEventListener('dblclick', () => { state.dragX = 0; state.dragY = 0; });
+addEventListener('projectchange', () => {
+  state.clickX = 0.25;
+  state.clickY = -0.05;
+  state.clickAge = 0;
+});
 
 /* ---------- three.js：「山水墨韵」连续形变叙事 ---------- */
 function hash(s, t) {
@@ -993,11 +1033,11 @@ const sealGlyph = (() => {
     cx.textAlign = 'center'; cx.textBaseline = 'middle';
     cx.fillText(SEAL_GLYPH, N / 2, N / 2 + 6);
     const data = cx.getImageData(0, 0, N, N).data;
-    // 金石残边：笔画边缘（灰度 0.15–0.85）随机侵蚀 ~40%，印味来自残缺
+    // 金石残边：笔画边缘（灰度 0.15–0.85）适度侵蚀 ~26%，保留印味且字形更凝实
     const rng = (i) => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
     for (let i = 0; i < N * N; i++) {
       const g = data[i * 4] / 255;
-      if (g > 0.15 && g < 0.85 && rng(i + 1) < 0.40) data[i * 4] = 0;
+      if (g > 0.15 && g < 0.85 && rng(i + 1) < 0.26) data[i * 4] = 0;
     }
     return (x, y) => {   // x, y ∈ [-1, 1]
       const u = Math.min(N - 1, Math.max(0, Math.round((x * 0.5 + 0.5) * (N - 1))));
@@ -1039,7 +1079,7 @@ const FORMS = [
         + peak(v, 0.66, 0.085, 0.70)
         + peak(v, 0.47, 0.034, -0.18)
         + (fbm(v * 8.5, 2) - 0.5) * 0.17,
-      // L3 近景：前景低脊
+      // L3 近景：前景低脊；山脚延至 −1.05（原 −0.92），坡面扎得更深、峰位不动
       (v) => -0.32 + 0.14 * (v + 1) * 0.5
         + peak(v, 0.44, 0.095, 0.30)
         + peak(v, 0.90, 0.090, 0.20)
@@ -1050,7 +1090,7 @@ const FORMS = [
       (v) => -0.02 - 0.10 * (v + 1) * 0.5,
       (v) => -0.18 - 0.12 * (v + 1) * 0.5,
       (v) => -0.34 - 0.14 * (v + 1) * 0.5,
-      (v) => -0.92 - 0.10 * (v + 1) * 0.5,
+      (v) => -1.05 - 0.10 * (v + 1) * 0.5,
     ];
 
     const lu = Math.min(3.9999, Math.max(0, (t + 1) * 2.0));  // 0..4
@@ -1096,33 +1136,33 @@ const FORMS = [
     const ph = seg * 2.39;
     // 每条线的行笔曲线：双正弦叠加 + 缓慢爬升（书卷自左向右展开）
     const flow = Math.sin(s * 2.6 + ph) * 0.16 + Math.sin(s * 4.7 + ph * 1.7) * 0.07 + 0.10 * s;
-    // 横向高斯收窄成线；每条线粗细不一
-    const width = 0.10 + 0.05 * Math.sin(seg * 1.7);
-    const y = lanes[seg] * 0.95 + flow + across * width + (b - 0.5) * 0.035;
+    // 横向高斯收窄成线；笔线更凝练，轮廓干脆
+    const width = 0.072 + 0.036 * Math.sin(seg * 1.7);
+    const y = lanes[seg] * 0.95 + flow + across * width + (b - 0.5) * 0.025;
     return [s * 2.75, y, t * 1.15];
   },
   // 3 · 朱砂方印：直角硬边框带 + 中央 SEAL_GLYPH 印文笔画；印外散成星尘（呼应"聚拢星尘"）
   (s, t) => {
     const a = hash(s * 1.9, t * 2.3);
     const b = hash(t * 3.3, s * 4.1);
-    // 目标区域密度：直角边框带（0.88 ± 0.14）∪ 文字笔画
+    // 目标区域密度：直角边框带（0.88 ± 0.13）∪ 文字笔画
     const e = Math.max(Math.abs(s), Math.abs(t));
-    const border = Math.min(1, Math.max(0, (0.14 - Math.abs(e - 0.88)) / 0.10));
+    const border = Math.min(1, Math.max(0, (0.13 - Math.abs(e - 0.88)) / 0.09));
     const glyph = sealGlyph(s * 0.72, t * 0.72);
     const d = Math.max(border, glyph);
     if (d > 0.45) {
-      // 印内核心：原位 + 轻微浮雕抖动，笔画内更贴、边框上稍散
-      const jit = 0.012 + 0.02 * (1.0 - d);
-      return [s + (a - 0.5) * jit, t + (b - 0.5) * jit, (a - 0.5) * 0.10];
+      // 印内核心：原位 + 微小浮雕抖动，笔画轮廓更扎实
+      const jit = 0.008 + 0.014 * (1.0 - d);
+      return [s + (a - 0.5) * jit, t + (b - 0.5) * jit, (a - 0.5) * 0.08];
     }
     if (d > 0.15) {
-      // 笔画/边框边缘羽化：散得更开一点
-      return [s + (a - 0.5) * 0.06, t + (b - 0.5) * 0.06, (a - 0.5) * 0.16];
+      // 笔画/边框边缘羽化：适度收敛避免轮廓糊散
+      return [s + (a - 0.5) * 0.04, t + (b - 0.5) * 0.04, (a - 0.5) * 0.12];
     }
-    // 印外与印内空区：印内空区留一成作印底肌理（z 后撤压暗），其余散成星尘
+    // 印外与印内空区：印内空区留极少肌理（z 后撤压暗），其余散成星尘
     const inside = Math.max(Math.abs(s), Math.abs(t)) < 0.90;
-    if (inside && b < 0.10) {
-      return [s + (a - 0.5) * 0.05, t + (b - 0.5) * 0.05, -0.14 + (a - 0.5) * 0.06];
+    if (inside && b < 0.06) {
+      return [s + (a - 0.5) * 0.04, t + (b - 0.5) * 0.04, -0.14 + (a - 0.5) * 0.05];
     }
     const ang = Math.atan2(t, s) + (a - 0.5) * 0.18;
     const far = b > 0.32 || inside;
@@ -1132,16 +1172,16 @@ const FORMS = [
 ];
 
 const POSES = [
-  { x: 0.16, y: 0.46, s: 1.12, rx: 0.25, ry: -0.20, rz: 0.02, a: 0.78 },
-  { x: 0.58, y: -1.10, s: 0.90, rx: 0.50, ry: -0.24, rz: 0.04, a: 0.52 },
-  { x: 0.75, y: -0.35, s: 0.92, rx: 0.12, ry: -0.14, rz: -0.03, a: 0.52 },
-  { x: 0.92, y: -0.10, s: 0.80, rx: 0.14, ry: -0.26, rz: -0.06, a: 0.50 },
+  { x: 0.16, y: 0.46, s: 1.12, rx: 0.25, ry: -0.20, rz: 0.02, a: 0.86 },
+  { x: 0.58, y: -1.10, s: 0.90, rx: 0.50, ry: -0.24, rz: 0.04, a: 0.72 },
+  { x: 0.75, y: -0.35, s: 0.92, rx: 0.12, ry: -0.14, rz: -0.03, a: 0.72 },
+  { x: 0.92, y: -0.10, s: 0.80, rx: 0.14, ry: -0.26, rz: -0.06, a: 0.76 },
 ];
 const MOBILE_POSES = [
-  { x: 0.04, y: -1.78, s: 0.82, rx: 0.25, ry: -0.22, rz: 0.02, a: 0.58 },
-  { x: 0.0, y: -0.55, s: 0.75, rx: 0.30, ry: -0.22, rz: 0.03, a: 0.58 },
-  { x: 0.0, y: -0.05, s: 1.12, rx: 0.14, ry: -0.16, rz: -0.02, a: 0.60 },
-  { x: 0.42, y: -0.78, s: 0.68, rx: 0.16, ry: -0.22, rz: -0.04, a: 0.64 },
+  { x: 0.04, y: -1.78, s: 0.82, rx: 0.25, ry: -0.22, rz: 0.02, a: 0.72 },
+  { x: 0.0, y: -0.55, s: 0.75, rx: 0.30, ry: -0.22, rz: 0.03, a: 0.70 },
+  { x: 0.0, y: -0.05, s: 1.12, rx: 0.14, ry: -0.16, rz: -0.02, a: 0.72 },
+  { x: 0.42, y: -0.78, s: 0.68, rx: 0.16, ry: -0.22, rz: -0.04, a: 0.78 },
 ];
 
 const VERTEX = `
@@ -1155,23 +1195,34 @@ const VERTEX = `
   attribute vec2 fieldUV;
   uniform float uProgress;
   uniform float uTime;
+  uniform float uIntroAnim;
+  uniform float uProjectPhase;
   uniform float uPixelRatio;
   uniform float uSizeMul;
   uniform float uHover;
   uniform float uFadeAmount;
   uniform float uSeal;
-  uniform vec2 uPointer;
+  uniform vec2 uTrail0;
+  uniform vec2 uTrail1;
+  uniform vec2 uTrail2;
+  uniform vec2 uTrail3;
+  uniform vec2 uClickPos;
+  uniform float uClickAge;
   uniform vec2 uResolution;
   varying float vLight;
   varying float vDepth;
   varying float vScatter;
+  varying float vRipple;
   varying float vFade;
   varying float vGrain;
   varying float vCinnabar;
   varying float vShade;
   varying float vIntro;
+  varying float vMist;
   void main() {
     float seed = fract(sin(dot(fieldUV, vec2(127.1, 311.7))) * 43758.5453);
+    float a2 = fract(sin(dot(fieldUV, vec2(269.5, 183.3))) * 43758.5453);
+    float a3 = fract(sin(dot(fieldUV, vec2(419.2, 371.9))) * 43758.5453);
     float segment = floor(uProgress);
     float phase = fract(uProgress);
     // 化墨式过渡：每点按 seed 延迟出发（0~38% 相位差），全体仍同时到位；中段不再糊成一团
@@ -1181,15 +1232,22 @@ const VERTEX = `
     vec3 point;
     float shade;
     float dustW = 0.0;   // 星尘阶段权重（方印入场编排用）
-    if (segment < 1.0) { point = mix(position, form1, sp); shade = mix(shade0, shade1, sp); }
-    else if (segment < 2.0) { point = mix(form1, form2, sp); shade = mix(shade1, shade2, sp); }
-    else {
+    if (segment < 1.0) {
+      point = mix(position, form1, sp);
+      shade = mix(shade0, shade1, sp);
+      // 形变中段加入旋涡弧线，避免僵硬直线穿过画面
+      float swirl = sin(sp * 3.14159265);
+      point.xy += vec2(cos(seed * 6.283185 + fieldUV.y * 2.4), sin(seed * 6.283185 + fieldUV.x * 2.4)) * swirl * 0.14;
+    } else if (segment < 2.0) {
+      point = mix(form1, form2, sp);
+      shade = mix(shade1, shade2, sp);
+      float swirl = sin(sp * 3.14159265);
+      point.xy += vec2(cos(seed * 6.283185 + fieldUV.y * 2.1), sin(seed * 6.283185 + fieldUV.x * 2.1)) * swirl * 0.15;
+    } else {
       // 行云 → 星尘 → 聚拢成印：方印的两段式入场
       // 前段散作围绕印位的弥散星尘（椭圆云 + 慢速涡旋），后段按 seed 相位差聚拢盖印
       float s1 = smoothstep(0.0, 1.0, clamp(sp3 / 0.42, 0.0, 1.0));
       float s2 = smoothstep(0.0, 1.0, clamp((sp3 - 0.52) / 0.48, 0.0, 1.0));
-      float a2 = fract(sin(dot(fieldUV, vec2(269.5, 183.3))) * 43758.5453);
-      float a3 = fract(sin(dot(fieldUV, vec2(419.2, 371.9))) * 43758.5453);
       float ang = seed * 6.2831853 + uTime * (0.05 + a2 * 0.14);
       float rad = 0.50 + a2 * 1.20;
       vec3 dust = form3 + vec3(cos(ang) * rad * 1.55, sin(ang) * rad * 0.95, (a3 - 0.5) * 0.9)
@@ -1200,28 +1258,72 @@ const VERTEX = `
     }
     vShade = shade;
 
+    // 首屏开卷聚拢入场：由散落微尘落笔聚拢成双峰山脊
+    float introWeight = 1.0 - smoothstep(0.0, 0.72, uProgress);
+    float settle = 1.0 - uIntroAnim;
+    if (settle > 0.001) {
+      float gather = clamp((uIntroAnim - seed * 0.28) / 0.72, 0.0, 1.0);
+      float gEase = 1.0 - (1.0 - gather) * (1.0 - gather) * (1.0 - gather);
+      float disp = (1.0 - gEase) * introWeight;
+      point += vec3(
+        cos(seed * 41.0) * 0.38,
+        0.18 + sin(seed * 29.0) * 0.28,
+        (a3 - 0.5) * 0.65
+      ) * disp;
+    }
+
+    // 梯田与行云章节的有机律动（提前到投影前，使空间位置随之起伏）
+    float terrW = 1.0 - smoothstep(0.35, 1.0, abs(uProgress - 1.0));
+    float cloudW = 1.0 - smoothstep(0.35, 1.0, abs(uProgress - 2.0));
+    if (terrW > 0.001) {
+      point.y += sin(fieldUV.x * 2.0 + uProjectPhase * 1.15) * 0.045 * terrW;
+    }
+    if (cloudW > 0.001) {
+      point.x += sin(uTime * 0.22 + fieldUV.y * 3.0) * 0.055 * cloudW;
+      point.y += sin(fieldUV.x * 2.6 - uTime * 0.42 + fieldUV.y * 2.0) * 0.036 * cloudW;
+    }
+
     point.z += sin(fieldUV.x * 3.1 + fieldUV.y * 2.3 + uTime * 0.28) * 0.042;
 
     vec4 viewPosition = modelViewMatrix * vec4(point, 1.0);
     vec4 projected = projectionMatrix * viewPosition;
     vec2 ndc = projected.xy / projected.w;
 
-    vec2 delta = (ndc - uPointer) * uResolution * 0.5;
+    // 4 节点指针拖尾散射：主光标 + 3 个阻尼滞留尾迹，如毛笔轻拂烟云
     float radius = min(155.0, uResolution.x * 0.2);
-    vScatter = pow(1.0 - smoothstep(0.0, radius, length(delta)), 1.45) * uHover;
+    vec2 d0 = (ndc - uTrail0) * uResolution * 0.5;
+    vec2 d1 = (ndc - uTrail1) * uResolution * 0.5;
+    vec2 d2 = (ndc - uTrail2) * uResolution * 0.5;
+    vec2 d3 = (ndc - uTrail3) * uResolution * 0.5;
+    float s0 = 1.0 - smoothstep(0.0, radius, length(d0));
+    float s1 = (1.0 - smoothstep(0.0, radius * 0.88, length(d1))) * 0.68;
+    float s2 = (1.0 - smoothstep(0.0, radius * 0.76, length(d2))) * 0.42;
+    float s3 = (1.0 - smoothstep(0.0, radius * 0.64, length(d3))) * 0.24;
+    float trailAmt = max(max(s0, s1), max(s2, s3));
+    vScatter = pow(max(0.0, trailAmt), 1.45) * uHover;
     vec2 scatter = vec2(cos(seed * 6.283185), sin(seed * 6.283185));
-    vec2 outward = normalize(delta + scatter * 0.1);
+    vec2 outward = normalize(d0 + scatter * 0.1);
     vec2 push = (outward * (34.0 + seed * 28.0) + scatter * 18.0) * vScatter;
+
+    // 点击 / 轻触水墨涟漪 & 作品切换脉冲
+    vRipple = 0.0;
+    if (uClickAge < 1.8) {
+      vec2 cd = (ndc - uClickPos) * uResolution * 0.5;
+      float cDist = length(cd);
+      float waveR = uClickAge * 520.0;
+      float ring = exp(-pow((cDist - waveR) / 76.0, 2.0)) * exp(-uClickAge * 1.85);
+      vRipple = ring;
+      vec2 waveDir = normalize(cd + scatter * 0.08);
+      push += waveDir * ring * (26.0 + seed * 14.0);
+    }
+
     viewPosition.xy += push * 2.0 / uResolution * -viewPosition.z
       / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
 
     gl_Position = projectionMatrix * viewPosition;
 
-    // 首屏：只沿 y 压一条宽羽化的软带，不再用矩形框在云里挖洞
-    float introWeight = 1.0 - smoothstep(0.0, 0.72, uProgress);
-    // 字标所在的横向带（ndc.y ≈ -0.214）：只留极少数点。注意必须"删点"而不是降 alpha，
-    // 否则密集点叠加之后照样糊成一条黑带
-    float clearZone = introWeight * (1.0 - smoothstep(0.04, 0.30, abs(ndc.y + 0.34)));
+    // 字标下移后避让带中心同步下移（ndc.y+0.37→+0.42，900px 视口基准，高矮屏近似同步）
+    float clearZone = introWeight * (1.0 - smoothstep(0.03, 0.21, abs(ndc.y + 0.42)));
 
     vLight = 0.5 + 0.5 * sin(fieldUV.x * 2.5 - fieldUV.y * 1.8 - uTime * 0.32);
     // 首屏山脉要铺到画外，边缘淡出起点必须外推，否则左右两端会被提前掐空
@@ -1244,78 +1346,83 @@ const VERTEX = `
     // 沟壑：沿坡下垂的明暗细条
     float gullyWave = 0.5 + 0.5 * sin(fieldUV.x * 62.0 + ld * 2.4);
     float gullyMix = introWeight * smoothstep(0.02, 0.38, ld);
-    // 远近层次主要交给 vDepth（真实 z 距离）；这里只留层间墨差，最前层是山脚淡雾
-    float layerTone = mix(0.52, 1.0, lId / 3.0);
-    layerTone *= 1.0 - 0.62 * step(2.5, lId);
-    // 各层不同的左侧消失点：山从左下角整体退场，把 Leanku 让出来
-    float x0 = -0.20, x1 = 0.15;
-    if (lId > 0.5) { x0 = -0.30; x1 = 0.06; }
-    if (lId > 1.5) { x0 = -0.40; x1 = 0.02; }
-    if (lId > 2.5) { x0 = -0.55; x1 = -0.10; }
+    // 远近层次主要交给 vDepth（真实 z 距离）；提高远山底墨保证轮廓分明，前景保留山脚淡雾
+    float layerTone = mix(0.64, 1.0, lId / 3.0);
+    layerTone *= 1.0 - 0.52 * step(2.5, lId);
+    // 配合 720px 题签字标，左退起点往左回拉，释放左侧山脚轮廓
+    float x0 = -0.32, x1 = 0.04;
+    if (lId > 0.5) { x0 = -0.40; x1 = -0.04; }
+    if (lId > 1.5) { x0 = -0.50; x1 = -0.10; }
+    if (lId > 2.5) { x0 = -0.62; x1 = -0.18; }
     // 左侧不归零：留 15% 墨量做底，山影向左淡淡延伸出画
     float leftTrim = mix(0.15, 1.0, smoothstep(x0, x1, fieldUV.x));
 
     ink = mix(1.0,
       body
       * mix(1.0, thin, smoothstep(0.26, 0.86, ld))
-      * mix(1.0, mix(0.40, 1.15, gullyWave), gullyMix)
-      * (1.0 + crest * 0.50)
+      * mix(1.0, mix(0.45, 1.18, gullyWave), gullyMix)
+      * (1.0 + crest * 0.65)
       * layerTone
       * leftTrim,
       introWeight);
     vFade = edgeFade * ink;
 
-    // 梯田章：坎缘（量化边界）点密深、台面点稀 + 平行等高细纹 —— 线面分明
+    // 梯田章：坎缘（量化边界）收紧并提浓、台面点稀 + 平行等高细纹 —— 线面利落分明
     float terrEdge = 0.0;
     float terrCull = 0.0;   // 台面抽稀：超过阈值就删点
     float terrFlat = 0.0;   // 台面（非坎缘）区域，供水面反光取样
-    float terrW = 1.0 - smoothstep(0.35, 1.0, abs(uProgress - 1.0));
     if (terrW > 0.001) {
-      float rawH2 = sin(fieldUV.x * 2.6 + fieldUV.y * 1.8) * 0.45
+      float rawH2 = sin(fieldUV.x * 2.6 + fieldUV.y * 1.8 + uProjectPhase * 0.35) * 0.45
                   + cos(fieldUV.x * 1.4 - fieldUV.y * 2.2) * 0.35;
       float fq = fract((rawH2 + 1.0) * 7.0);
-      float edge = 1.0 - smoothstep(0.0, 0.16, min(fq, 1.0 - fq));   // 0 = 坎缘
+      float edge = 1.0 - smoothstep(0.0, 0.13, min(fq, 1.0 - fq));   // 0 = 坎缘
       terrEdge = edge * terrW;
       terrFlat = terrW * (1.0 - edge);
-      vFade *= mix(1.0, mix(0.38, 1.45, edge), terrW);
+      vFade *= mix(1.0, mix(0.32, 1.55, edge), terrW);
       // 台面耕作层肌理：条纹严格平行于等高线（iso 线即 rawH 常数线）
       float contourTex = 0.82 + 0.18 * sin(rawH2 * 46.0);
       vFade *= mix(1.0, contourTex, terrW * (1.0 - edge));
       // 台面只留约一半点，坎缘全保留
-      terrCull = terrW * (1.0 - edge) * 0.52 * step(0.45, fract(seed * 13.7));
+      terrCull = terrW * (1.0 - edge) * 0.56 * step(0.42, fract(seed * 13.7));
     }
 
-    // 行云章：沿线飞白 —— 疏密相间，笔画才有行笔节奏
-    float cloudW = 1.0 - smoothstep(0.35, 1.0, abs(uProgress - 2.0));
+    // 行云章：沿线飞白缓慢向右平流 —— 疏密相间，笔画干脆有节奏
     if (cloudW > 0.001) {
-      float dash = 0.5 + 0.5 * sin(fieldUV.x * 11.0 + sin(fieldUV.y * 37.0) * 2.6);
-      vFade *= mix(1.0, 0.30 + 0.85 * dash, cloudW);
+      float dash = 0.5 + 0.5 * sin(fieldUV.x * 11.0 - uTime * 0.55 + sin(fieldUV.y * 37.0) * 2.6);
+      vFade *= mix(1.0, 0.24 + 0.90 * dash, cloudW);
     }
     // 星尘期：粒子明暗闪烁——弥散尘埃的呼吸感，聚拢后恢复常态
-    vFade *= mix(1.0, 0.38 + 0.62 * (0.5 + 0.5 * sin(uTime * 2.1 + seed * 43.0)), dustW);
+    vFade *= mix(1.0, 0.42 + 0.58 * (0.5 + 0.5 * sin(uTime * 2.1 + seed * 43.0)), dustW);
     vDepth = smoothstep(-10.0, -5.0, viewPosition.z);
 
-    float accentDot = step(0.84, seed) * 0.75;
-    // 颗粒对比拉宽：最淡的点只有 1/4 墨量，点绘的脆感来自"每个点都不一样"
-    float grain = fract(sin(dot(fieldUV, vec2(269.5, 183.3))) * 43758.5453);
-    vGrain = mix(0.25, 1.30, grain);
-    // 梯田水面反光：台面上极少数点提亮放大，像田里反光的水面
-    float glint = step(0.978, grain) * terrFlat;
-    vGrain *= 1.0 + glint * 0.9;
-    // 朱砂点睛：方印章 ~2.8% 的粒子染红；星尘尘埃期不显红，聚拢盖印时才落朱砂
-    vCinnabar = step(0.972, grain) * uSeal * (1.0 - dustW);
-    // 点径强随机 1.1–2.3（更细），辅以少量调制
-    // uSizeMul 只随首屏权重生效：山形需要大点补密度，梯田/星尘靠细点保边缘锐度
-    // （大点软边叠加会糊成灰雾，故第二章节起退回原始点径）
-    gl_PointSize = (1.00 + seed * 1.10
-      + vLight * mix(0.85, 0.30, introWeight)
-      + vDepth * 0.55
-      + accentDot * mix(1.0, 0.55, introWeight)
-      + vScatter * 0.70
-      + crest * mix(0.75, 0.45, introWeight)
-      + terrEdge * 0.80
-      + glint * 1.30
-      - dustW * 0.30) * uPixelRatio * mix(1.0, uSizeMul, introWeight);
+    float accentDot = step(0.84, seed) * 0.55;
+    // 颗粒对比拉宽同时抬高下限，保证单点凝实不发虚；粒子减量后下限再抬一档（0.52→0.62）
+    vGrain = mix(0.62, 1.35, a2);
+    // 梯田水面反光：台面上极少数点随时间闪烁提亮放大，像田里反光的碎金水面
+    float shimmer = 0.5 + 0.5 * sin(uTime * 1.55 + seed * 57.0);
+    float glint = step(0.972, a2) * terrFlat * (0.25 + 0.75 * shimmer * shimmer * shimmer);
+    vGrain *= 1.0 + glint * 1.15;
+    // 朱砂点睛：方印章 ~4.5% 的粒子染红；星尘尘埃期不显红，聚拢盖印时才落朱砂
+    vCinnabar = step(0.955, a2) * uSeal * (1.0 - dustW);
+
+    // 清晰水墨版：仅在首屏山脚最底部保留 ~2.5% 轻量烟雾，其余全部保持细锐颗粒
+    float mistZone = introWeight * smoothstep(0.58, 0.96, ld);
+    vMist = step(0.975, fract(seed * 19.3)) * mistZone * (1.0 - vCinnabar);
+
+    // 细颗粒 + 高实度（1.0–2.8px）：粒子减量后适度加粗点径补墨量——
+    // 墨靠"实而大"的密度语言补回，不走低 alpha 叠积的灰雾老路
+    float baseSize = 1.0 + seed * 0.95
+      + vLight * 0.28
+      + vDepth * 0.30
+      + accentDot * 0.38
+      + vScatter * 0.55
+      + vRipple * 0.80
+      + crest * 0.40
+      + terrEdge * 0.45
+      + glint * 1.00
+      - uSeal * 0.12
+      - dustW * 0.20;
+    gl_PointSize = baseSize * mix(1.0, 1.45, vMist) * uPixelRatio * mix(1.0, uSizeMul, introWeight);
     vIntro = introWeight;
     float cull = 0.0;
     if (clearZone > 0.001) cull = max(cull, 0.90 * clearZone);
@@ -1334,27 +1441,34 @@ const FRAGMENT = `
   varying float vLight;
   varying float vDepth;
   varying float vScatter;
+  varying float vRipple;
   varying float vFade;
   varying float vGrain;
   varying float vCinnabar;
   varying float vShade;
   varying float vIntro;
+  varying float vMist;
   void main() {
-    // 方形点（切比雪夫距离），近硬边：软边叠多了就是灰雾，硬边才是颗粒
-    float d = max(abs(gl_PointCoord.x - 0.5), abs(gl_PointCoord.y - 0.5)) * 2.0;
+    // 焦墨硬边方形点 vs 淡墨径向晕染圆点：墨分五色虚实相生
+    float dBox = max(abs(gl_PointCoord.x - 0.5), abs(gl_PointCoord.y - 0.5)) * 2.0;
+    float dRad = length(gl_PointCoord - 0.5) * 2.0;
+    float d = mix(dBox, dRad, vMist);
     if (d > 1.0) discard;
-    // "实"靠密度堆，不靠单点浓：alpha 压到 0.5 档，重叠 2-3 层才刚饱和
-    // 首屏（vIntro）移动端密度不足，墨量下限随 introWeight 抬到 0.60 补偿
-    float alpha = (1.0 - smoothstep(0.88, 1.0, d)) * (0.46 + vIntro * 0.14 + vDepth * 0.14) * vFade * uAlpha * vGrain;
-    alpha = clamp(alpha, 0.0, 1.0);
-    float tone = mix(0.03 + vLight * 0.22, 0.80 + vLight * 0.20, uDark);
+    float crispEdge = 1.0 - smoothstep(0.98, 1.0, dBox);
+    float mistEdge = max(0.0, 1.0 - dRad);
+    mistEdge = mistEdge * mistEdge * 0.14;
+    float shapeAlpha = mix(crispEdge, mistEdge, vMist);
+    // 粒子减量后基数微抬（0.76→0.82）补墨量；点稀重叠少，不会叠回灰雾
+    float alpha = shapeAlpha * (0.82 + vIntro * 0.12 + vDepth * 0.12) * vFade * uAlpha * vGrain;
+    alpha = clamp(alpha + vRipple * 0.14 * shapeAlpha, 0.0, 1.0);
+    float tone = mix(0.02 + vLight * 0.14, 0.76 + vLight * 0.24, uDark);
     // 坡向光照 / 梯田退晕：shade 0.5 为中性，山用坡向明暗、田用高低退晕
     tone *= mix(0.70, 1.30, vShade);
     vec3 color = vec3(tone);
-    // 方印回归墨色，只让极少数"点睛"粒子落朱砂
+    // 方印回归墨色，只让极少数"点睛"粒子落朱砂；涟漪波峰在印章期也带出一点朱砂微光
     vec3 cinnabar = mix(vec3(0.52, 0.14, 0.11), vec3(0.80, 0.30, 0.24), uDark);
-    color = mix(color, cinnabar, vCinnabar);
-    color = mix(color, vec3(mix(0.04, 1.0, uDark)), vScatter * 0.82);
+    color = mix(color, cinnabar, clamp(vCinnabar + vRipple * uSeal * 0.45, 0.0, 1.0));
+    color = mix(color, vec3(mix(0.04, 1.0, uDark)), clamp(vScatter * 0.82 + vRipple * 0.22, 0.0, 1.0));
     gl_FragColor = vec4(color, alpha);
   }
 `;
@@ -1362,14 +1476,15 @@ const FRAGMENT = `
 function startField(THREE) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    // antialias:false：MSAA 对 smoothstep alpha 遮罩点无视觉增益，却让粒子变虚且×4带宽（移动端掉帧源）
+    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
   } catch { return false; }
   renderer.setClearColor(0x000000, 0);
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-  const columns = small.matches ? 200 : 470;
-  const rows = small.matches ? 150 : 370;
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(36, 1, 0.1, 50);
+  const columns = small.matches ? 180 : 360;
+  const rows = small.matches ? 135 : 280;
 
   const positions = [], f1 = [], f2 = [], f3 = [], uv = [];
   const sh0 = [], sh1 = [], sh2 = [], sh3 = [];
@@ -1390,37 +1505,44 @@ function startField(THREE) {
       uv.push(s, t);
     }
   }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('form1', new THREE.Float32BufferAttribute(f1, 3));
-  geometry.setAttribute('form2', new THREE.Float32BufferAttribute(f2, 3));
-  geometry.setAttribute('form3', new THREE.Float32BufferAttribute(f3, 3));
-  geometry.setAttribute('shade0', new THREE.Float32BufferAttribute(sh0, 1));
-  geometry.setAttribute('shade1', new THREE.Float32BufferAttribute(sh1, 1));
-  geometry.setAttribute('shade2', new THREE.Float32BufferAttribute(sh2, 1));
-  geometry.setAttribute('shade3', new THREE.Float32BufferAttribute(sh3, 1));
-  geometry.setAttribute('fieldUV', new THREE.Float32BufferAttribute(uv, 2));
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('form1', new Float32BufferAttribute(f1, 3));
+  geometry.setAttribute('form2', new Float32BufferAttribute(f2, 3));
+  geometry.setAttribute('form3', new Float32BufferAttribute(f3, 3));
+  geometry.setAttribute('shade0', new Float32BufferAttribute(sh0, 1));
+  geometry.setAttribute('shade1', new Float32BufferAttribute(sh1, 1));
+  geometry.setAttribute('shade2', new Float32BufferAttribute(sh2, 1));
+  geometry.setAttribute('shade3', new Float32BufferAttribute(sh3, 1));
+  geometry.setAttribute('fieldUV', new Float32BufferAttribute(uv, 2));
 
   const uniforms = {
-    uProgress: { value: 0 }, uTime: { value: 0 }, uPixelRatio: { value: 1 },
-    uSizeMul: { value: 1 },
-    uPointer: { value: new THREE.Vector2() }, uResolution: { value: new THREE.Vector2(1, 1) },
+    uProgress: { value: 0 }, uTime: { value: 0 }, uIntroAnim: { value: reduced.matches ? 1 : 0 },
+    uProjectPhase: { value: 0 }, uPixelRatio: { value: 1 }, uSizeMul: { value: 1 },
+    uTrail0: { value: new Vector2() }, uTrail1: { value: new Vector2() },
+    uTrail2: { value: new Vector2() }, uTrail3: { value: new Vector2() },
+    uClickPos: { value: new Vector2() }, uClickAge: { value: 99 },
+    uResolution: { value: new Vector2(1, 1) },
     uHover: { value: 0 }, uDark: { value: 0 }, uAlpha: { value: 1 }, uFadeAmount: { value: 1 },
     uSeal: { value: 0 },
   };
-  const material = new THREE.ShaderMaterial({
+  const material = new ShaderMaterial({
     uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT,
     transparent: true, depthWrite: false,
   });
-  const points = new THREE.Points(geometry, material);
+  const points = new Points(geometry, material);
   points.frustumCulled = false;
-  const sculpture = new THREE.Group();
+  const sculpture = new Group();
   sculpture.add(points);
   scene.add(sculpture);
 
   let frame = 0, last = 0, elapsed = 0, disposed = false;
   let progress = Number.isFinite(state.target) ? state.target : 0;
   let project = 0, px = 0, py = 0, hover = 0;
+  let introAnim = reduced.matches ? 1 : 0;
+  const trail = [
+    { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 },
+  ];
 
   function paint() {
     if (disposed) return;
@@ -1430,14 +1552,21 @@ function startField(THREE) {
     const ease = blend * blend * (3 - 2 * blend);
     const poses = fieldHost.clientWidth / fieldHost.clientHeight < 1.1 ? MOBILE_POSES : POSES;
     const from = poses[index], to = poses[Math.min(index + 1, 3)];
-    const lerp = (a, b) => THREE.MathUtils.lerp(a, b, ease);
+    const lerp = (a, b) => MathUtils.lerp(a, b, ease);
 
     uniforms.uProgress.value = clamped;
     uniforms.uTime.value = elapsed;
+    uniforms.uIntroAnim.value = introAnim;
+    uniforms.uProjectPhase.value = project;
     uniforms.uDark.value = root.dataset.theme === 'dark' ? 1 : 0;
     uniforms.uAlpha.value = lerp(from.a, to.a);
     uniforms.uSeal.value = Math.max(0, Math.min(1, clamped - 2.0));   // 第 4 章起朱砂渐显
-    uniforms.uPointer.value.set(px, -py);
+    uniforms.uTrail0.value.set(trail[0].x, -trail[0].y);
+    uniforms.uTrail1.value.set(trail[1].x, -trail[1].y);
+    uniforms.uTrail2.value.set(trail[2].x, -trail[2].y);
+    uniforms.uTrail3.value.set(trail[3].x, -trail[3].y);
+    uniforms.uClickPos.value.set(state.clickX, state.clickY);
+    uniforms.uClickAge.value = reduced.matches ? 99 : state.clickAge;
     uniforms.uHover.value = reduced.matches ? 0 : hover;
 
     sculpture.position.set(lerp(from.x, to.x), lerp(from.y, to.y) + Math.sin(elapsed * 0.45) * 0.035, 0);
@@ -1459,12 +1588,22 @@ function startField(THREE) {
     const delta = Math.max(0, Math.min(Number.isFinite(raw) ? raw : 0, 0.05));
     last = now;
     elapsed += delta;
+    if (introAnim < 1) introAnim = Math.min(1, introAnim + delta / 1.35);
+    if (state.clickAge < 2) state.clickAge += delta;
     const gap = Math.abs(state.target - progress);
     const damping = 1 - Math.exp(-delta * (gap > 0.55 ? 4.2 : 9));
     progress = Math.max(0, Math.min(3, progress + (state.target - progress) * damping));
     project += (state.targetProject - project) * damping;
     px += (state.tx - px) * damping;
     py += (state.ty - py) * damping;
+    const trailRates = [18, 11, 6.5, 3.8];
+    for (let i = 0; i < 4; i++) {
+      const k = 1 - Math.exp(-delta * trailRates[i]);
+      const srcX = i === 0 ? state.tx : trail[i - 1].x;
+      const srcY = i === 0 ? state.ty : trail[i - 1].y;
+      trail[i].x += (srcX - trail[i].x) * k;
+      trail[i].y += (srcY - trail[i].y) * k;
+    }
     hover += (state.hoverTarget - hover) * damping;
     paint();
     frame = requestAnimationFrame(tick);
@@ -1482,11 +1621,12 @@ function startField(THREE) {
     const w = fieldHost.clientWidth;
     const h = fieldHost.clientHeight;
     if (!w || !h) return;
-    const ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2);
+    // 避免 1x 显示器被强行拉伸成 1.5x 小数 DPR 产生双线性模糊；高分屏最高限制在 2x
+    const ratio = devicePixelRatio >= 1.5 ? Math.min(devicePixelRatio, 2) : 1;
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     uniforms.uPixelRatio.value = ratio;
-    uniforms.uSizeMul.value = w / h < 1.1 ? 1.55 : 1.0;
+    uniforms.uSizeMul.value = w / h < 1.1 ? 1.25 : 1.0;
     uniforms.uResolution.value.set(w, h);
     camera.aspect = w / h;
     camera.position.set(0, 0, w / h < 1.1 ? 9.4 : 7.8);
@@ -1496,7 +1636,7 @@ function startField(THREE) {
   const observer = new ResizeObserver(resize);
   observer.observe(fieldHost);
   addEventListener('motionchange', () => {
-    if (state.paused) { stop(); progress = state.target; paint(); } else resume();
+    if (state.paused) { stop(); progress = state.target; introAnim = 1; paint(); } else resume();
   });
   addEventListener('themechange', paint);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : resume());

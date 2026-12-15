@@ -40,18 +40,20 @@ export const GET: APIRoute = async ({ site: base }) => {
 	];
 
 	for (const locale of ['zh', 'en'] as const) {
+		// 路径前缀与站内路由一致：zh 无前缀，en 带 /en/（同 SEOHead 的 hreflang 推导规则）
+		const prefix = locale === 'zh' ? '' : '/en';
 		const projects = await getProjects(locale);
 		const posts = demoteMeta(await getPosts(locale));
 		lines.push(
 			locale === 'zh' ? '## 作品 · Projects（中文）' : '## Projects (English)',
 			'',
-			...projects.map((p) => `- [${p.data.title}](${origin}/projects/${entrySlug(p.id)}/)：${p.data.description}`),
+			...projects.map((p) => `- [${p.data.title}](${origin}${prefix}/projects/${entrySlug(p.id)}/)：${p.data.description}`),
 			'',
 		);
 		lines.push(
 			locale === 'zh' ? '## 文字 · Writing（中文）' : '## Writing (English)',
 			'',
-			...posts.map((post) => `- [${post.data.title}](${origin}/blog/${entrySlug(post.id)}/)：${post.data.description}`),
+			...posts.map((post) => `- [${post.data.title}](${origin}${prefix}/blog/${entrySlug(post.id)}/)：${post.data.description}`),
 			'',
 		);
 	}

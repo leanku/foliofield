@@ -12,10 +12,25 @@ export const site = {
 		zh: '构建有用的软件，写下构建的过程，保持好奇。',
 		en: 'Building useful software, writing about the work, and staying curious.',
 	},
+	// 首页 meta/og:description 专用：比口号多带定位关键词（独立开发者 / 开源模板 / 技术栈），搜索摘要更有信息量
+	seoDescription: {
+		zh: '独立开发者 Leanku 的个人站点：构建有用的软件，写下构建的过程，保持好奇。本站由开源博客模板 foliofield 驱动 —— Astro 静态构建、中英双语、山水墨韵的中文排版。',
+		en: 'Personal site of Leanku, an independent developer — building useful software and writing about the work. Powered by foliofield, an open-source Astro template: bilingual, fully static, ink-on-paper typography.',
+	},
 	location: "Xi'an",
 	email: 'support@leanku.com',
 	url: 'https://www.leanku.com',
 	avatar: '/images/gravatar.jpg',
+	// 站长平台验证码（搜索资源归属验证）：公开信息无安全风险（本就随页面 HTML 公开），
+	// 但属个人站点标识，模板用户 fork 后在此填自己的值即可；留空字符串 = 不输出对应 meta
+	verification: {
+		// Google Search Console（meta 名 google-site-verification）
+		google: '',
+		// Bing Webmaster（meta 名 msvalidate.01）
+		bing: '',
+		// 百度搜索资源平台（meta 名 baidu-site-verification）
+		baidu: '',
+	},
 	// 全站默认分享图（scripts/og.svg → scripts/gen-og.mjs 生成）
 	ogImage: '/images/og-default.png',
 	socials: [

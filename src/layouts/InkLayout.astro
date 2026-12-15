@@ -3,9 +3,11 @@ import { site } from '../config/site';
 import SEOHead from '../components/SEOHead.astro';
 
 interface Props { title?: string; description?: string; locale?: 'zh' | 'en'; }
-const { title = `${site.name} · ${site.brand}`, description, locale = 'zh' } = Astro.props;
-// 首页描述缺省取 site.description 对应语言（分享卡片/SEO 用）
-const desc = description ?? site.description[locale];
+// 首页标题缺省带定位关键词（独立开发者），比纯品牌名多一层搜索语义；brand 留在尾部
+// 首页标题缺省带定位关键词（独立开发者），比纯品牌名多一层搜索语义；brand 留在尾部
+const { description, locale = 'zh', title = locale === 'zh' ? `${site.name} — 独立开发者 · ${site.brand}` : `${site.name} — Independent Developer · ${site.brand}` } = Astro.props;
+// 首页描述缺省取 site.seoDescription（含关键词版；口号版 site.description 仍用于 RSS/JSON-LD Person）
+const desc = description ?? site.seoDescription[locale];
 const langHref = locale === 'zh' ? '/en/' : '/';
 ---
 

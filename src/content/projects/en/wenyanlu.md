@@ -1,6 +1,6 @@
 ---
 title: "Wenyanlu"
-description: "Seeing this letter is like seeing me."
+description: "Seeing this letter is like seeing me. A quiet place to collect and share words and poems."
 tags: ["Hyperf", "Vue"]
 locale: en
 translationKey: wenyanlu

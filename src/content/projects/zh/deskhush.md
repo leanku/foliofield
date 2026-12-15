@@ -1,6 +1,6 @@
 ---
 title: "DeskHush"
-description: "桌面收拢启动台 · macOS / Windows"
+description: "一键收拢桌面图标，毛玻璃启动台把文件与应用排成网格，即搜即启。macOS / Windows 双平台。"
 tags: ["C#", "Swift"]
 locale: zh
 translationKey: deskhush
@@ -9,7 +9,7 @@ order: 0
 status: live
 year: 2026
 github: "https://github.com/leanku/DeskHush"
-image: "/images/deskhush-cover-2.35.png"
+cover: "/images/deskhush-cover-2.35.png"
 detail: true
 ---
 

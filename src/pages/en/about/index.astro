@@ -65,7 +65,7 @@ const year = new Date().getFullYear();
 				<div class="colophon-rows">
 					<div class="c-row"><span class="c-k">Built</span><span class="c-v">Static build with Astro</span></div>
 					<div class="c-row"><span class="c-k">Type</span><span class="c-v">Geist · Songti</span></div>
-					<div class="c-row"><span class="c-k">Feed</span><span class="c-v"><a href="/rss.xml">RSS</a> · <a href="/sitemap-index.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span></div>
+					<div class="c-row"><span class="c-k">Feed</span><span class="c-v"><a href="/en/rss.xml">RSS</a> · <a href="/sitemap-index.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></span></div>
 					<div class="c-row"><span class="c-k">Est</span><span class="c-v"><span class="js-year">{year}</span> · {site.location}</span></div>
 					<div class="c-row"><span class="c-k">Src</span><span class="c-v">{github
 						? <a href={github.href} target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -84,7 +84,7 @@ const year = new Date().getFullYear();
 			)}
 			<div class="socials">
 				{site.socials.map((s) => <a href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
-				<a href="/rss.xml">RSS</a>
+				<a href="/en/rss.xml">RSS</a>
 			</div>
 		</div>
 	</main>

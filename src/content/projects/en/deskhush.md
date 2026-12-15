@@ -1,6 +1,6 @@
 ---
 title: "DeskHush"
-description: "Tidy desktop launcher · macOS / Windows"
+description: "Fold desktop icons away with one hotkey; a frosted-glass launcher gathers files and apps. macOS & Windows."
 tags: ["C#", "Swift"]
 locale: en
 translationKey: deskhush
@@ -9,7 +9,7 @@ order: 0
 status: live
 year: 2026
 github: "https://github.com/leanku/DeskHush"
-image: "/images/deskhush-cover-2.35.png"
+cover: "/images/deskhush-cover-2.35.png"
 detail: true
 ---
 

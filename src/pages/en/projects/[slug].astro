@@ -19,8 +19,10 @@ const statusText: Record<string, string> = { live: 'Live', building: 'Building',
 const website = entry.data.website;
 const github = entry.data.github;
 const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+const ogImage = entry.data.image ?? `/og/en/projects/${slug}.png`;
+const coverImage = entry.data.cover ?? entry.data.image;
 ---
-<InkShell title={entry.data.title} description={entry.data.description} locale="en" active="projects" langHref={`/projects/${slug}/`} tags={entry.data.tags} image={entry.data.image} breadcrumb={[{ name: 'Home', url: '/en/' }, { name: 'Projects', url: '/en/projects/' }, { name: entry.data.title, url: `/en/projects/${slug}/` }]}>
+<InkShell title={entry.data.title} description={entry.data.description} locale="en" active="projects" langHref={`/projects/${slug}/`} kind="project" project={{ name: entry.data.title, description: entry.data.description, url: `/en/projects/${slug}/`, tags: entry.data.tags, github, website, year: entry.data.year, creator: entry.data.creator }} tags={entry.data.tags} image={ogImage} breadcrumb={[{ name: 'Home', url: '/en/' }, { name: 'Projects', url: '/en/projects/' }, { name: entry.data.title, url: `/en/projects/${slug}/` }]}>
 	<main>
 		<section class="proj-head">
 			<p class="page-label mono"><a href="/en/projects/">02 / Projects</a></p>
@@ -40,10 +42,10 @@ const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width
 			<div class="head-divider"></div>
 		</section>
 
-		<figure class="cover" aria-hidden="true">
-			{entry.data.image
-				? <img src={entry.data.image} alt="" loading="lazy" />
-				: <svg class="glyph" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19 12 5l8 14M8 15h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg>}
+		<figure class="cover" aria-hidden={coverImage ? undefined : 'true'}>
+			{coverImage
+				? <img src={coverImage} alt={`${entry.data.title} — ${entry.data.description}`} loading="lazy" />
+				: <svg class="glyph" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19 12 5l8 14M8 15h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg>}
 		</figure>
 
 		<div class="reading">
@@ -71,7 +73,7 @@ const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width
 			{prev ? (
 				<a class="pn-cell" href={`/en/projects/${entrySlug(prev.id)}/`}>
 					<span class="pn-key mono">← Previous</span>
-					<span class="pn-name">{prev.data.title} — {prev.data.description}</span>
+					<span class="pn-name">{prev.data.title}</span>
 				</a>
 			) : (
 				<span class="pn-cell"><span class="pn-key mono">← Previous</span><span class="pn-name is-end">First project</span></span>
@@ -79,7 +81,7 @@ const arrow = '<path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width
 			{next ? (
 				<a class="pn-cell next" href={`/en/projects/${entrySlug(next.id)}/`}>
 					<span class="pn-key mono">Next →</span>
-					<span class="pn-name">{next.data.title} — {next.data.description}</span>
+					<span class="pn-name">{next.data.title}</span>
 				</a>
 			) : (
 				<span class="pn-cell next"><span class="pn-key mono">Next →</span><span class="pn-name is-end">Most recent project</span></span>

@@ -6,9 +6,33 @@
 
 ## [未发布]
 
+## [0.0.7] - 2026-12-15
+
 ### 新增
 
 - DeskHush 项目页（中英双语，translationKey 配对），含封面图；作品详情页 `.prose` 补齐 h3/表格/引文/分隔线样式（与博客详情页同规格）
+- og 分享卡构建端点（`src/pages/og/[...slug].png.ts`）：为未写 `image` 的文章/作品按内容自动生成 1200×630 分享卡（中英各一张），新增内容不再需要手做分享图
+- 英文版 RSS（`/en/rss.xml`），与中文版同构
+- 作品 frontmatter `cover` 字段：页内封面与分享图解耦（`image` 专管 og:image，缺省走构建期生成卡）
+- 站长平台验证配置 `site.verification`（google / bing / baidu）：填值即全站输出对应 meta，留空不渲染
+- sitemap 条目按内容 frontmatter 生成 lastmod（文章取 updated/date，作品取 year），首页与列表页取最新内容时间
+
+### 变更
+
+- SEO：首页标题带定位词（`Leanku — 独立开发者 · foliofield`），meta/og 描述扩写含关键词（独立开发者、开源模板、Astro、双语）；口号版描述保留给 RSS 与 JSON-LD Person
+- 作品 description 扩写（闻言录 / LeanStudio / DeskHush 中英）：保留口号开头，补事实信息，搜索摘要不再只有一句话
+- 作品详情页底部上一篇 / 下一篇只显示标题（原「标题 — 描述」拼接过长）
+- 项目详情页结构化数据补 SoftwareApplication / SoftwareSourceCode 节点（InkShell 透传 project 元数据）
+- 首屏重心下沉：intro 章底部留白收紧（78→64px）、字标网格下移（2.1fr→2.35fr）、近景山脚下延（FOOT[3] −0.92→−1.05）、ASCII 避让带同步下扩（clearZone +0.42）
+- 粒子加墨：基础粒径与不透明度基数上调、颗粒质感下限提亮，密度感知更沉
+- 粒子性能：THREE 全量导入改具名导入 + 关闭 MSAA（antialias:false），首页 JS 771KB→557KB（−28%），粒子点更实、移动端带宽减负
+
+### 修复
+
+- llms.txt 英文区 8 条链接缺 `/en` 前缀（全部指向中文页）
+- og:image 显式使用全站默认图时补 1200×630 尺寸元数据
+- THREE 具名导入后命名空间标识符失引用，首页脚本报错致粒子消失（重组 `THREE` 命名空间常量修复）
+- DeskHush 封面随 og 解耦误失（`cover` 字段回退链恢复）
 
 ## [0.0.6] - 2026-12-03
 
